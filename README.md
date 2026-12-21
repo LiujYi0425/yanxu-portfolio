@@ -110,11 +110,17 @@ npx vercel --prod
 
 环境变量见 `.env.example`。完整步骤（Resend 域名验证、自定义域名、SEO 替换清单、缓存、回滚、统计接入、可选数据库）见 **[docs/部署与运维.md](docs/部署与运维.md)**。
 
+## 交付与上线状态（2026-12-21）
+
+- **源码仓库**：<https://github.com/LiujYi0425/yanxu-portfolio>（`main` 源码 + `gh-pages` 纯静态分支）
+- **本地成品**：`npm run preview` → `http://localhost:4173/`；生产文件位于 `dist/`（2.0 MB，45 个文件）
+- **公网状态**：GitHub Actions 与 Pages 构建均显示成功，子路径构建已在本地实测通过；但本账号下 `https://liuyi0425.github.io/yanxu-portfolio/`（以及新建的 `LiujYi0425.github.io` 仓库）当前返回 GitHub Pages 的「Site not found」404，属于账号侧 Pages 对外服务问题。请按 [docs/测试报告.md §5](docs/测试报告.md) 验证邮箱 / 检查 Pages 设置，或直接导入 Vercel / Netlify（配置见部署文档）获得可用域名。
+
 ## 测试与质量
 
 - `npm run verify`：TypeScript 严格模式 0 错误、ESLint 0 错误、单元测试 **20/20**、生产构建成功。
 - `npm run test:e2e`：真实 Chrome，共 **79 项**断言——桌面交互、表单四态（校验 / 成功 / 503 降级 / 复制）、视频真实解码、键盘翻页、打印 PDF、移动菜单与全屏弹层、横向溢出审计、减少动态模式。
-- 对比度：32 组采样配对的 WCAG AA 断言（正文 ≥4.5:1，大标题 ≥3:1）。
+- 对比度：67 项 WCAG AA 断言（正文 ≥4.5:1，大标题 ≥3:1），覆盖纸墨双主题、六色芯片、固定深色区与表单。
 - 构建体积（参考）：JS gzip ≈ 114KB、CSS gzip ≈ 23KB、中文变量字体子集 362KB；零第三方动画/UI/图标库。
 - 详见 **[docs/测试报告.md](docs/测试报告.md)**。
 
