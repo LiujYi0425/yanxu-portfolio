@@ -1,0 +1,16 @@
+{
+  "name": "砚序 YANXU — 作品集",
+  "short_name": "砚序",
+  "description": "以东方杂志美学编排的个人作品集：软件、应用、网站、品牌与影像。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16130F",
+  "theme_color": "#F2E9D9",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

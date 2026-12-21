@@ -1,0 +1,97 @@
+{
+  "summary": {
+    "zh": "六年跨界实践，横跨视觉设计、前端工程与内容策略；擅长从 0 到 1 定义数字产品，并把它们做到上线、可维护、可被搜索到。",
+    "en": "Six years of cross-disciplinary practice across visual design, front-end engineering and content strategy — defining digital products from zero, then shipping them to be maintainable, accessible and findable."
+  },
+  "experiences": [
+    {
+      "period": "2024 — 至今",
+      "color": "vermilion",
+      "role": { "zh": "独立设计师 / 创意开发者", "en": "Independent Designer / Creative Developer" },
+      "org": { "zh": "砚序工作室 · 自营", "en": "YANXU Studio · independent" },
+      "location": { "zh": "杭州 / 远程", "en": "Hangzhou / remote" },
+      "desc": {
+        "zh": "为独立品牌、文化机构与早期产品团队提供从策略、视觉到前端交付的一体化服务。",
+        "en": "End-to-end strategy, design and front-end delivery for independent brands, cultural institutions and early-stage product teams."
+      },
+      "points": [
+        { "zh": "交付 12 个上线项目，覆盖电商、内容平台、展览官网与品牌系统。", "en": "Shipped 12 live projects spanning commerce, editorial platforms, exhibition sites and brand systems." },
+        { "zh": "七成新客户来自复购与转介绍，平均合作周期 4.5 个月。", "en": "70% of new clients come from repeat work or referrals; average engagement runs 4.5 months." },
+        { "zh": "持续孵化 MOPAN、Shuimo UI 等独立产品与开源实验。", "en": "Continuously incubating independent products and open-source experiments such as MOPAN and Shuimo UI." }
+      ],
+      "tags": ["品牌策略", "产品设计", "React / Node", "创意开发"]
+    },
+    {
+      "period": "2022 — 2024",
+      "color": "azurite",
+      "role": { "zh": "高级前端工程师", "en": "Senior Front-end Engineer" },
+      "org": { "zh": "岸线数字（示例）", "en": "Shoreline Digital (sample)" },
+      "location": { "zh": "杭州", "en": "Hangzhou" },
+      "desc": {
+        "zh": "负责内容平台的前端架构、设计系统与性能治理。",
+        "en": "Owned front-end architecture, the design system and performance for a content platform."
+      },
+      "points": [
+        { "zh": "重构内容中台前端，全站 Core Web Vitals 进入“良好”。", "en": "Rebuilt the content platform front end, bringing site-wide Core Web Vitals into the “good” range." },
+        { "zh": "从零搭建设计系统与组件库，需求交付周期缩短约 40%。", "en": "Built the design system and component library from scratch, cutting delivery time by around 40%." },
+        { "zh": "带领 3 人小组完成全站无障碍改造（WCAG 2.1 AA）。", "en": "Led a three-person squad through a site-wide accessibility overhaul (WCAG 2.1 AA)." }
+      ],
+      "tags": ["TypeScript", "Design System", "Web Performance", "Accessibility"]
+    },
+    {
+      "period": "2021 — 2022",
+      "color": "jade",
+      "role": { "zh": "交互设计师", "en": "Interaction Designer" },
+      "org": { "zh": "青禾产品工作室（示例）", "en": "Qinghe Product Studio (sample)" },
+      "location": { "zh": "上海", "en": "Shanghai" },
+      "desc": {
+        "zh": "参与 SaaS 产品从 0 到 1 的交互设计、原型验证与设计规范建设。",
+        "en": "Shaped SaaS products from 0 to 1: interaction design, prototype validation and design guidelines."
+      },
+      "points": [
+        { "zh": "完成 6 个 SaaS 模块的流程梳理、线框与高保真原型。", "en": "Delivered flows, wireframes and hi-fi prototypes for six SaaS modules." },
+        { "zh": "建立轻量用户访谈与可用性测试流程，每轮迭代 2 周。", "en": "Set up a lightweight interview and usability-test loop on two-week iterations." },
+        { "zh": "与工程团队共建第一批设计令牌与组件文档。", "en": "Co-built the first design tokens and component docs with engineering." }
+      ],
+      "tags": ["User Research", "Prototyping", "Design Tokens", "SaaS"]
+    },
+    {
+      "period": "2020 — 2021",
+      "color": "gamboge",
+      "role": { "zh": "视觉设计实习生", "en": "Visual Design Intern" },
+      "org": { "zh": "山雾品牌咨询（示例）", "en": "Mist Brand Advisory (sample)" },
+      "location": { "zh": "杭州", "en": "Hangzhou" },
+      "desc": {
+        "zh": "参与品牌识别项目的图形、版式与落地物料设计。",
+        "en": "Contributed to marks, editorial layouts and rollout collateral for identity projects."
+      },
+      "points": [
+        { "zh": "参与 4 个品牌识别项目的视觉深化与品牌手册编排。", "en": "Developed visual systems and brand manuals for four identity projects." },
+        { "zh": "整理印刷与物料落地规范，跟进打样与色彩校对。", "en": "Documented print and collateral specs, following proofs and colour checks." }
+      ],
+      "tags": ["Brand Identity", "Editorial", "Print Production"]
+    }
+  ],
+  "education": [
+    {
+      "period": "2016 — 2020",
+      "color": "mauve",
+      "title": { "zh": "视觉传达设计 · 学士", "en": "BFA, Visual Communication Design" },
+      "org": { "zh": "南山美术学院（示例）", "en": "Nanshan Academy of Art (sample)" },
+      "note": { "zh": "毕业设计《纸间》获评优秀奖。", "en": "Graduation project BETWEEN PAGES received a distinction." }
+    },
+    {
+      "period": "2022",
+      "color": "indigo",
+      "title": { "zh": "交互设计进阶工作坊 · 结业", "en": "Advanced Interaction Design Workshop · Certificate" },
+      "org": { "zh": "独立设计教育计划（示例）", "en": "Independent Design Education Program (sample)" },
+      "note": { "zh": "方向：服务设计、可用性测试与包容性设计。", "en": "Focus: service design, usability testing and inclusive design." }
+    }
+  ],
+  "toolkit": [
+    { "group": { "zh": "设计", "en": "Design" }, "color": "vermilion", "items": ["Figma", "Illustrator", "After Effects", "Blender"] },
+    { "group": { "zh": "前端", "en": "Front-end" }, "color": "azurite", "items": ["TypeScript", "React", "Vue", "Vite", "Tailwind CSS", "GSAP", "Three.js"] },
+    { "group": { "zh": "工程与服务", "en": "Engineering" }, "color": "jade", "items": ["Node.js", "Express", "PostgreSQL", "Redis", "Docker", "GitHub Actions"] },
+    { "group": { "zh": "研究与管理", "en": "Research & PM" }, "color": "mauve", "items": ["用户访谈", "可用性测试", "Linear", "Notion", "中英双语写作"] }
+  ]
+}

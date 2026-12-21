@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="t d">
+  <title id="t">苔吉 TAIJI — IP 形象</title>
+  <desc id="d">青绿色圆石精灵，头顶两株小苔芽，闭眼打盹，脸颊带藤黄腮红，身旁开着一朵青莲小花。</desc>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#FBF5E9"/>
+      <stop offset=".72" stop-color="#EFE6D2"/>
+      <stop offset="1" stop-color="#DFD1B6"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4C9474"/>
+      <stop offset=".55" stop-color="#2F6B50"/>
+      <stop offset="1" stop-color="#1B4433"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A7D6BD"/>
+      <stop offset="1" stop-color="#6CAF90"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1D1A16" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#1D1A16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="376" r="286" fill="none" stroke="#1D1A16" stroke-opacity=".13" stroke-width="2" stroke-dasharray="3 10"/>
+  <g fill="#1D1A16" opacity=".1">
+    <circle cx="140" cy="210" r="6"/><circle cx="668" cy="290" r="5"/><circle cx="112" cy="500" r="4"/><circle cx="700" cy="540" r="7"/>
+  </g>
+  <!-- little rain drops -->
+  <g fill="#2C4A78" opacity=".5">
+    <path d="M166 236c8 12 12 20 0 24-12-4-8-12 0-24Z"/><path d="M636 168c7 10 10 17 0 20-10-3-7-10 0-20Z"/><path d="M680 420c6 9 9 15 0 18-9-3-6-9 0-18Z"/>
+  </g>
+
+  <ellipse cx="400" cy="670" rx="236" ry="44" fill="url(#shadow)"/>
+
+  <g>
+    <!-- feet -->
+    <ellipse cx="318" cy="638" rx="44" ry="24" fill="#1D4636"/>
+    <ellipse cx="482" cy="638" rx="44" ry="24" fill="#1D4636"/>
+    <ellipse cx="312" cy="636" rx="18" ry="8" fill="#C8912F" opacity=".5"/>
+    <ellipse cx="488" cy="636" rx="18" ry="8" fill="#C8912F" opacity=".5"/>
+
+    <!-- pebble body -->
+    <path d="M400 278c132 0 222 104 222 214 0 86-76 148-222 148s-222-62-222-148c0-110 90-214 222-214Z" fill="url(#body)"/>
+    <path d="M400 300c116 0 196 92 196 190 0 74-66 128-196 128s-196-54-196-128c0-98 80-190 196-190Z" fill="none" stroke="#F4EAD8" stroke-opacity=".16" stroke-width="3"/>
+    <!-- belly patch -->
+    <ellipse cx="400" cy="566" rx="112" ry="66" fill="url(#belly)" opacity=".55"/>
+    <!-- moss patches -->
+    <g fill="#8BCBAC" opacity=".65">
+      <ellipse cx="262" cy="392" rx="34" ry="18" transform="rotate(-24 262 392)"/>
+      <ellipse cx="556" cy="446" rx="26" ry="13" transform="rotate(24 556 446)"/>
+      <ellipse cx="306" cy="566" rx="18" ry="9" transform="rotate(18 306 566)"/>
+    </g>
+    <!-- sprouts -->
+    <path d="M366 292c-6-38-2-66 14-92" fill="none" stroke="#22543B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M378 206c-30-8-46-28-50-58 30 4 50 22 50 58Z" fill="#3F8163"/>
+    <path d="M436 292c4-32 2-56-10-78" fill="none" stroke="#22543B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M428 220c26-22 54-24 80-8-18 26-46 32-80 8Z" fill="#5A9E7F"/>
+    <path d="M344 232c-14-8-30-10-48-6M444 198c14-8 30-10 50-6" fill="none" stroke="#A7D6BD" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- sleeping face -->
+    <path d="M316 452c12 14 26 14 38 0" fill="none" stroke="#1D1A16" stroke-width="6" stroke-linecap="round"/>
+    <path d="M446 452c12 14 26 14 38 0" fill="none" stroke="#1D1A16" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="292" cy="492" rx="24" ry="14" fill="#E0AE52" opacity=".85"/>
+    <ellipse cx="508" cy="492" rx="24" ry="14" fill="#E0AE52" opacity=".85"/>
+    <path d="M386 488c8 8 20 8 28 0" fill="none" stroke="#1D1A16" stroke-width="5" stroke-linecap="round"/>
+    <path d="M380 516c10 6 30 6 40 0" fill="none" stroke="#1D1A16" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- sleepy zzz -->
+    <g fill="none" stroke="#2C4A78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+      <path d="M590 270h26l-26 28h26"/>
+      <path d="M636 220h20l-20 22h20"/>
+      <path d="M668 178h14l-14 16h14"/>
+    </g>
+  </g>
+
+  <!-- little mauve flower -->
+  <g transform="translate(624 600)">
+    <path d="M0 26c-2 20-2 36 0 50" fill="none" stroke="#2F6B50" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-16" cy="58" rx="18" ry="8" transform="rotate(-28 -16 58)" fill="#3F8163"/>
+    <g fill="#975A74">
+      <ellipse cx="0" cy="-14" rx="13" ry="24"/>
+      <ellipse cx="14" cy="0" rx="24" ry="13"/>
+      <ellipse cx="0" cy="14" rx="13" ry="24"/>
+      <ellipse cx="-14" cy="0" rx="24" ry="13"/>
+    </g>
+    <circle r="9" fill="#E0AE52"/>
+  </g>
+
+  <text x="58" y="86" font-family="'DM Mono',Consolas,monospace" font-size="13" letter-spacing="4" fill="#3B352C" opacity=".6">YANXU IP — 02 / MOSS-STONE SPRITE</text>
+  <text x="742" y="88" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#20523B">Taiji</text>
+  <g transform="translate(54 716)">
+    <text x="0" y="0" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="38" fill="#1D1A16">苔吉</text>
+    <text x="102" y="-2" font-family="Georgia,serif" font-size="20" letter-spacing="6" fill="#655B4C">TAIJI</text>
+    <circle cx="300" cy="-12" r="7" fill="#2F6B50"/><circle cx="322" cy="-12" r="7" fill="#C8912F"/><circle cx="344" cy="-12" r="7" fill="#975A74"/><circle cx="366" cy="-12" r="7" fill="#EFE6D2"/>
+  </g>
+</svg>

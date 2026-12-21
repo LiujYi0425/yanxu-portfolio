@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
+  <title id="t">一炷香 INCENSE — 东方香氛品牌短片封面</title>
+  <desc id="d">暖墨底色上，一缕金色烟雾自线香与茶盏间升起，左侧竖排「一炷香」。</desc>
+  <defs>
+    <radialGradient id="bg" cx=".62" cy=".62" r=".85">
+      <stop offset="0" stop-color="#3A2A16"/>
+      <stop offset=".55" stop-color="#241A10"/>
+      <stop offset="1" stop-color="#15100B"/>
+    </radialGradient>
+    <radialGradient id="ember" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE2A4"/>
+      <stop offset=".35" stop-color="#E9A94A"/>
+      <stop offset="1" stop-color="#E9A94A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="smoke" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E0AE52" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#F2E4C9" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#F2E4C9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="smoke2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E0AE52" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F2E4C9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2A1F14"/>
+      <stop offset=".5" stop-color="#4A3621"/>
+      <stop offset="1" stop-color="#201710"/>
+    </linearGradient>
+    <pattern id="grain" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#F2E4C9" opacity=".06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#grain)"/>
+
+  <!-- warm window light -->
+  <circle cx="770" cy="460" r="330" fill="#C8912F" opacity=".08"/>
+  <circle cx="770" cy="460" r="330" fill="none" stroke="#E0AE52" stroke-opacity=".22" stroke-width="1.5"/>
+  <circle cx="770" cy="460" r="250" fill="none" stroke="#E0AE52" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="3 9"/>
+
+  <rect x="34" y="34" width="1132" height="832" fill="none" stroke="#F2E4C9" stroke-opacity=".16" stroke-width="1.5"/>
+  <g stroke="#E0AE52" stroke-width="2" opacity=".7">
+    <path d="M34 70h-16M34 70V54M1166 70h16M1166 70V54M34 830h-16M34 830v16M1166 830h16M1166 830v16"/>
+  </g>
+
+  <!-- smoke ribbons -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M766 636c-42-64 56-92 4-166-48-70 44-94 12-168-22-52 16-88 42-112" stroke="url(#smoke)" stroke-width="22" opacity=".55"/>
+    <path d="M770 634c50-58-32-96 18-160 46-60-30-108 10-176 20-34 4-68-18-94" stroke="url(#smoke)" stroke-width="12" opacity=".85"/>
+    <path d="M760 638c-74-44-18-112-66-152-34-30-28-72-6-108" stroke="url(#smoke2)" stroke-width="8"/>
+    <path d="M778 634c64-30 34-94 86-128 28-18 36-48 26-78" stroke="url(#smoke2)" stroke-width="6"/>
+    <path d="M768 630c-18-84 32-118 0-190-26-58 22-98 4-152" stroke="#F6E8CC" stroke-opacity=".5" stroke-width="2.5"/>
+  </g>
+
+  <!-- incense stick & holder -->
+  <g>
+    <ellipse cx="770" cy="846" rx="190" ry="20" fill="#0B0805" opacity=".55"/>
+    <path d="M690 838h160l-18 22H708Z" fill="#3B2B1A"/>
+    <rect x="624" y="828" width="292" height="12" rx="6" fill="#4E3A23"/>
+    <rect x="766" y="640" width="8" height="190" fill="#C8912F"/>
+    <rect x="768" y="640" width="3" height="190" fill="#F0C675" opacity=".5"/>
+    <circle cx="770" cy="638" r="40" fill="url(#ember)"/>
+    <circle cx="770" cy="638" r="9" fill="#FFD98E"/>
+    <path d="M770 622c7 8 7 16 0 22-7-6-7-14 0-22Z" fill="#FFF1CE"/>
+  </g>
+
+  <!-- tea cup silhouette -->
+  <g opacity=".92">
+    <path d="M500 742c6 34 26 52 58 52s52-18 58-52Z" fill="url(#cup)"/>
+    <ellipse cx="558" cy="742" rx="58" ry="10" fill="#6A4E2E"/>
+    <ellipse cx="558" cy="742" rx="46" ry="6" fill="#1A120B"/>
+    <path d="M542 716c-8-12 6-18 0-32M568 716c-8-12 6-18 0-32" fill="none" stroke="#F2E4C9" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="558" cy="802" rx="86" ry="10" fill="#0B0805" opacity=".5"/>
+  </g>
+
+  <!-- film perforations -->
+  <g fill="#F2E4C9" opacity=".22">
+    <rect x="60" y="866" width="26" height="14" rx="4"/><rect x="106" y="866" width="26" height="14" rx="4"/>
+    <rect x="152" y="866" width="26" height="14" rx="4"/><rect x="198" y="866" width="26" height="14" rx="4"/>
+    <rect x="244" y="866" width="26" height="14" rx="4"/><rect x="290" y="866" width="26" height="14" rx="4"/>
+    <rect x="336" y="866" width="26" height="14" rx="4"/><rect x="382" y="866" width="26" height="14" rx="4"/>
+    <rect x="428" y="866" width="26" height="14" rx="4"/><rect x="474" y="866" width="26" height="14" rx="4"/>
+    <rect x="520" y="866" width="26" height="14" rx="4"/><rect x="566" y="866" width="26" height="14" rx="4"/>
+    <rect x="612" y="866" width="26" height="14" rx="4"/><rect x="658" y="866" width="26" height="14" rx="4"/>
+    <rect x="704" y="866" width="26" height="14" rx="4"/><rect x="750" y="866" width="26" height="14" rx="4"/>
+    <rect x="796" y="866" width="26" height="14" rx="4"/><rect x="842" y="866" width="26" height="14" rx="4"/>
+    <rect x="888" y="866" width="26" height="14" rx="4"/><rect x="934" y="866" width="26" height="14" rx="4"/>
+    <rect x="980" y="866" width="26" height="14" rx="4"/><rect x="1026" y="866" width="26" height="14" rx="4"/>
+    <rect x="1072" y="866" width="26" height="14" rx="4"/><rect x="1118" y="866" width="26" height="14" rx="4"/>
+  </g>
+
+  <!-- typography -->
+  <text x="76" y="82" font-family="Georgia,'Songti SC',serif" font-size="17" letter-spacing="5" fill="#F2E4C9" opacity=".7">YANXU / SELECTED WORK — 05</text>
+  <g font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" fill="#F5E8D0">
+    <text x="98" y="300" font-size="156">一</text>
+    <text x="98" y="472" font-size="156" fill="#E0AE52">炷</text>
+    <text x="98" y="644" font-size="156">香</text>
+  </g>
+  <text transform="translate(308 640) rotate(-90)" font-family="Georgia,serif" font-style="italic" font-size="38" letter-spacing="5" fill="#F2E4C9" opacity=".8">A FILM IN 48 SECONDS</text>
+  <text x="98" y="742" font-family="Georgia,'Songti SC',serif" font-size="24" letter-spacing="9" fill="#E0AE52">INCENSE</text>
+  <g font-family="'Helvetica Neue',Arial,'Microsoft YaHei',sans-serif" fill="#F2E4C9">
+    <text x="98" y="784" font-size="19" letter-spacing="3" opacity=".72">东方香氛品牌短片 · 动态视觉 · 2024</text>
+    <text x="98" y="814" font-size="13" letter-spacing="3" opacity=".48">BRAND FILM · ART DIRECTION · MOTION IDENTITY</text>
+  </g>
+  <text x="1128" y="832" text-anchor="end" font-family="'DM Mono',Consolas,monospace" font-size="13" letter-spacing="2" fill="#F2E4C9" opacity=".55">FRAME 024 / 048</text>
+
+  <g transform="translate(1086 108) rotate(5)">
+    <rect width="58" height="58" rx="7" fill="#C8462C"/>
+    <rect x="4.5" y="4.5" width="49" height="49" rx="4" fill="none" stroke="#FFF3E4" stroke-opacity=".5"/>
+    <text x="29" y="42" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="33" fill="#FFF6EC">香</text>
+  </g>
+</svg>

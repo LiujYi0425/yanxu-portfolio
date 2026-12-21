@@ -1,0 +1,474 @@
+{
+  "zh": {
+    "skip": "跳到主要内容",
+    "loader": {
+      "loading": "正在研墨",
+      "skip": "跳过开场",
+      "note": "以代码为砚 · 以设计为墨",
+      "opening": "开卷",
+      "ready": "请翻阅"
+    },
+    "header": {
+      "primaryNav": "主导航",
+      "openMenu": "打开目录",
+      "closeMenu": "关闭目录",
+      "menuTitle": "目录",
+      "menuSub": "本期共七章 · 点击翻阅",
+      "langToggle": "切换语言 / Switch to English",
+      "langShort": "EN",
+      "toDark": "切换到夜墨主题",
+      "toLight": "切换到宣纸主题",
+      "contact": "来信",
+      "themeLight": "宣纸",
+      "themeDark": "夜墨"
+    },
+    "sections": {
+      "preface": {
+        "chapter": "第二章",
+        "title": "自序",
+        "latin": "A preface, in ink",
+        "meta": "关于我 · 方法与分寸"
+      },
+      "works": {
+        "chapter": "第三章",
+        "title": "作品选",
+        "latin": "Selected works",
+        "meta": "2024 — 2026 · 六件代表作",
+        "lead": "从网站、应用到品牌与影像：每件作品都始于一个真实的问题，终于一件可用的成品。点击卡片，展开它的缘起、做法与结果。"
+      },
+      "honors": {
+        "chapter": "第四章",
+        "title": "荣誉",
+        "latin": "Honors & milestones",
+        "meta": "奖项 · 里程碑 · 发表",
+        "lead": "被看见是偶然，持续做出来是必然。这里记下一些路标，提醒自己已经走了多远。"
+      },
+      "vitae": {
+        "chapter": "第五章",
+        "title": "履历",
+        "latin": "A working life",
+        "meta": "经历 · 教育 · 工具箱",
+        "lead": "一份可以打印的履历：从视觉设计出发，穿过交互与前端，最终落在设计与工程的交界处。"
+      },
+      "archive": {
+        "chapter": "第六章",
+        "title": "典藏",
+        "latin": "The archive cabinet",
+        "meta": "图像 · 视频 · IP 形象"
+      },
+      "contact": {
+        "chapter": "第七章",
+        "title": "来信",
+        "latin": "Letters",
+        "meta": "合作 · 邀约 · 闲聊"
+      }
+    },
+    "hero": {
+      "ctaWorks": "翻阅作品",
+      "ctaAbout": "读我的自序",
+      "scroll": "向下翻阅",
+      "figLabel": "图 01",
+      "moonAlt": "六种颜料在圆形月窗里缓慢晕染、彼此交叠的动态画面",
+      "orbitText": "YANXU · DESIGN & CREATIVE DEVELOPMENT · SINCE 2020 · ",
+      "statsLabel": "实践数据一览",
+      "chipsLabel": "本期三原色"
+    },
+    "preface": {
+      "factsLabel": "实践数据一览",
+      "practiceHint": "逐项点选，查看这项能力如何工作",
+      "practiceListLabel": "新六艺能力列表",
+      "practicePanelLabel": "能力说明",
+      "level": "熟练度",
+      "tools": "常用工具",
+      "plateLabel": "工作台静物插画"
+    },
+    "works": {
+      "filterLabel": "按类别筛选作品",
+      "countUnit": "件",
+      "showing": "正在展示",
+      "of": "共",
+      "empty": "这个类别暂时还没有作品。",
+      "clear": "查看全部作品",
+      "cardOpen": "查看作品详情",
+      "direct": "直达成品",
+      "dialogLabel": "作品详情",
+      "caseNo": "案例",
+      "challenge": "缘起",
+      "challengeEn": "The brief",
+      "approach": "做法",
+      "approachEn": "The making",
+      "outcome": "结果",
+      "outcomeEn": "The outcome",
+      "role": "角色",
+      "timeline": "周期",
+      "year": "年份",
+      "category": "类别",
+      "tags": "技术与方法",
+      "metrics": "关键结果",
+      "links": "作品链接",
+      "prevWork": "上一个作品",
+      "nextWork": "下一个作品",
+      "linksNote": "示例链接 · 上线前请在 content/works.json 中替换"
+    },
+    "honors": {
+      "featured": "本期焦点",
+      "featuredEn": "Featured honor",
+      "ledger": "荣誉名录",
+      "ledgerEn": "The ledger",
+      "expand": "展开说明",
+      "types": {
+        "award": "奖项",
+        "milestone": "里程碑",
+        "published": "发表"
+      },
+      "note": "以上为示例荣誉 · 请在 content/achievements.json 中替换为真实经历"
+    },
+    "vitae": {
+      "print": "打印 / 存为 PDF",
+      "printHint": "打印时只会输出履历部分，方便另存为 PDF。",
+      "summaryLabel": "职业概述",
+      "experience": "经历",
+      "experienceEn": "Experience",
+      "education": "教育",
+      "educationEn": "Education",
+      "toolkit": "工具箱",
+      "toolkitEn": "Toolkit",
+      "pointsLabel": "主要工作",
+      "printFooter": "由 yanxu.studio 排版生成",
+      "demoNote": "示例履历 · 请在 content/resume.json 中替换"
+    },
+    "archive": {
+      "expandAll": "全部展开",
+      "collapseAll": "全部收起",
+      "items": "件",
+      "play": "播放影像",
+      "view": "查看",
+      "openAsset": "打开预览",
+      "lightboxLabel": "资产预览",
+      "meta": {
+        "medium": "媒介",
+        "year": "年份",
+        "size": "规格",
+        "duration": "时长",
+        "palette": "色彩",
+        "note": "说明",
+        "tags": "标签"
+      },
+      "prevAsset": "上一件资产",
+      "nextAsset": "下一件资产",
+      "videoTip": "演示影像由程序生成，可在 content/assets.json 中替换为真实视频。",
+      "videoFallback": "视频尚未配置，请稍后再来。",
+      "expandHint": "点击展开分类"
+    },
+    "contact": {
+      "formTitle": "写一封来信",
+      "formEn": "Write a letter",
+      "name": "怎么称呼你",
+      "namePlaceholder": "你的名字或机构",
+      "email": "回信地址",
+      "emailPlaceholder": "name@example.com",
+      "topic": "来信事由",
+      "message": "想说的话",
+      "messagePlaceholder": "可以聊聊你的项目、时间表，或者任何此刻想说的……",
+      "messageHint": "10–1000 字",
+      "consent": "我同意网站仅将这些信息用于回复本次来信，不用于其他用途。",
+      "privacyLink": "隐私说明",
+      "submit": "寄出这封信",
+      "submitting": "正在寄送…",
+      "successTitle": "信已寄出",
+      "successEn": "Sent with care",
+      "successBody": "谢谢你的来信。我通常会在两个工作日内回复。",
+      "fallbackTitle": "已为你备好邮件",
+      "fallbackBody": "当前是静态部署，尚未配置邮件接口。你的邮件客户端应已打开；若没有，请复制邮箱后直接发送。",
+      "again": "再写一封",
+      "errorTitle": "寄送遇到问题",
+      "errorBody": "请稍后重试，或直接复制邮箱发信给我。",
+      "honeypot": "请勿填写此项",
+      "required": "必填",
+      "errors": {
+        "name_required": "请填写称呼（至少 2 个字）。",
+        "name_length": "称呼请控制在 2–40 个字。",
+        "email_required": "请填写回信地址。",
+        "email_invalid": "邮箱格式似乎不正确，请检查一下。",
+        "topic_invalid": "请选择一个来信事由。",
+        "message_required": "请写下想说的话（至少 10 个字）。",
+        "message_length": "内容请控制在 1000 字以内。",
+        "consent_required": "请先同意隐私说明，我才能回信。",
+        "formInvalid": "还有几处需要补充，请检查标红的字段。"
+      },
+      "direct": "或直接发信",
+      "elsewhere": "在其他地方找到我",
+      "responseLabel": "回信时间",
+      "privacyPrefix": "提交即表示你已阅读并同意"
+    },
+    "footer": {
+      "chapters": "章节",
+      "elsewhere": "联络",
+      "paletteTitle": "六色套印",
+      "paletteEn": "Six pigments",
+      "privacy": "隐私说明",
+      "rights": "保留所有权利",
+      "backToTop": "回到卷首",
+      "demo": "示例内容模板 · 作品、荣誉、履历与资产均可在 content 目录替换"
+    },
+    "privacy": {
+      "title": "隐私说明",
+      "body": [
+        "本站不设置追踪 Cookie，也不接入第三方广告或统计脚本。页面仅记录你的主题、语言与开场偏好，保存在浏览器本地（localStorage），可随时清除。",
+        "当你使用来信表单时，所填写的称呼、邮箱、事由与内容仅用于回复本次来信。在配置了邮件服务的部署环境中，内容会通过 Resend 发送到站主邮箱，不会写入本站数据库。",
+        "为减少垃圾信息，接口会短暂保留请求时间戳与来源 IP 的匿名计数（仅存于函数运行内存，不落盘），用于基础频率限制。",
+        "如需查询或删除你曾发送的来信，请通过本站公布的邮箱联系。"
+      ],
+      "close": "我知道了"
+    },
+    "toast": {
+      "placeholder": "这是示例外链。上线前请在 content 目录的 JSON 中替换为真实链接。",
+      "copied": "邮箱已复制到剪贴板。",
+      "copyFail": "复制失败，请手动选择邮箱地址。",
+      "mailto": "未配置邮件接口，已改用邮件客户端发送。"
+    },
+    "common": {
+      "close": "关闭",
+      "prev": "上一项",
+      "next": "下一项",
+      "external": "在新窗口打开",
+      "copyEmail": "复制邮箱"
+    }
+  },
+  "en": {
+    "skip": "Skip to main content",
+    "loader": {
+      "loading": "GRINDING INK",
+      "skip": "Skip intro",
+      "note": "Code as inkstone · Design as ink",
+      "opening": "OPENING",
+      "ready": "PLEASE TURN"
+    },
+    "header": {
+      "primaryNav": "Primary navigation",
+      "openMenu": "Open table of contents",
+      "closeMenu": "Close table of contents",
+      "menuTitle": "Contents",
+      "menuSub": "Seven chapters · pick one to unfold",
+      "langToggle": "切换语言 / Switch to Chinese",
+      "langShort": "中",
+      "toDark": "Switch to Night Ink theme",
+      "toLight": "Switch to Rice Paper theme",
+      "contact": "Letters",
+      "themeLight": "Rice Paper",
+      "themeDark": "Night Ink"
+    },
+    "sections": {
+      "preface": {
+        "chapter": "Chapter Two",
+        "title": "Preface",
+        "latin": "A preface, in ink",
+        "meta": "About me · method & measure"
+      },
+      "works": {
+        "chapter": "Chapter Three",
+        "title": "Selected Works",
+        "latin": "Six pieces, 2024 — 2026",
+        "meta": "2024 — 2026 · six selected pieces",
+        "lead": "From websites and apps to identity and film: every piece begins with a real question and ends as something that works. Open a card to unfold its brief, making and outcome."
+      },
+      "honors": {
+        "chapter": "Chapter Four",
+        "title": "Honors",
+        "latin": "Honors & milestones",
+        "meta": "Awards · Milestones · Words",
+        "lead": "Being seen is luck; making it again is the practice. These are a few markers of how far the road has run."
+      },
+      "vitae": {
+        "chapter": "Chapter Five",
+        "title": "Vitae",
+        "latin": "A working life",
+        "meta": "Experience · Education · Toolkit",
+        "lead": "A CV you can print: starting from visual design, crossing interaction and front-end, settling where design meets engineering."
+      },
+      "archive": {
+        "chapter": "Chapter Six",
+        "title": "Archive",
+        "latin": "The archive cabinet",
+        "meta": "Images · Film · IP characters"
+      },
+      "contact": {
+        "chapter": "Chapter Seven",
+        "title": "Letters",
+        "latin": "Say hello",
+        "meta": "Work · Projects · Hello"
+      }
+    },
+    "hero": {
+      "ctaWorks": "View selected works",
+      "ctaAbout": "Read the preface",
+      "scroll": "Scroll to unfold",
+      "figLabel": "Fig. 01",
+      "moonAlt": "Animated circular moon window with six pigments blooming and overlapping",
+      "orbitText": "YANXU · DESIGN & CREATIVE DEVELOPMENT · SINCE 2020 · ",
+      "statsLabel": "Practice in numbers",
+      "chipsLabel": "Three pigments of this issue"
+    },
+    "preface": {
+      "factsLabel": "Practice in numbers",
+      "practiceHint": "Pick a discipline to see how it works",
+      "practiceListLabel": "Six disciplines",
+      "practicePanelLabel": "Discipline details",
+      "level": "Fluency",
+      "tools": "Working tools",
+      "plateLabel": "Studio still life illustration"
+    },
+    "works": {
+      "filterLabel": "Filter works by category",
+      "countUnit": "works",
+      "showing": "Showing",
+      "of": "of",
+      "empty": "Nothing in this category yet.",
+      "clear": "Show all works",
+      "cardOpen": "Open case study",
+      "direct": "Open project",
+      "dialogLabel": "Case study",
+      "caseNo": "Case",
+      "challenge": "Brief",
+      "challengeEn": "The beginning",
+      "approach": "Making",
+      "approachEn": "How it was made",
+      "outcome": "Outcome",
+      "outcomeEn": "What changed",
+      "role": "Role",
+      "timeline": "Timeline",
+      "year": "Year",
+      "category": "Category",
+      "tags": "Stack & methods",
+      "metrics": "Key results",
+      "links": "Project links",
+      "prevWork": "Previous project",
+      "nextWork": "Next project",
+      "linksNote": "Sample links · replace in content/works.json before launch"
+    },
+    "honors": {
+      "featured": "Featured honor",
+      "featuredEn": "This issue’s focus",
+      "ledger": "The ledger",
+      "ledgerEn": "Honors & milestones",
+      "expand": "Show note",
+      "types": {
+        "award": "Award",
+        "milestone": "Milestone",
+        "published": "Published"
+      },
+      "note": "Sample honors · replace with your own record in content/achievements.json"
+    },
+    "vitae": {
+      "print": "Print / Save as PDF",
+      "printHint": "Only the CV is printed, ready to save as PDF.",
+      "summaryLabel": "Profile",
+      "experience": "Experience",
+      "experienceEn": "Where I have worked",
+      "education": "Education",
+      "educationEn": "Where I studied",
+      "toolkit": "Toolkit",
+      "toolkitEn": "What I work with",
+      "pointsLabel": "Selected work",
+      "printFooter": "Typeset from yanxu.studio",
+      "demoNote": "Sample CV · replace in content/resume.json"
+    },
+    "archive": {
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "items": "items",
+      "play": "Play film",
+      "view": "View",
+      "openAsset": "Open preview",
+      "lightboxLabel": "Asset preview",
+      "meta": {
+        "medium": "Medium",
+        "year": "Year",
+        "size": "Format",
+        "duration": "Duration",
+        "palette": "Palette",
+        "note": "Note",
+        "tags": "Tags"
+      },
+      "prevAsset": "Previous asset",
+      "nextAsset": "Next asset",
+      "videoTip": "This demo film is procedurally rendered; swap in real footage via content/assets.json.",
+      "videoFallback": "Video is not configured yet.",
+      "expandHint": "Open this category"
+    },
+    "contact": {
+      "formTitle": "Write a letter",
+      "formEn": "A few lines are enough",
+      "name": "Your name",
+      "namePlaceholder": "Name or studio",
+      "email": "Reply address",
+      "emailPlaceholder": "name@example.com",
+      "topic": "What is this about?",
+      "message": "Your message",
+      "messagePlaceholder": "Tell me about the project, the timeline, or anything on your mind…",
+      "messageHint": "10–1000 characters",
+      "consent": "I agree that these details are used only to reply to this message and for nothing else.",
+      "privacyLink": "Privacy note",
+      "submit": "Send the letter",
+      "submitting": "Sending…",
+      "successTitle": "Your letter is on its way",
+      "successEn": "Thank you",
+      "successBody": "Thanks for writing. I usually reply within two working days.",
+      "fallbackTitle": "Your email draft is ready",
+      "fallbackBody": "This is a static deployment with no mail endpoint configured. Your mail client should have opened; if not, copy the address and write directly.",
+      "again": "Write another",
+      "errorTitle": "Sending failed",
+      "errorBody": "Please try again in a moment, or copy the email address and write directly.",
+      "honeypot": "Leave this field empty",
+      "required": "Required",
+      "errors": {
+        "name_required": "Please add your name (at least 2 characters).",
+        "name_length": "Please keep the name between 2 and 40 characters.",
+        "email_required": "Please add a reply address.",
+        "email_invalid": "That email doesn’t look right — please check it.",
+        "topic_invalid": "Please choose a subject.",
+        "message_required": "Please write a message (at least 10 characters).",
+        "message_length": "Please keep the message under 1000 characters.",
+        "consent_required": "Please agree to the privacy note so I can reply.",
+        "formInvalid": "A few fields still need attention — see the notes in red."
+      },
+      "direct": "Or write directly",
+      "elsewhere": "Find me elsewhere",
+      "responseLabel": "Response time",
+      "privacyPrefix": "By sending you agree to the"
+    },
+    "footer": {
+      "chapters": "Chapters",
+      "elsewhere": "Elsewhere",
+      "paletteTitle": "Six pigments",
+      "paletteEn": "The printing palette",
+      "privacy": "Privacy note",
+      "rights": "All rights reserved",
+      "backToTop": "Back to cover",
+      "demo": "Sample content template · works, honors, CV and archive are all editable in content/"
+    },
+    "privacy": {
+      "title": "Privacy note",
+      "body": [
+        "This site sets no tracking cookies and loads no third-party ads or analytics scripts. Only your theme, language and intro preference are kept in localStorage, and you can clear them at any time.",
+        "When you use the letter form, your name, email, subject and message are used solely to reply to that message. On deployments with a mail service configured, the message is delivered to the site owner via Resend and is not stored in any site database.",
+        "To limit spam, the endpoint briefly keeps request timestamps and an anonymous per-IP counter in function memory (never on disk) for basic rate limiting.",
+        "To access or delete a letter you sent, contact the site owner at the published email address."
+      ],
+      "close": "Understood"
+    },
+    "toast": {
+      "placeholder": "This is a sample outbound link. Replace it in the JSON files under content/ before launch.",
+      "copied": "Email address copied to clipboard.",
+      "copyFail": "Copy failed — please select the address manually.",
+      "mailto": "No mail endpoint configured; opening your mail client instead."
+    },
+    "common": {
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "external": "Opens in a new window",
+      "copyEmail": "Copy email"
+    }
+  }
+}

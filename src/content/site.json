@@ -1,0 +1,231 @@
+{
+  "brand": {
+    "name": { "zh": "砚序", "en": "YANXU" },
+    "roman": "YANXU",
+    "role": { "zh": "独立设计师 · 创意开发者", "en": "Independent Designer & Creative Developer" },
+    "issue": { "zh": "创刊号 · 2026—27", "en": "Issue 01 · 2026—27" },
+    "location": { "zh": "杭州 · 中国", "en": "Hangzhou · China" },
+    "timezone": "UTC+8 · Asia/Shanghai",
+    "coordinates": "30.27°N / 120.15°E"
+  },
+  "seo": {
+    "title": {
+      "zh": "砚序 YANXU — 独立设计师与创意开发者作品集",
+      "en": "YANXU — Portfolio of an Independent Designer & Creative Developer"
+    },
+    "description": {
+      "zh": "砚序 YANXU 的个人作品集：以东方杂志美学收录软件、应用与网站作品，以及成就、履历、影像与 IP 资产。",
+      "en": "The portfolio of YANXU — software, apps and websites with an Eastern editorial eye, alongside honors, CV, moving image and IP assets."
+    }
+  },
+  "nav": [
+    { "id": "cover", "num": "01", "color": "ink", "zh": "封面", "en": "Cover" },
+    { "id": "preface", "num": "02", "color": "vermilion", "zh": "自序", "en": "Preface" },
+    { "id": "works", "num": "03", "color": "azurite", "zh": "作品", "en": "Works" },
+    { "id": "honors", "num": "04", "color": "gamboge", "zh": "荣誉", "en": "Honors" },
+    { "id": "vitae", "num": "05", "color": "jade", "zh": "履历", "en": "Vitae" },
+    { "id": "archive", "num": "06", "color": "mauve", "zh": "典藏", "en": "Archive" },
+    { "id": "contact", "num": "07", "color": "indigo", "zh": "来信", "en": "Contact" }
+  ],
+  "hero": {
+    "kicker": {
+      "zh": "独立设计师与创意开发者 · 软件 / 应用 / 网站",
+      "en": "Independent designer & creative developer · Software / Apps / Web"
+    },
+    "title": [
+      { "zh": "以代码为砚，", "en": "Code as inkstone,", "accent": false },
+      { "zh": "磨出可用的美。", "en": "beauty that works.", "accent": true }
+    ],
+    "lead": {
+      "zh": "你好，我是砚序。一个游走于设计、工程与叙事之间的独立创作者——把复杂的需求，磨成清晰、耐用、带一点东方气韵的数字产品。",
+      "en": "Hello, I'm Yanxu — an independent maker working between design, engineering and narrative. I grind complex briefs into clear, durable digital products with a quiet Eastern sensibility."
+    },
+    "availability": { "zh": "2027 档期开放中", "en": "Booking 2027" },
+    "moonCaption": { "zh": "墨与色的相逢", "en": "Where ink meets pigment" },
+    "chips": [
+      { "zh": "朱砂", "en": "Vermilion", "hex": "#C8462C" },
+      { "zh": "石青", "en": "Azurite", "hex": "#1F6069" },
+      { "zh": "藤黄", "en": "Gamboge", "hex": "#C8912F" },
+      { "zh": "松绿", "en": "Pine", "hex": "#2F6B50" }
+    ],
+    "stats": [
+      { "value": "06", "unit": { "zh": "年", "en": "yrs" }, "label": { "zh": "独立实践", "en": "Independent practice" } },
+      { "value": "24+", "unit": { "zh": "件", "en": "" }, "label": { "zh": "上线作品", "en": "Projects shipped" } },
+      { "value": "09", "unit": { "zh": "项", "en": "" }, "label": { "zh": "荣誉与提名", "en": "Honors & mentions" } },
+      { "value": "03", "unit": { "zh": "个", "en": "" }, "label": { "zh": "长期 IP", "en": "Ongoing IPs" } }
+    ]
+  },
+  "marquee": [
+    { "zh": "产品策略", "en": "Product Strategy" },
+    { "zh": "视觉设计", "en": "Visual Design" },
+    { "zh": "创意开发", "en": "Creative Development" },
+    { "zh": "前端工程", "en": "Front-end Engineering" },
+    { "zh": "品牌叙事", "en": "Brand Narrative" },
+    { "zh": "影像实验", "en": "Motion & Film" }
+  ],
+  "preface": {
+    "headline": { "zh": "把每一件作品，当作一件器。", "en": "Every project, shaped like an object." },
+    "lead": {
+      "zh": "我不把设计与开发分成两件事。好的界面像一只趁手的碗——釉色、弧度与重量，都在回答同一个问题：它是否真正为人所用。",
+      "en": "I don't separate design from development. A good interface is like a well-made bowl — its glaze, curve and weight all answer one question: is it truly fit for use?"
+    },
+    "body": [
+      {
+        "zh": "过去六年，我为独立品牌、文化机构与早期产品团队完成了二十余个上线项目：从命名、视觉识别、交互原型，到前端实现、内容后台与部署运维。我喜欢从问题最初的样子介入，把模糊的诉求磨成清晰的路径，再一格一格地把它做出来。",
+        "en": "Over the past six years I have shipped more than twenty live projects for independent brands, cultural institutions and early-stage teams — from naming, identity and interactive prototypes to front-end build, content tooling and deployment. I like to enter where the problem is still shapeless: grinding a vague brief into a clear path, then building it grid by grid."
+      },
+      {
+        "zh": "东方审美于我，不是符号的堆叠，而是分寸感：留白与密度、克制与趣味、秩序与一次恰到好处的意外。它藏在一张网格的比例里，也藏在一次点击的回弹里。下一阶段，我会继续向游戏开发、3D 建模与影像实验延伸，让器物、屏幕与空间彼此照应。",
+        "en": "For me, the Eastern sensibility is less about ornament than about measure: space against density, restraint against wit, order against one well-placed surprise. It lives in the proportion of a grid and in the rebound of a single click. Next, I am extending into game development, 3D modelling and moving image — so objects, screens and spaces can answer one another."
+      }
+    ],
+    "plate": {
+      "src": "/art/preface-plate.svg",
+      "alt": {
+        "zh": "工作台静物：宣纸、砚台、朱砂圆日与松枝",
+        "en": "Studio still life: paper, inkstone, a vermilion sun and a pine branch"
+      },
+      "caption": {
+        "zh": "工作台速写，亦是本站的色彩底稿。",
+        "en": "A sketch of the worktable, and the colour key to this site."
+      },
+      "quote": { "zh": "器以载道，界面亦然。", "en": "Objects carry ideas; so do interfaces." }
+    },
+    "practice": {
+      "title": { "zh": "新六艺", "en": "Six Disciplines" },
+      "intro": {
+        "zh": "把传统“六艺”翻译成今天的创作方法：它们不是六条互不相干的技能，而是一套从问题到成品的闭环。",
+        "en": "The classical “Six Arts”, translated for a contemporary practice: not six unrelated skills, but one loop from question to shipped work."
+      },
+      "items": [
+        {
+          "key": "strategy",
+          "glyph": "策",
+          "color": "indigo",
+          "name": { "zh": "策", "en": "Frame" },
+          "title": { "zh": "产品策略与问题定义", "en": "Product strategy & framing" },
+          "desc": {
+            "zh": "先问对问题。把一句模糊的诉求，拆成可验证的用户、场景与边界条件，再决定做什么、不做什么。",
+            "en": "Ask the right question first. I turn a vague brief into testable users, contexts and constraints — then decide what to make and what to leave out."
+          },
+          "level": 88,
+          "tools": ["需求梳理", "用户研究", "产品定位", "路线图"]
+        },
+        {
+          "key": "structure",
+          "glyph": "构",
+          "color": "azurite",
+          "name": { "zh": "构", "en": "Structure" },
+          "title": { "zh": "信息架构与交互", "en": "Information architecture & interaction" },
+          "desc": {
+            "zh": "像编辑排目录一样组织复杂内容；用流程、线框与原型，把每一步操作放在它该在的位置。",
+            "en": "Organising complexity the way an editor sets a table of contents; flows, wireframes and prototypes put every action where it belongs."
+          },
+          "level": 90,
+          "tools": ["信息架构", "用户流程", "线框原型", "可用性测试"]
+        },
+        {
+          "key": "paint",
+          "glyph": "绘",
+          "color": "vermilion",
+          "name": { "zh": "绘", "en": "Paint" },
+          "title": { "zh": "视觉与品牌设计", "en": "Visual & brand design" },
+          "desc": {
+            "zh": "从字、色、版式到动态识别，找到只属于这个品牌的语气，并把它写成可执行的设计系统。",
+            "en": "From type, colour and layout to motion identity, I find the tone only this brand can own — then codify it into a working design system."
+          },
+          "level": 92,
+          "tools": ["品牌识别", "编辑排版", "设计系统", "插画视觉"]
+        },
+        {
+          "key": "motion",
+          "glyph": "动",
+          "color": "gamboge",
+          "name": { "zh": "动", "en": "Motion" },
+          "title": { "zh": "动效与叙事", "en": "Motion & narrative" },
+          "desc": {
+            "zh": "动效不是装饰，是标点。用节奏、缓动与转场，告诉访客哪里轻、哪里重、下一步去哪里。",
+            "en": "Motion is punctuation, not decoration. Rhythm, easing and transitions tell visitors what is light, what matters and where to go next."
+          },
+          "level": 84,
+          "tools": ["交互动效", "滚动叙事", "微交互", "故事板"]
+        },
+        {
+          "key": "craft",
+          "glyph": "工",
+          "color": "jade",
+          "name": { "zh": "工", "en": "Craft" },
+          "title": { "zh": "前端与全栈工程", "en": "Front-end & full-stack engineering" },
+          "desc": {
+            "zh": "把设计稿当作施工图来尊重：语义化的结构、经得起放大的性能，以及能长期维护的代码。",
+            "en": "Treating design as a construction drawing: semantic structure, performance that survives scrutiny, and code that stays maintainable."
+          },
+          "level": 94,
+          "tools": ["TypeScript", "React / Vite", "Node.js", "无障碍与性能"]
+        },
+        {
+          "key": "narrative",
+          "glyph": "叙",
+          "color": "mauve",
+          "name": { "zh": "叙", "en": "Narrate" },
+          "title": { "zh": "内容与品牌叙事", "en": "Content & brand narrative" },
+          "desc": {
+            "zh": "写清楚，是设计的一部分。从命名、标题到完整案例，让作品被理解，也被记住。",
+            "en": "Writing clearly is part of designing. From naming and headlines to full case studies, I make work understood — and remembered."
+          },
+          "level": 86,
+          "tools": ["文案策划", "案例写作", "编辑策略", "中英双语"]
+        }
+      ],
+      "expandingLabel": { "zh": "正在延伸", "en": "Currently expanding" },
+      "expanding": [
+        { "zh": "游戏开发", "en": "Game development" },
+        { "zh": "3D 建模", "en": "3D modelling" },
+        { "zh": "影像实验", "en": "Moving image" },
+        { "zh": "视觉开发", "en": "Visual development" },
+        { "zh": "品牌咨询", "en": "Brand advisory" }
+      ]
+    }
+  },
+  "contact": {
+    "kicker": { "zh": "第七章 · 来信", "en": "Chapter Seven · Letters" },
+    "title": { "zh": "把想法，磨成器物。", "en": "Let's grind an idea into something real." },
+    "body": {
+      "zh": "无论是一个待打磨的产品、一次品牌焕新，还是一句简单的“你好”，都欢迎来信。我通常会在两个工作日内回复。",
+      "en": "Whether it's a product waiting to be sharpened, a brand ready for renewal, or simply a hello — my inbox is open. I usually reply within two working days."
+    },
+    "email": "hello@yanxu.studio",
+    "responseTime": { "zh": "约 48 小时内回复 · 工作日", "en": "Replies within ~48h · weekdays" },
+    "topics": [
+      { "id": "work", "zh": "工作邀约", "en": "Role / Work" },
+      { "id": "project", "zh": "项目合作", "en": "Project collaboration" },
+      { "id": "hello", "zh": "只是聊聊", "en": "Just say hi" },
+      { "id": "press", "zh": "转载 / 媒体", "en": "Press / Reprint" }
+    ],
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/yourname", "placeholder": true },
+      { "label": { "zh": "站酷", "en": "ZCOOL" }, "url": "https://www.zcool.com.cn/u/yourname", "placeholder": true },
+      { "label": { "zh": "小红书", "en": "Xiaohongshu" }, "url": "https://www.xiaohongshu.com/user/profile/yourname", "placeholder": true }
+    ]
+  },
+  "footer": {
+    "statement": {
+      "zh": "以东方编辑的耐心，做当代的数字器物。",
+      "en": "Eastern editorial patience, contemporary digital craft."
+    },
+    "paletteNote": { "zh": "六色相生，纸墨为底", "en": "Six pigments in cycle, on paper and ink" },
+    "palette": [
+      { "zh": "朱砂", "en": "Vermilion", "hex": "#C8462C" },
+      { "zh": "石青", "en": "Azurite", "hex": "#1F6069" },
+      { "zh": "藤黄", "en": "Gamboge", "hex": "#C8912F" },
+      { "zh": "松绿", "en": "Pine", "hex": "#2F6B50" },
+      { "zh": "青莲", "en": "Mauve", "hex": "#975A74" },
+      { "zh": "靛蓝", "en": "Indigo", "hex": "#2C4A78" }
+    ],
+    "colophon": {
+      "zh": "手工排版与编码 · Vite + React + TypeScript · 原创矢量素材",
+      "en": "Hand-set & hand-coded · Vite + React + TypeScript · Original vector artwork"
+    },
+    "fonts": "Bodoni Moda · Jost · DM Mono · Noto Serif SC (SIL OFL)"
+  }
+}

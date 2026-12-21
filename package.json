@@ -1,0 +1,41 @@
+{
+  "name": "yanxu-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "砚序 YANXU — 东方杂志感个人作品集 / An Eastern editorial portfolio for a designer-developer.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit --pretty false",
+    "lint": "eslint .",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "fonts:subset": "python scripts/subset-fonts.py",
+    "assets:render": "node scripts/render-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.5"
+  }
+}

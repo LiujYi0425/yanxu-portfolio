@@ -1,0 +1,327 @@
+/* ==========================================================================
+   砚序 YANXU · Design tokens
+   Eastern editorial palette: rice paper, ink and six mineral pigments.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('/fonts/noto-serif-sc-var.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Bodoni Moda Variable', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Bodoni Moda Variable', serif;
+  --font-sans: 'Jost Variable', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Six mineral pigments (fills / decoration) */
+  --vermilion: #c8462c;
+  --azurite: #1f6069;
+  --gamboge: #c8912f;
+  --jade: #2f6b50;
+  --mauve: #975a74;
+  --indigo: #2c4a78;
+
+  /* Text-safe inks on paper (light theme defaults) */
+  --vermilion-ink: #9e301c;
+  --azurite-ink: #164f57;
+  --gamboge-ink: #74500f;
+  --jade-ink: #20523b;
+  --mauve-ink: #733d56;
+  --indigo-ink: #223b63;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --gutter: clamp(20px, 4.6vw, 68px);
+
+  /* Layout */
+  --header-h: 78px;
+  --max-w: 1480px;
+}
+
+/* ---------- Light theme · 宣纸 Rice Paper ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f2e9d9;
+  --paper-2: #e9dec9;
+  --paper-3: #faf5ea;
+  --paper-deep: #ddd0b8;
+  --ink: #1d1a16;
+  --ink-2: #3b352c;
+  --muted: #655b4c;
+  --faint: #695f50;
+  --ink-ink: #1d1a16;
+  --line: rgba(29, 26, 22, 0.16);
+  --line-strong: rgba(29, 26, 22, 0.34);
+  --card: #f8f2e6;
+  --card-glass: rgba(248, 242, 230, 0.76);
+  --header-glass: rgba(242, 233, 217, 0.93);
+  --shadow-soft: 0 24px 60px -28px rgba(42, 31, 14, 0.32);
+  --shadow-card: 0 30px 70px -34px rgba(42, 31, 14, 0.42);
+  --grain-opacity: 0.3;
+  --grain-blend: multiply;
+  --contact-bg: #1e3558;
+  --contact-fg: #f2e9d9;
+  --on-dark: #f0e7d5;
+  --on-dark-2: #c9bea8;
+  --on-dark-line: rgba(240, 231, 213, 0.16);
+  --focus: #1f6069;
+}
+
+/* ---------- Dark theme · 夜墨 Night Ink ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #16130f;
+  --paper-2: #1d1914;
+  --paper-3: #221d17;
+  --paper-deep: #2c251c;
+  --ink: #f0e7d6;
+  --ink-2: #d6cbb7;
+  --muted: #a99d89;
+  --faint: #938875;
+  --ink-ink: #f0e7d6;
+  --line: rgba(240, 231, 214, 0.15);
+  --line-strong: rgba(240, 231, 214, 0.32);
+  --card: #1e1a14;
+  --card-glass: rgba(30, 26, 20, 0.74);
+  --header-glass: rgba(22, 19, 15, 0.92);
+  --shadow-soft: 0 26px 60px -24px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 34px 80px -30px rgba(0, 0, 0, 0.7);
+  --grain-opacity: 0.34;
+  --grain-blend: soft-light;
+  --contact-bg: #15243d;
+  --contact-fg: #f0e7d6;
+  --focus: #e8bd67;
+
+  --vermilion-ink: #f08c73;
+  --azurite-ink: #7cc7ce;
+  --gamboge-ink: #e8bd67;
+  --jade-ink: #8bcbac;
+  --mauve-ink: #dda3ba;
+  --indigo-ink: #a2b9e2;
+}
+
+/* Permanent dark surfaces brighten their accent inks regardless of theme */
+.section--dark,
+.site-footer,
+.contact,
+.preloader {
+  --vermilion-ink: #f08c73;
+  --azurite-ink: #7cc7ce;
+  --gamboge-ink: #e8bd67;
+  --jade-ink: #8bcbac;
+  --mauve-ink: #dda3ba;
+  --indigo-ink: #a2b9e2;
+}
+
+[data-theme='dark'] .hero-line.is-accent,
+[data-theme='dark'] .plate-quote {
+  --vermilion: #e87055;
+}
+
+/* ---------- Colour-bearing scope classes ---------- */
+.c-ink {
+  --c: var(--ink);
+  --c-ink: var(--ink-ink);
+  --on-c: var(--paper);
+}
+.c-vermilion {
+  --c: var(--vermilion);
+  --c-ink: var(--vermilion-ink);
+  --on-c: #fffaf0;
+}
+.c-azurite {
+  --c: var(--azurite);
+  --c-ink: var(--azurite-ink);
+  --on-c: #f8f2e4;
+}
+.c-gamboge {
+  --c: var(--gamboge);
+  --c-ink: var(--gamboge-ink);
+  --on-c: #1d1a16;
+}
+.c-jade {
+  --c: var(--jade);
+  --c-ink: var(--jade-ink);
+  --on-c: #f6f1e3;
+}
+.c-mauve {
+  --c: var(--mauve);
+  --c-ink: var(--mauve-ink);
+  --on-c: #fff6ee;
+}
+.c-indigo {
+  --c: var(--indigo);
+  --c-ink: var(--indigo-ink);
+  --on-c: #f6f1e3;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marqueeMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatChip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sealBg {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sealPop {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.35);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-3deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes meterGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}

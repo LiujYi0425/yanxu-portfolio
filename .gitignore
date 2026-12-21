@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+artifacts
+scripts/fonts-src
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea

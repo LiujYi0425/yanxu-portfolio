@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
+  <title id="t">昼夜 DAY / NIGHT — 城市光影互动展封面</title>
+  <desc id="d">画面一分为二：左侧宣纸底上的藤黄太阳与靛蓝「昼」，右侧靛蓝夜色里的月牙与「夜」。</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22365C"/>
+      <stop offset="1" stop-color="#101C36"/>
+    </linearGradient>
+    <linearGradient id="daySun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDBE63"/>
+      <stop offset="1" stop-color="#C9912F"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F2E9D9" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#F2E9D9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dayDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#22365C" opacity=".16"/>
+    </pattern>
+    <pattern id="nightDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#F2E7D2" opacity=".12"/>
+    </pattern>
+  </defs>
+
+  <!-- left · day -->
+  <rect x="0" y="0" width="600" height="900" fill="#F2E7D2"/>
+  <rect x="0" y="0" width="600" height="900" fill="url(#dayDots)"/>
+  <g stroke="#22365C" stroke-opacity=".16" stroke-width="1.5">
+    <path d="M0 150h600M0 750h600M150 0v900M450 0v900"/>
+  </g>
+  <!-- right · night -->
+  <rect x="600" y="0" width="600" height="900" fill="url(#night)"/>
+  <rect x="600" y="0" width="600" height="900" fill="url(#nightDots)"/>
+  <g stroke="#F2E7D2" stroke-opacity=".1" stroke-width="1.5">
+    <path d="M600 150h600M600 750h600M750 0v900M1050 0v900"/>
+  </g>
+
+  <!-- orbit crossing both -->
+  <circle cx="600" cy="380" r="252" fill="none" stroke="#C8912F" stroke-width="2" stroke-dasharray="4 10"/>
+  <circle cx="600" cy="380" r="316" fill="none" stroke="#22365C" stroke-opacity=".22" stroke-width="1.5"/>
+  <circle cx="600" cy="380" r="316" fill="none" stroke="#F2E7D2" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="316 1000"/>
+
+  <!-- sun -->
+  <circle cx="300" cy="342" r="210" fill="url(#daySun)"/>
+  <circle cx="300" cy="342" r="236" fill="none" stroke="#22365C" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 8"/>
+  <circle cx="300" cy="342" r="158" fill="none" stroke="#FBF4E6" stroke-opacity=".35" stroke-width="2"/>
+  <g fill="none" stroke="#FBF4E6" stroke-opacity=".45" stroke-width="2">
+    <path d="M196 300c52-28 108-32 172-8"/>
+    <path d="M178 352c72-34 148-34 232-4"/>
+  </g>
+  <!-- rays -->
+  <g stroke="#22365C" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M300 84v-26M300 626v-26M42 342h-26M584 342h-26M118 160l-18-18M482 524l18 18M118 524l-18 18M482 160l18-18"/>
+  </g>
+
+  <!-- moon -->
+  <circle cx="900" cy="342" r="182" fill="url(#halo)"/>
+  <path d="M946 212a142 142 0 1 0 38 244 126 126 0 1 1-38-244Z" fill="#F2E7D2"/>
+  <circle cx="900" cy="342" r="172" fill="none" stroke="#E0AE52" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 9"/>
+  <g fill="#F2E7D2">
+    <circle cx="720" cy="170" r="3"/><circle cx="1060" cy="196" r="4"/><circle cx="1090" cy="420" r="2.5"/>
+    <circle cx="770" cy="480" r="2.5"/><circle cx="1000" cy="110" r="2.5"/><circle cx="660" cy="300" r="2"/>
+    <circle cx="1110" cy="300" r="2"/><circle cx="830" cy="110" r="2"/>
+  </g>
+  <g stroke="#E0AE52" stroke-width="2" stroke-linecap="round" opacity=".75">
+    <path d="M1016 470c20-18 42-24 66-18M700 220c16-14 34-20 54-18"/>
+  </g>
+
+  <!-- big glyphs -->
+  <text x="96" y="726" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="214" fill="#22365C">昼</text>
+  <text x="690" y="726" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="214" fill="#F2E7D2">夜</text>
+  <g fill="#22365C" opacity=".55">
+    <circle cx="478" cy="548" r="7"/><circle cx="500" cy="566" r="4"/><circle cx="520" cy="590" r="8"/><circle cx="548" cy="612" r="4"/>
+  </g>
+  <g fill="#E0AE52" opacity=".8">
+    <circle cx="662" cy="548" r="7"/><circle cx="640" cy="566" r="4"/><circle cx="620" cy="590" r="8"/><circle cx="600" cy="612" r="4"/>
+  </g>
+
+  <!-- center divider & labels -->
+  <rect x="596" y="0" width="8" height="900" fill="#C8912F"/>
+  <rect x="596" y="0" width="4" height="900" fill="#F2E7D2" opacity=".35"/>
+  <g transform="translate(600 52)">
+    <rect x="-112" y="0" width="224" height="48" rx="24" fill="#F2E7D2"/>
+    <circle cx="-84" cy="24" r="8" fill="#C8912F"/>
+    <circle cx="84" cy="24" r="8" fill="#22365C"/>
+    <text x="0" y="30" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="20" fill="#22365C">昼夜之间 · 城市体温</text>
+  </g>
+
+  <!-- typography -->
+  <text x="64" y="72" font-family="Georgia,'Songti SC',serif" font-size="16" letter-spacing="5" fill="#22365C" opacity=".75">YANXU / SELECTED WORK — 04</text>
+  <text x="1136" y="72" text-anchor="end" font-family="Georgia,'Songti SC',serif" font-size="16" letter-spacing="5" fill="#F2E7D2" opacity=".7">YANXU / SELECTED WORK — 04</text>
+  <text x="70" y="128" font-family="'Helvetica Neue',Arial,sans-serif" font-size="13" letter-spacing="4" fill="#22365C" opacity=".55">06:00 · DAYLIGHT</text>
+  <text x="1130" y="128" text-anchor="end" font-family="'Helvetica Neue',Arial,sans-serif" font-size="13" letter-spacing="4" fill="#F2E7D2" opacity=".55">24:00 · NIGHTFALL</text>
+
+  <text x="580" y="812" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-weight="600" font-size="92" fill="#22365C">DAY</text>
+  <text x="620" y="812" font-family="Georgia,serif" font-style="italic" font-weight="600" font-size="92" fill="#F2E7D2">NIGHT</text>
+  <text x="600" y="852" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Microsoft YaHei',sans-serif" font-size="16" letter-spacing="5" fill="#8C98AE">城市光影互动展 · CANVAS GENERATIVE WEB · 2024</text>
+</svg>

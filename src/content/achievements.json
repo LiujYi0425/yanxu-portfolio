@@ -1,0 +1,120 @@
+{
+  "featured": {
+    "year": "2026",
+    "color": "vermilion",
+    "seal": "新锐",
+    "title": { "zh": "年度新锐创意人", "en": "Emerging Creative of the Year" },
+    "org": { "zh": "亚洲数字设计年鉴 · 评审团大奖（示例）", "en": "Asian Digital Design Annual · Jury Prize (sample)" },
+    "desc": {
+      "zh": "因“在品牌、界面与代码之间建立了罕见而完整的个人语言”获评年度新锐。评审特别提到《昼夜》与《山外》：一个让时间成为界面，一个让山成为可以带走的器物。",
+      "en": "Recognised for “a rare, complete personal language across brand, interface and code.” The jury singled out DAY / NIGHT and SHANWAI — one makes time an interface, the other makes a mountain an object you can carry home."
+    },
+    "tags": ["个人整体实践", "评审团大奖", "第九届"]
+  },
+  "items": [
+    {
+      "id": "h1",
+      "year": "2026",
+      "type": "award",
+      "color": "azurite",
+      "title": { "zh": "互动体验 · 金奖", "en": "Interactive Experience · Gold" },
+      "org": { "zh": "华文编辑设计奖（示例）", "en": "Chinese Editorial Design Awards (sample)" },
+      "project": { "zh": "昼夜 DAY / NIGHT", "en": "DAY / NIGHT" },
+      "note": {
+        "zh": "评委评语：把“昼夜”做成了一种可被感知的界面节奏，而不是一张会动的海报。",
+        "en": "Jury note: it turns day and night into a felt interface rhythm, not merely a moving poster."
+      }
+    },
+    {
+      "id": "h2",
+      "year": "2025",
+      "type": "award",
+      "color": "jade",
+      "title": { "zh": "品牌设计 · 银奖", "en": "Brand Design · Silver" },
+      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
+      "project": { "zh": "山外 SHANWAI", "en": "SHANWAI" },
+      "note": {
+        "zh": "从海拔等高线到一把刀模，完整展示了小品牌如何用克制建立辨识度。",
+        "en": "From altitude contours to a single die-cut, it shows how restraint can give a small brand a clear silhouette."
+      }
+    },
+    {
+      "id": "h3",
+      "year": "2025",
+      "type": "milestone",
+      "color": "vermilion",
+      "title": { "zh": "开源组件库 Shuimo UI 获 1.4k Stars", "en": "Shuimo UI open-source kit reaches 1.4k stars" },
+      "org": { "zh": "GitHub 社区（示例）", "en": "GitHub community (sample)" },
+      "project": { "zh": "Shuimo UI", "en": "Shuimo UI" },
+      "note": {
+        "zh": "一套面向中文编辑排版的轻量组件与设计令牌，被 60 余个项目引用。",
+        "en": "A lightweight component and token set for Chinese editorial layout, referenced by 60+ projects."
+      }
+    },
+    {
+      "id": "h4",
+      "year": "2024",
+      "type": "award",
+      "color": "mauve",
+      "title": { "zh": "创意开发 · 评审提名", "en": "Creative Development · Jury Nominee" },
+      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
+      "project": { "zh": "一炷香 INCENSE", "en": "INCENSE" },
+      "note": {
+        "zh": "全片以“燃烧”为唯一叙事动作，将品牌从符号堆叠中解放出来。",
+        "en": "With burning as its only narrative act, the film frees the brand from stacked symbolism."
+      }
+    },
+    {
+      "id": "h5",
+      "year": "2024",
+      "type": "published",
+      "color": "indigo",
+      "title": { "zh": "专栏《慢一点的界面》", "en": "Column: Interfaces That Take Their Time" },
+      "org": { "zh": "独立设计刊物《留白》第 12 期（示例）", "en": "Independent journal LIUBAI, issue 12 (sample)" },
+      "project": { "zh": "写作 · 编辑设计", "en": "Writing · Editorial design" },
+      "note": {
+        "zh": "讨论动效节奏、等待感与留白如何成为产品的语气，并附上本站的动效令牌作为案例。",
+        "en": "On how motion pacing, waiting and whitespace become a product’s tone, using this site’s motion tokens as a case study."
+      }
+    },
+    {
+      "id": "h6",
+      "year": "2023",
+      "type": "milestone",
+      "color": "gamboge",
+      "title": { "zh": "入选独立开发者精选", "en": "Selected for Indie Makers Showcase" },
+      "org": { "zh": "独立开发者大会（示例）", "en": "Independent Makers Assembly (sample)" },
+      "project": { "zh": "墨盘 MOPAN", "en": "MOPAN" },
+      "note": {
+        "zh": "作为“本地优先、尊重离线”的案例分享产品取舍。",
+        "en": "Shared product trade-offs as a case study in local-first, offline-respecting design."
+      }
+    },
+    {
+      "id": "h7",
+      "year": "2022",
+      "type": "award",
+      "color": "vermilion",
+      "title": { "zh": "毕业设计 · 优秀奖", "en": "Graduation Project · Distinction" },
+      "org": { "zh": "南山美术学院（示例）", "en": "Nanshan Academy of Art (sample)" },
+      "project": { "zh": "《纸间》交互诗集", "en": "BETWEEN PAGES — interactive poetry" },
+      "note": {
+        "zh": "把折页、留白与呼吸感转译为触屏上的翻页节奏。",
+        "en": "Translated folded pages, margins and breath into a touch-screen reading rhythm."
+      }
+    },
+    {
+      "id": "h8",
+      "year": "2021",
+      "type": "published",
+      "color": "jade",
+      "title": { "zh": "插画年鉴入选 · 《夜航》系列", "en": "Illustration Annual selection · NIGHT PASSAGE series" },
+      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
+      "project": { "zh": "夜航 NIGHT PASSAGE", "en": "NIGHT PASSAGE" },
+      "note": {
+        "zh": "以靛蓝与金线描绘夜间水路的四幅系列插画之一，现藏于本站典藏。",
+        "en": "One of four night-river illustrations in indigo and gold, now kept in this site’s archive."
+      }
+    }
+  ]
+}
