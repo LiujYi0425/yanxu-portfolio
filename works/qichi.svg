@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
+  <title id="t">栖迟 QICHI — 内容型电商平台封面</title>
+  <desc id="d">石青月洞、茶盏、叠山与两张产品卡片构成的编辑式海报。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2E8D5"/>
+      <stop offset="1" stop-color="#E4D6BE"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25707A"/>
+      <stop offset="1" stop-color="#174C55"/>
+    </linearGradient>
+    <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCF7EC"/>
+      <stop offset="1" stop-color="#EFE4CF"/>
+    </linearGradient>
+    <clipPath id="moonClip"><circle cx="836" cy="338" r="268"/></clipPath>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1D2A2A" opacity=".14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <rect x="0" y="0" width="1200" height="900" fill="url(#dots)" opacity=".5"/>
+
+  <!-- frame & registration marks -->
+  <rect x="34" y="34" width="1132" height="832" fill="none" stroke="#1D2A2A" stroke-opacity=".35" stroke-width="1.5"/>
+  <g stroke="#C8462C" stroke-width="2">
+    <path d="M34 70h-16M34 70V54M1166 70h16M1166 70V54M34 830h-16M34 830v16M1166 830h16M1166 830v16"/>
+  </g>
+
+  <!-- moon gate -->
+  <circle cx="836" cy="338" r="286" fill="none" stroke="#1F6069" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <circle cx="836" cy="338" r="268" fill="url(#moon)"/>
+  <g clip-path="url(#moonClip)">
+    <circle cx="896" cy="248" r="64" fill="#E2B25B"/>
+    <circle cx="896" cy="248" r="82" fill="none" stroke="#F2E8D5" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M560 470c96-70 176-74 262-28 92 50 186 36 300-36v220H560Z" fill="#15444C"/>
+    <path d="M560 520c116-62 212-40 300 10 80 46 172 34 262-22v140H560Z" fill="#0F353B" opacity=".9"/>
+    <g fill="none" stroke="#F2E8D5" stroke-opacity=".28" stroke-width="1.5">
+      <path d="M600 400c120-58 258-48 472 8"/>
+      <path d="M590 436c128-58 272-46 486 10"/>
+    </g>
+    <!-- window lattice -->
+    <g stroke="#F2E8D5" stroke-opacity=".38" stroke-width="2" fill="none">
+      <path d="M836 70v536M568 338h536"/>
+      <circle cx="836" cy="338" r="190"/>
+      <path d="M676 178l320 320M996 178 676 498"/>
+    </g>
+    <rect x="586" y="88" width="52" height="120" rx="26" fill="#F2E8D5" opacity=".2"/>
+  </g>
+  <circle cx="836" cy="338" r="268" fill="none" stroke="#F4ECDB" stroke-width="5"/>
+  <circle cx="836" cy="338" r="278" fill="none" stroke="#1F6069" stroke-width="2"/>
+
+  <!-- foreground hills -->
+  <path d="M0 760c150-72 280-94 420-42 120 44 236 46 360 6 140-44 282-40 420 18v158H0Z" fill="#1F6069"/>
+  <path d="M0 812c190-46 366-38 524 12 112 36 224 34 334-4 114-40 228-36 342 6v74H0Z" fill="#174D55"/>
+  <g fill="none" stroke="#E9C67F" stroke-opacity=".55" stroke-width="1.6">
+    <path d="M0 786c190-50 380-46 580 8 180 48 396 42 620-18"/>
+    <path d="M40 824c220-44 420-32 600 14 160 40 356 32 520-12"/>
+  </g>
+
+  <!-- product cards -->
+  <g transform="rotate(-7 760 620)">
+    <rect x="648" y="500" width="230" height="286" rx="14" fill="url(#cardg)" stroke="#1D2A2A" stroke-opacity=".3" stroke-width="2"/>
+    <rect x="668" y="520" width="190" height="132" rx="8" fill="#DCE7E0"/>
+    <path d="M712 580c10 24 24 36 46 36s36-12 46-36Z" fill="#1F6069"/>
+    <ellipse cx="758" cy="580" rx="46" ry="9" fill="#2B7A83"/>
+    <circle cx="758" cy="612" r="4" fill="#C8912F"/>
+    <rect x="668" y="670" width="108" height="10" rx="5" fill="#1D2A2A" opacity=".75"/>
+    <rect x="668" y="692" width="66" height="7" rx="3.5" fill="#1D2A2A" opacity=".3"/>
+    <rect x="668" y="726" width="84" height="26" rx="13" fill="#1F6069"/>
+    <rect x="680" y="736" width="60" height="6" rx="3" fill="#F2E8D5" opacity=".8"/>
+    <circle cx="842" cy="740" r="16" fill="#C8462C"/>
+    <path d="M835 740h14M842 733v14" stroke="#FFF6EC" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <g transform="rotate(6 1000 636)">
+    <rect x="902" y="520" width="212" height="260" rx="14" fill="url(#cardg)" stroke="#1D2A2A" stroke-opacity=".3" stroke-width="2"/>
+    <rect x="920" y="538" width="176" height="118" rx="8" fill="#E9D8B8"/>
+    <path d="M964 600h88l-10 34h-68Z" fill="#C8912F"/>
+    <path d="M1008 580c-10-10 10-16 0-28M1032 582c-10-9 8-14 0-25" fill="none" stroke="#1D2A2A" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <rect x="920" y="676" width="120" height="10" rx="5" fill="#1D2A2A" opacity=".75"/>
+    <rect x="920" y="698" width="72" height="7" rx="3.5" fill="#1D2A2A" opacity=".3"/>
+    <rect x="920" y="728" width="80" height="24" rx="12" fill="none" stroke="#1F6069" stroke-width="2"/>
+  </g>
+
+  <!-- tea bowl on plinth -->
+  <g>
+    <ellipse cx="486" cy="742" rx="150" ry="22" fill="#0F353B" opacity=".28"/>
+    <path d="M356 616c14 70 56 108 124 108s110-38 124-108Z" fill="#F4ECDB"/>
+    <path d="M356 616c14 70 56 108 124 108v-108Z" fill="#E2D3B8"/>
+    <path d="M370 640c26 26 58 38 110 38s84-12 106-36" fill="none" stroke="#1F6069" stroke-opacity=".4" stroke-width="2"/>
+    <ellipse cx="480" cy="616" rx="124" ry="20" fill="#1F6069"/>
+    <ellipse cx="480" cy="616" rx="102" ry="13" fill="#123E45"/>
+    <path d="M458 566c-16-24 12-34 0-60M498 570c-14-20 10-30 0-52" fill="none" stroke="#F2E8D5" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+    <rect x="330" y="742" width="312" height="16" rx="4" fill="#E2B25B"/>
+    <rect x="356" y="758" width="260" height="10" rx="3" fill="#1D2A2A" opacity=".25"/>
+  </g>
+
+  <!-- typography -->
+  <g fill="#1A2A2A" font-family="Georgia, 'Songti SC', 'STSong', 'SimSun', serif">
+    <text x="120" y="150" font-size="17" letter-spacing="5" fill="#1F6069">YANXU / SELECTED WORK — 01</text>
+    <text x="124" y="392" font-size="184" font-weight="700">栖</text>
+    <text x="124" y="588" font-size="184" font-weight="700">迟</text>
+  </g>
+  <text transform="translate(398 596) rotate(-90)" font-family="Georgia, serif" font-style="italic" font-size="44" letter-spacing="8" fill="#1F6069">QICHI — OBJECTS WITH A STORY</text>
+  <g font-family="'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif">
+    <text x="124" y="640" font-size="21" letter-spacing="4" fill="#1D2A2A" opacity=".72">东方器物 · 内容型电商 / 2026</text>
+    <text x="124" y="672" font-size="15" letter-spacing="3" fill="#1D2A2A" opacity=".5">EDITORIAL COMMERCE · REACT · HEADLESS CMS</text>
+  </g>
+
+  <!-- seal -->
+  <g transform="translate(1080 752) rotate(5)">
+    <rect width="64" height="64" rx="8" fill="#C8462C"/>
+    <rect x="5" y="5" width="54" height="54" rx="5" fill="none" stroke="#FFF3E4" stroke-opacity=".5"/>
+    <text x="32" y="45" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="36" fill="#FFF6EC">栖</text>
+  </g>
+</svg>

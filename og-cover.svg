@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">砚序 YANXU — 独立设计师与创意开发者作品集</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4ECDC"/>
+      <stop offset="1" stop-color="#E6D8C0"/>
+    </linearGradient>
+    <radialGradient id="p1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F6069" stop-opacity=".85"/><stop offset="1" stop-color="#1F6069" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C8462C" stop-opacity=".8"/><stop offset="1" stop-color="#C8462C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C8912F" stop-opacity=".85"/><stop offset="1" stop-color="#C8912F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2F6B50" stop-opacity=".8"/><stop offset="1" stop-color="#2F6B50" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p5" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#975A74" stop-opacity=".8"/><stop offset="1" stop-color="#975A74" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p6" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2C4A78" stop-opacity=".8"/><stop offset="1" stop-color="#2C4A78" stop-opacity="0"/></radialGradient>
+    <clipPath id="moon"><circle cx="958" cy="316" r="212"/></clipPath>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1D1A16" opacity=".13"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grain)"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#1D1A16" stroke-opacity=".3" stroke-width="1.5"/>
+
+  <!-- left copy -->
+  <g transform="translate(76 82)">
+    <rect width="48" height="48" rx="11" fill="#C8462C"/>
+    <rect x="5" y="5" width="38" height="38" rx="7" fill="none" stroke="#FAF3E4" stroke-opacity=".45" stroke-width="1.4"/>
+    <path d="M15 19l9 11 9-11M24 30v10" fill="none" stroke="#FAF3E4" stroke-width="4.2" stroke-linecap="square"/>
+    <circle cx="35" cy="35" r="3.4" fill="#E3B45C"/>
+    <text x="64" y="24" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" font-size="25" letter-spacing="7" fill="#1D1A16">砚序</text>
+    <text x="65" y="42" font-family="'DM Mono',Consolas,monospace" font-size="10" letter-spacing="3.5" fill="#655B4C">YANXU · ATELIER</text>
+  </g>
+  <text x="76" y="186" font-family="'DM Mono',Consolas,monospace" font-size="13" letter-spacing="3.5" fill="#164F57">ISSUE 01 · 独立设计师与创意开发者 / PORTFOLIO 2026—27</text>
+  <g font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-weight="900" fill="#1D1A16">
+    <text x="72" y="308" font-size="88" letter-spacing="-2">以代码为砚，</text>
+    <text x="72" y="414" font-size="88" letter-spacing="-2" fill="#C8462C">磨出可用的美。</text>
+  </g>
+  <path d="M430 432c88-10 180 2 292-8" fill="none" stroke="#C8462C" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <text x="76" y="474" font-family="Georgia,'Songti SC',serif" font-style="italic" font-size="25" fill="#3B352C">Software · Apps · Web — with an Eastern editorial eye.</text>
+  <g font-family="'Helvetica Neue',Arial,'Microsoft YaHei',sans-serif" font-size="17" fill="#3B352C">
+    <text x="76" y="522">作品选 · 荣誉 · 履历 · 图像 / 影像 / IP 典藏</text>
+  </g>
+  <!-- six pigments -->
+  <g transform="translate(76 556)">
+    <rect width="60" height="10" fill="#C8462C"/><rect x="60" width="60" height="10" fill="#1F6069"/>
+    <rect x="120" width="60" height="10" fill="#C8912F"/><rect x="180" width="60" height="10" fill="#2F6B50"/>
+    <rect x="240" width="60" height="10" fill="#975A74"/><rect x="300" width="60" height="10" fill="#2C4A78"/>
+    <text x="380" y="10" font-family="'DM Mono',Consolas,monospace" font-size="11" letter-spacing="3" fill="#655B4C">SIX PIGMENTS · PAPER &amp; INK</text>
+  </g>
+
+  <!-- right moon window -->
+  <circle cx="958" cy="316" r="236" fill="none" stroke="#1D1A16" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 8"/>
+  <g clip-path="url(#moon)">
+    <rect x="746" y="104" width="424" height="424" fill="#F0E5D2"/>
+    <circle cx="900" cy="262" r="190" fill="url(#p1)"/>
+    <circle cx="1030" cy="360" r="180" fill="url(#p2)"/>
+    <circle cx="930" cy="430" r="170" fill="url(#p3)"/>
+    <circle cx="1070" cy="220" r="140" fill="url(#p4)"/>
+    <circle cx="820" cy="400" r="140" fill="url(#p5)"/>
+    <circle cx="990" cy="300" r="120" fill="url(#p6)"/>
+    <g fill="none" stroke="#1D1A16" stroke-opacity=".16" stroke-width="1.5">
+      <circle cx="958" cy="316" r="150"/><circle cx="958" cy="316" r="104"/><circle cx="958" cy="316" r="58"/>
+    </g>
+  </g>
+  <circle cx="958" cy="316" r="212" fill="none" stroke="#F8F1E3" stroke-width="6"/>
+  <circle cx="958" cy="316" r="218" fill="none" stroke="#1D1A16" stroke-opacity=".45" stroke-width="1.6"/>
+  <g transform="translate(774 424) rotate(-8)">
+    <rect width="74" height="74" rx="9" fill="#C8462C"/>
+    <rect x="5.5" y="5.5" width="63" height="63" rx="5" fill="none" stroke="#FAF3E4" stroke-opacity=".45" stroke-width="1.6"/>
+    <path d="M23 24l14 17 14-17M37 41v16" fill="none" stroke="#FAF3E4" stroke-width="6" stroke-linecap="square"/>
+    <circle cx="53" cy="53" r="5" fill="#E3B45C"/>
+  </g>
+  <text x="958" y="592" text-anchor="middle" font-family="'DM Mono',Consolas,monospace" font-size="11" letter-spacing="4" fill="#655B4C">FIG. 01 — WHERE INK MEETS PIGMENT</text>
+</svg>
