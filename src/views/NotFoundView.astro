@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../types';
+import { getUi } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/"
+  title={`404 — ${t.notFound.title}`}
+  description={t.notFound.body}
+  noindex
+>
+  <section class="not-found container" aria-labelledby="not-found-title">
+    <div>
+      <p class="eyebrow" style="justify-content: center">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {t.notFound.eyebrow}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">404</span>
+      </p>
+      <h1 id="not-found-title">{t.notFound.title}</h1>
+      <p>{t.notFound.body}</p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href={localizedPath(locale, '/')}>
+          <Icon name="arrow-left" size={15} />
+          {t.notFound.backHome}
+        </a>
+        <a class="btn btn--glass" href={localizedPath(locale, '/work/')}>{t.notFound.viewWork}</a>
+        <a class="btn btn--glass" href={localizedPath(locale, '/contact/')}>{t.notFound.contact}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

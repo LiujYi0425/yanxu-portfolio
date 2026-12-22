@@ -1,0 +1,130 @@
+---
+import type { Locale } from '../types';
+import { contactTopics, getUi, siteData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../islands/ContactForm';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const topics = contactTopics(locale);
+const privacyHref = localizedPath(locale, '/privacy/');
+const labels = {
+  formTitle: t.contact.formTitle,
+  formEn: t.contact.formEn,
+  formLead: t.contact.formLead,
+  name: t.contact.name,
+  namePlaceholder: t.contact.namePlaceholder,
+  email: t.contact.email,
+  emailPlaceholder: t.contact.emailPlaceholder,
+  topic: t.contact.topic,
+  message: t.contact.message,
+  messagePlaceholder: t.contact.messagePlaceholder,
+  messageHint: t.contact.messageHint,
+  consent: t.contact.consent,
+  privacyLink: t.contact.privacyLink,
+  submit: t.contact.submit,
+  submitting: t.contact.submitting,
+  again: t.contact.again,
+  successTitle: t.contact.successTitle,
+  successBody: t.contact.successBody,
+  fallbackTitle: t.contact.fallbackTitle,
+  fallbackBody: t.contact.fallbackBody,
+  fallbackAction: t.contact.fallbackAction,
+  errorTitle: t.contact.errorTitle,
+  errorBody: t.contact.errorBody,
+  honeypot: t.contact.honeypot,
+  required: t.contact.required,
+  errors: t.contact.errors,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/contact/"
+  title={`${t.contact.eyebrow} — ${siteData.brand.mark}`}
+  description={t.contact.lead}
+>
+  <div class="contact-page container">
+    <div class="contact-layout">
+      <aside class="contact-aside" aria-labelledby="contact-title">
+        <p class="eyebrow">
+          <i class="eyebrow__dot" aria-hidden="true"></i>
+          {t.contact.eyebrow}
+          <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+        </p>
+        <h1 id="contact-title">{t.contact.title}</h1>
+        <p class="contact-aside__lead">{t.contact.lead}</p>
+
+        <div class="contact-email-card">
+          <span class="mini-label">{t.contact.direct}</span>
+          <a class="contact-email" href={`mailto:${siteData.contact.email}`}>
+            <Icon name="mail" size={19} />
+            {siteData.contact.email}
+          </a>
+          <button type="button" class="btn btn--glass btn--sm" data-copy-email={siteData.contact.email}>
+            <Icon name="copy" size={14} />
+            {t.contact.copyEmail}
+          </button>
+        </div>
+
+        <div class="contact-facts">
+          <span class="glass-pill">
+            <Icon name="clock" size={14} />
+            {t.contact.responseLabel}: {siteData.contact.responseTime[locale]}
+          </span>
+          <span class="glass-pill">
+            <Icon name="globe" size={14} />
+            {t.contact.timezoneLabel}: {siteData.profile.timezone}
+          </span>
+          <span class="glass-pill">{siteData.profile.status[locale]}</span>
+        </div>
+
+        <p class="mini-label contact-block-label">{t.contact.elsewhere}</p>
+        <ul class="social-list">
+          {siteData.contact.socials.map((social) => (
+            <li>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-placeholder-link={social.placeholder ? 'true' : undefined}
+                data-placeholder-message={social.placeholder ? t.common.placeholderLink : undefined}
+              >
+                {social.label[locale]}
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="contact-cv-link">
+          <span class="mini-label contact-block-label">{t.contact.cvLabel}</span>
+          <a class="link-arrow" href={withBase(siteData.contact.cvUrl)} download>
+            <Icon name="download" size={14} />
+            {t.about.downloadCv}
+          </a>
+        </p>
+      </aside>
+
+      <div class="contact-panel">
+        <ContactForm
+          client:visible
+          locale={locale}
+          labels={labels}
+          topics={topics}
+          email={siteData.contact.email}
+          privacyHref={privacyHref}
+        />
+        <noscript>
+          <p class="no-js-note">{t.contact.noJsNote}</p>
+        </noscript>
+        <p class="form-privacy">
+          {t.contact.privacyPrefix} <a class="link-arrow" href={privacyHref}>{t.contact.privacyLink}</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

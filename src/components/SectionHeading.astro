@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  glyph?: string;
+  side?: string;
+  id?: string;
+}
+const { eyebrow, title, lead, glyph, side, id } = Astro.props;
+---
+<header class="section-head">
+  <div class="section-head__main">
+    <p class="eyebrow">
+      <i class="eyebrow__dot" aria-hidden="true"></i>
+      {eyebrow}
+      {glyph && <span class="glyph" lang="zh-Hans" aria-hidden="true">{glyph}</span>}
+    </p>
+    <h2 id={id} class="section-head__title">{title}</h2>
+    {lead && <p class="section-head__lead">{lead}</p>}
+  </div>
+  {side && <div class="section-head__side"><span class="glass-pill">{side}</span></div>}
+</header>

@@ -1,0 +1,97 @@
+---
+import type { Locale } from '../types';
+import { getUi, siteData } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+interface Props { locale: Locale; logicalPath: string; }
+const { locale, logicalPath } = Astro.props;
+const t = getUi(locale);
+const other: Locale = locale === 'en' ? 'zh' : 'en';
+const section = logicalPath.startsWith('/work') ? 'work' : logicalPath.startsWith('/archive') ? 'archive' : logicalPath.startsWith('/about') ? 'about' : logicalPath.startsWith('/contact') ? 'contact' : '';
+const moods = ['oat', 'porcelain', 'clay'] as const;
+const moodLabels = { oat: t.mood.oat, porcelain: t.mood.porcelain, clay: t.mood.clay };
+const moodZh = { oat: t.mood.oatZh, porcelain: t.mood.porcelainZh, clay: t.mood.clayZh };
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localizedPath(locale, '/')}>
+      <Logo locale={locale} />
+    </a>
+    <nav class="site-nav" aria-label={t.header.navLabel}>
+      {siteData.nav.map((item) => (
+        <a
+          class:list={['nav-link', section === item.id && 'is-active']}
+          href={localizedPath(locale, item.href)}
+          aria-current={section === item.id ? 'page' : undefined}
+        >{locale === 'zh' ? item.zh : item.en}</a>
+      ))}
+    </nav>
+    <div class="header-tools">
+      <a
+        class="locale-link"
+        href={localizedPath(other, logicalPath)}
+        hreflang={other === 'zh' ? 'zh-CN' : 'en'}
+        lang={other === 'zh' ? 'zh-CN' : 'en'}
+        aria-label={`${other === 'zh' ? t.common.languageLinkToZh : 'EN'} — ${other === 'zh' ? t.common.languageAriaZh : 'Switch to English'}`}
+      >{other === 'zh' ? '中文' : 'EN'}</a>
+      <a class:list={['btn', 'btn--primary', 'btn--sm', 'header-cta']} href={localizedPath(locale, '/contact/')} aria-current={section === 'contact' ? 'page' : undefined}>
+        <span>{t.nav.contact}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label={t.common.openMenu} aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        <Icon name="menu" size={19} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="mobile-menu" aria-label={t.common.mobileNavLabel}>
+  <div class="mobile-menu__panel glass-strong">
+    <div class="mobile-menu__head">
+      <Logo locale={locale} />
+      <button class="icon-btn" type="button" aria-label={t.common.closeMenu} data-menu-close>
+        <Icon name="close" size={19} />
+      </button>
+    </div>
+    <p class="eyebrow">
+      <i class="eyebrow__dot" aria-hidden="true"></i>
+      {t.header.menuSub}
+      <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.folio}</span>
+    </p>
+    <nav class="mobile-menu__list" aria-label={t.header.navLabel}>
+      {siteData.nav.map((item, index) => (
+        <a class:list={['mm-link', section === item.id && 'is-active']} href={localizedPath(locale, item.href)} aria-current={section === item.id ? 'page' : undefined}>
+          <span class="mm-link__index">{String(index + 1).padStart(2, '0')}</span>
+          <span>{locale === 'zh' ? item.zh : item.en}</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      ))}
+      <a class:list={['mm-link', section === 'contact' && 'is-active']} href={localizedPath(locale, '/contact/')} aria-current={section === 'contact' ? 'page' : undefined}>
+        <span class="mm-link__index">04</span>
+        <span>{t.nav.contact}</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="mobile-menu__link" href={localizedPath(other, logicalPath)} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>
+        <span>{t.common.languageLabel}</span><span>{other === 'zh' ? '中文' : 'EN'}</span>
+      </a>
+      <a class="mobile-menu__link" href={localizedPath(locale, '/privacy/')}>
+        <span>{t.footer.privacyLink}</span><Icon name="arrow-right" size={14} />
+      </a>
+      <div>
+        <p class="mini-label">{t.mood.label}</p>
+        <div class="palette-group" role="group" aria-label={t.footer.appearanceLabel}>
+          {moods.map((mood) => (
+            <button type="button" class="palette-option" data-mood-option={mood} aria-pressed={mood === 'oat'}>
+              <i style={`background:${mood === 'oat' ? '#8FA98C' : mood === 'porcelain' ? '#9DC5DA' : '#D69A78'}`}></i>
+              <span>{moodLabels[mood]}</span><small lang="zh-Hans">{moodZh[mood]}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

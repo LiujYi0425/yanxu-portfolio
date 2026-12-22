@@ -1,0 +1,14 @@
+---
+import { worksData } from '../../../lib/content';
+import CaseView from '../../../views/CaseView.astro';
+
+export function getStaticPaths() {
+  return worksData.items.map((work) => ({
+    params: { slug: work.slug },
+    props: { slug: work.slug },
+  }));
+}
+
+const { slug } = Astro.props as { slug: string };
+---
+<CaseView locale="zh" slug={slug} />

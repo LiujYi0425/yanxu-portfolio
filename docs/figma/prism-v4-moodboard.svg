@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" width="1600" height="1180" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.28 0 0 0 0 0.23 0 0 0 0 0.17 0 0 0 0.22 0"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#665D52"/></marker>
+  </defs>
+  <rect width="1600" height="1180" fill="#F7F3EB"/>
+  <text x="64" y="82" font-family="Georgia, serif" font-size="56" fill="#2C2925">PRISM v4 — Light Paper, Clear Evidence</text>
+  <text x="66" y="118" font-size="14" fill="#665D52" letter-spacing="4">MOODBOARD · THREE LIGHT PALETTES · ACCENT INK / SOFT TINT PAIRS · TYPE ROLES · MATERIAL RULES</text>
+  <line x1="64" y1="142" x2="1536" y2="142" stroke="#2C2925" stroke-opacity=".15"/><rect x="64" y="172" width="1472" height="188" rx="26" fill="#F3EEE5" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="92" y="214" font-family="Georgia, serif" font-size="29" fill="#2C2925">Oat Garden</text>
+    <text x="92" y="238" font-size="12" fill="#665D52" letter-spacing="2">燕麦 · BG #F3EEE5 · PAPER #FBF8F2</text>
+    <rect x="92" y="260" width="250" height="70" rx="16" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="108" y="286" font-size="11" fill="#2C2925" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="306" font-size="10" fill="#665D52" letter-spacing="1.2">FLAT PAPER · NO GLOSS · NO DARK</text><circle cx="390" cy="222" r="25" fill="#8FA98C"/>
+      <rect x="360" y="258" width="60" height="22" rx="11" fill="#E4EDE0"/>
+      <text x="390" y="273" text-anchor="middle" font-size="7.5" fill="#34533A" font-family="'Courier New', monospace">a1s</text>
+      <rect x="360" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="390" y="301" text-anchor="middle" font-size="7.5" fill="#34533A" font-family="'Courier New', monospace">#8FA98C</text><circle cx="486" cy="222" r="25" fill="#D9956F"/>
+      <rect x="456" y="258" width="60" height="22" rx="11" fill="#F7E4D6"/>
+      <text x="486" y="273" text-anchor="middle" font-size="7.5" fill="#7A3F22" font-family="'Courier New', monospace">a2s</text>
+      <rect x="456" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="486" y="301" text-anchor="middle" font-size="7.5" fill="#7A3F22" font-family="'Courier New', monospace">#D9956F</text><circle cx="582" cy="222" r="25" fill="#E3C77A"/>
+      <rect x="552" y="258" width="60" height="22" rx="11" fill="#F8EFD8"/>
+      <text x="582" y="273" text-anchor="middle" font-size="7.5" fill="#6B5214" font-family="'Courier New', monospace">a3s</text>
+      <rect x="552" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="582" y="301" text-anchor="middle" font-size="7.5" fill="#6B5214" font-family="'Courier New', monospace">#E3C77A</text><circle cx="678" cy="222" r="25" fill="#9BB7C9"/>
+      <rect x="648" y="258" width="60" height="22" rx="11" fill="#E5EEF4"/>
+      <text x="678" y="273" text-anchor="middle" font-size="7.5" fill="#2F546D" font-family="'Courier New', monospace">a4s</text>
+      <rect x="648" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="678" y="301" text-anchor="middle" font-size="7.5" fill="#2F546D" font-family="'Courier New', monospace">#9BB7C9</text><circle cx="774" cy="222" r="25" fill="#B9A7C9"/>
+      <rect x="744" y="258" width="60" height="22" rx="11" fill="#EEE8F3"/>
+      <text x="774" y="273" text-anchor="middle" font-size="7.5" fill="#533F6B" font-family="'Courier New', monospace">a5s</text>
+      <rect x="744" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="774" y="301" text-anchor="middle" font-size="7.5" fill="#533F6B" font-family="'Courier New', monospace">#B9A7C9</text><circle cx="870" cy="222" r="25" fill="#D9A3A6"/>
+      <rect x="840" y="258" width="60" height="22" rx="11" fill="#F7E8E7"/>
+      <text x="870" y="273" text-anchor="middle" font-size="7.5" fill="#7A3F43" font-family="'Courier New', monospace">a6s</text>
+      <rect x="840" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="870" y="301" text-anchor="middle" font-size="7.5" fill="#7A3F43" font-family="'Courier New', monospace">#D9A3A6</text><circle cx="966" cy="222" r="25" fill="#84B8A8"/>
+      <rect x="936" y="258" width="60" height="22" rx="11" fill="#E1EFEA"/>
+      <text x="966" y="273" text-anchor="middle" font-size="7.5" fill="#2A574B" font-family="'Courier New', monospace">a7s</text>
+      <rect x="936" y="286" width="60" height="22" rx="11" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="966" y="301" text-anchor="middle" font-size="7.5" fill="#2A574B" font-family="'Courier New', monospace">#84B8A8</text><rect x="1084" y="194" width="424" height="144" rx="20" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1106" y="224" font-size="10" fill="#665D52" letter-spacing="2">SAMPLE · PAPER CARD</text>
+    <text x="1106" y="258" font-family="Georgia, serif" font-size="31" fill="#2C2925">Evidence, not noise.</text>
+    <text x="1106" y="284" font-size="12.5" font-weight="600" fill="#2C2925">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="306" font-size="10.5" fill="#665D52" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="324" font-size="11" fill="#34533A">Focus ring #3D6280 · ink #34533A</text><rect x="64" y="384" width="1472" height="188" rx="26" fill="#F5F6F2" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="92" y="426" font-family="Georgia, serif" font-size="29" fill="#2C2925">Porcelain Sky</text>
+    <text x="92" y="450" font-size="12" fill="#665D52" letter-spacing="2">晴空 · BG #F5F6F2 · PAPER #FCFCF9</text>
+    <rect x="92" y="472" width="250" height="70" rx="16" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="108" y="498" font-size="11" fill="#2C2925" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="518" font-size="10" fill="#665D52" letter-spacing="1.2">FLAT PAPER · NO GLOSS · NO DARK</text><circle cx="390" cy="434" r="25" fill="#9DC5DA"/>
+      <rect x="360" y="470" width="60" height="22" rx="11" fill="#E3F0F6"/>
+      <text x="390" y="485" text-anchor="middle" font-size="7.5" fill="#2B5972" font-family="'Courier New', monospace">a1s</text>
+      <rect x="360" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="390" y="513" text-anchor="middle" font-size="7.5" fill="#2B5972" font-family="'Courier New', monospace">#9DC5DA</text><circle cx="486" cy="434" r="25" fill="#9CCBB7"/>
+      <rect x="456" y="470" width="60" height="22" rx="11" fill="#E2F0E9"/>
+      <text x="486" y="485" text-anchor="middle" font-size="7.5" fill="#2A614F" font-family="'Courier New', monospace">a2s</text>
+      <rect x="456" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="486" y="513" text-anchor="middle" font-size="7.5" fill="#2A614F" font-family="'Courier New', monospace">#9CCBB7</text><circle cx="582" cy="434" r="25" fill="#E6D48F"/>
+      <rect x="552" y="470" width="60" height="22" rx="11" fill="#F7F0D9"/>
+      <text x="582" y="485" text-anchor="middle" font-size="7.5" fill="#665118" font-family="'Courier New', monospace">a3s</text>
+      <rect x="552" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="582" y="513" text-anchor="middle" font-size="7.5" fill="#665118" font-family="'Courier New', monospace">#E6D48F</text><circle cx="678" cy="434" r="25" fill="#B7B3DB"/>
+      <rect x="648" y="470" width="60" height="22" rx="11" fill="#EBE9F6"/>
+      <text x="678" y="485" text-anchor="middle" font-size="7.5" fill="#443F80" font-family="'Courier New', monospace">a4s</text>
+      <rect x="648" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="678" y="513" text-anchor="middle" font-size="7.5" fill="#443F80" font-family="'Courier New', monospace">#B7B3DB</text><circle cx="774" cy="434" r="25" fill="#E4B4BF"/>
+      <rect x="744" y="470" width="60" height="22" rx="11" fill="#F9E8EC"/>
+      <text x="774" y="485" text-anchor="middle" font-size="7.5" fill="#804555" font-family="'Courier New', monospace">a5s</text>
+      <rect x="744" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="774" y="513" text-anchor="middle" font-size="7.5" fill="#804555" font-family="'Courier New', monospace">#E4B4BF</text><circle cx="870" cy="434" r="25" fill="#94C7C2"/>
+      <rect x="840" y="470" width="60" height="22" rx="11" fill="#E0F1EF"/>
+      <text x="870" y="485" text-anchor="middle" font-size="7.5" fill="#28615C" font-family="'Courier New', monospace">a6s</text>
+      <rect x="840" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="870" y="513" text-anchor="middle" font-size="7.5" fill="#28615C" font-family="'Courier New', monospace">#94C7C2</text><circle cx="966" cy="434" r="25" fill="#E5AA8F"/>
+      <rect x="936" y="470" width="60" height="22" rx="11" fill="#F9E5DA"/>
+      <text x="966" y="485" text-anchor="middle" font-size="7.5" fill="#864628" font-family="'Courier New', monospace">a7s</text>
+      <rect x="936" y="498" width="60" height="22" rx="11" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="966" y="513" text-anchor="middle" font-size="7.5" fill="#864628" font-family="'Courier New', monospace">#E5AA8F</text><rect x="1084" y="406" width="424" height="144" rx="20" fill="#FCFCF9" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1106" y="436" font-size="10" fill="#665D52" letter-spacing="2">SAMPLE · PAPER CARD</text>
+    <text x="1106" y="470" font-family="Georgia, serif" font-size="31" fill="#2C2925">Evidence, not noise.</text>
+    <text x="1106" y="496" font-size="12.5" font-weight="600" fill="#2C2925">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="518" font-size="10.5" fill="#665D52" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="536" font-size="11" fill="#2B5972">Focus ring #3D6A82 · ink #2B5972</text><rect x="64" y="596" width="1472" height="188" rx="26" fill="#F4EDE3" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="92" y="638" font-family="Georgia, serif" font-size="29" fill="#2C2925">Rice &amp; Clay</text>
+    <text x="92" y="662" font-size="12" fill="#665D52" letter-spacing="2">陶土 · BG #F4EDE3 · PAPER #FCF8F1</text>
+    <rect x="92" y="684" width="250" height="70" rx="16" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="108" y="710" font-size="11" fill="#2C2925" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="730" font-size="10" fill="#665D52" letter-spacing="1.2">FLAT PAPER · NO GLOSS · NO DARK</text><circle cx="390" cy="646" r="25" fill="#A8AD7C"/>
+      <rect x="360" y="682" width="60" height="22" rx="11" fill="#E9EBD9"/>
+      <text x="390" y="697" text-anchor="middle" font-size="7.5" fill="#4A5124" font-family="'Courier New', monospace">a1s</text>
+      <rect x="360" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="390" y="725" text-anchor="middle" font-size="7.5" fill="#4A5124" font-family="'Courier New', monospace">#A8AD7C</text><circle cx="486" cy="646" r="25" fill="#D69A78"/>
+      <rect x="456" y="682" width="60" height="22" rx="11" fill="#F5E2D5"/>
+      <text x="486" y="697" text-anchor="middle" font-size="7.5" fill="#784126" font-family="'Courier New', monospace">a2s</text>
+      <rect x="456" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="486" y="725" text-anchor="middle" font-size="7.5" fill="#784126" font-family="'Courier New', monospace">#D69A78</text><circle cx="582" cy="646" r="25" fill="#DDBB6C"/>
+      <rect x="552" y="682" width="60" height="22" rx="11" fill="#F7EDD3"/>
+      <text x="582" y="697" text-anchor="middle" font-size="7.5" fill="#685018" font-family="'Courier New', monospace">a3s</text>
+      <rect x="552" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="582" y="725" text-anchor="middle" font-size="7.5" fill="#685018" font-family="'Courier New', monospace">#DDBB6C</text><circle cx="678" cy="646" r="25" fill="#93A6BC"/>
+      <rect x="648" y="682" width="60" height="22" rx="11" fill="#E2E9F0"/>
+      <text x="678" y="697" text-anchor="middle" font-size="7.5" fill="#354C63" font-family="'Courier New', monospace">a4s</text>
+      <rect x="648" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="678" y="725" text-anchor="middle" font-size="7.5" fill="#354C63" font-family="'Courier New', monospace">#93A6BC</text><circle cx="774" cy="646" r="25" fill="#D6A5A0"/>
+      <rect x="744" y="682" width="60" height="22" rx="11" fill="#F6E5E3"/>
+      <text x="774" y="697" text-anchor="middle" font-size="7.5" fill="#77423E" font-family="'Courier New', monospace">a5s</text>
+      <rect x="744" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="774" y="725" text-anchor="middle" font-size="7.5" fill="#77423E" font-family="'Courier New', monospace">#D6A5A0</text><circle cx="870" cy="646" r="25" fill="#B79B82"/>
+      <rect x="840" y="682" width="60" height="22" rx="11" fill="#EEE3D9"/>
+      <text x="870" y="697" text-anchor="middle" font-size="7.5" fill="#563F2D" font-family="'Courier New', monospace">a6s</text>
+      <rect x="840" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="870" y="725" text-anchor="middle" font-size="7.5" fill="#563F2D" font-family="'Courier New', monospace">#B79B82</text><circle cx="966" cy="646" r="25" fill="#8FBAA5"/>
+      <rect x="936" y="682" width="60" height="22" rx="11" fill="#E2EFE8"/>
+      <text x="966" y="697" text-anchor="middle" font-size="7.5" fill="#2A5845" font-family="'Courier New', monospace">a7s</text>
+      <rect x="936" y="710" width="60" height="22" rx="11" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".12"/>
+      <text x="966" y="725" text-anchor="middle" font-size="7.5" fill="#2A5845" font-family="'Courier New', monospace">#8FBAA5</text><rect x="1084" y="618" width="424" height="144" rx="20" fill="#FCF8F1" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1106" y="648" font-size="10" fill="#665D52" letter-spacing="2">SAMPLE · PAPER CARD</text>
+    <text x="1106" y="682" font-family="Georgia, serif" font-size="31" fill="#2C2925">Evidence, not noise.</text>
+    <text x="1106" y="708" font-size="12.5" font-weight="600" fill="#2C2925">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="730" font-size="10.5" fill="#665D52" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="748" font-size="11" fill="#4A5124">Focus ring #3E5A78 · ink #4A5124</text><rect x="64" y="832" width="720" height="244" rx="26" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+  <text x="92" y="870" font-size="11" fill="#665D52" letter-spacing="3">TYPE ROLES</text>
+  <text x="92" y="924" font-family="Georgia, serif" font-size="52" fill="#2C2925">Instrument Serif</text>
+  <text x="92" y="954" font-size="12" fill="#665D52">Display / H1–H2 / case titles / large numbers — 400 weight, tight leading</text>
+  <text x="92" y="994" font-size="24" font-weight="700" fill="#2C2925">Manrope Variable — body copy, UI labels, buttons</text>
+  <text x="92" y="1022" font-family="'Courier New', monospace" font-size="13" fill="#665D52" letter-spacing="1.5">DM MONO · EYEBROWS · METRICS · 01 / 06 COUNTS</text>
+  <text x="92" y="1052" font-family="Georgia, serif" font-size="19" fill="#2C2925">中文点缀：作品集 · 光 · 作 · 藏 · 迹 · 信 · 私</text>
+
+  <rect x="816" y="832" width="720" height="244" rx="26" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+  <text x="844" y="870" font-size="11" fill="#665D52" letter-spacing="3">MATERIAL &amp; MOTION RULES</text>
+  <text x="844" y="910" font-size="16" font-weight="600" fill="#2C2925">1. Paper first: grain tile + pastel radial washes; cards stay flat.</text>
+  <text x="844" y="940" font-size="16" font-weight="600" fill="#2C2925">2. Frost only chrome: header, mobile menu, lightbox, footer panel.</text>
+  <text x="844" y="970" font-size="16" font-weight="600" fill="#2C2925">3. One accent pair per mood: a2 warm primary, a1 green secondary.</text>
+  <text x="844" y="1000" font-size="16" font-weight="600" fill="#2C2925">4. Motion is a response: 200–450ms hovers, focus rings, native dialogs.</text>
+  <text x="844" y="1030" font-size="16" font-weight="600" fill="#2C2925">5. View Transitions 260ms; prefers-reduced-motion disables them.</text>
+  <text x="844" y="1056" font-size="11.5" fill="#665D52">All face and accent pairs pass the contrast unit gate (195 assertions).</text>
+
+  <line x1="64" y1="1114" x2="1536" y2="1114" stroke="#2C2925" stroke-opacity=".12"/>
+  <text x="64" y="1144" font-size="11" fill="#665D52" letter-spacing="2">PRISM v4 DESIGN BOARD · IMPORT INTO FIGMA AS EDITABLE VECTORS · ALL CONTENT IS PLACEHOLDER TEMPLATE COPY</text>
+  <rect width="1600" height="1180" filter="url(#grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>

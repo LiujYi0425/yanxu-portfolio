@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../types';
+import { aboutData, getUi } from '../lib/content';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const rows = [...aboutData.recognition].sort((a, b) => a.type.localeCompare(b.type));
+---
+<div class="table-scroll">
+  <table class="recognition-table">
+    <caption class="visually-hidden">{t.about.recognitionTitle}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{t.archive.year}</th>
+        <th scope="col">{t.about.recognitionTitle}</th>
+        <th scope="col">{t.about.typesLabel}</th>
+        <th scope="col">{t.about.noteLabel}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td>{row.year}</td>
+          <td><strong>{row.title[locale]}</strong><small>{row.org[locale]} · {row.project[locale]}</small></td>
+          <td><span class="pill">{t.about.types[row.type]}</span></td>
+          <td>{row.note[locale]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,274 @@
+---
+import type { Locale } from '../types';
+import { aboutData, archiveData, flagshipWorks, getUi, pick, siteData, worksData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MetricList from '../components/MetricList.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const works = flagshipWorks();
+const workPath = localizedPath(locale, '/work/');
+const aboutPath = localizedPath(locale, '/about/');
+const contactPath = localizedPath(locale, '/contact/');
+const archivePath = localizedPath(locale, '/archive/');
+const archivePreview = archiveData.categories.find((category) => category.id === 'images')?.items.slice(0, 3) ?? [];
+const recognitionPreview = aboutData.recognition.slice(0, 4);
+const categoryLabel = (categoryId: string) => {
+  const category = worksData.categories.find((item) => item.id === categoryId);
+  return category ? (locale === 'zh' ? category.zh : category.en) : categoryId;
+};
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/"
+  redirectLegacy
+  title={pick(siteData.seo.title, locale)}
+  description={pick(siteData.seo.description, locale)}
+>
+  <section class="home-hero container" aria-labelledby="hero-title">
+    <div class="home-hero__grid">
+      <div class="home-hero__main">
+        <p class="eyebrow hero-kicker">
+          <i class="eyebrow__dot" aria-hidden="true"></i>
+          {siteData.hero.kicker[locale]}
+          <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.hero}</span>
+        </p>
+        <h1 id="hero-title" class="hero__name">{siteData.profile.name[locale]}</h1>
+        <p class="hero__positioning">{siteData.profile.positioning[locale]}</p>
+        <p class="hero__lead">{siteData.hero.lead[locale]}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href={workPath}>
+            {siteData.hero.primaryCta[locale]}
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="btn btn--glass btn--lg" href={aboutPath}>
+            {siteData.hero.secondaryCta[locale]}
+          </a>
+        </div>
+        <ul class="hero__meta">
+          <li><Icon name="clock" size={13} /> {siteData.profile.availability[locale]}</li>
+          <li><Icon name="globe" size={13} /> {siteData.profile.location[locale]} · {siteData.profile.timezone}</li>
+          <li>{siteData.profile.status[locale]}</li>
+        </ul>
+      </div>
+      <div class="hero__side" aria-hidden="true">
+        <span class="glyph" lang="zh-Hans">{t.accents.hero}</span>
+        <small>{t.work.eyebrow} · {siteData.profile.location[locale]}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-label={t.home.proofLabel}>
+    <ul class="proof">
+      {siteData.proof.map((item) => (
+        <li class="proof__item">
+          <strong class="proof__value">{item.value}</strong>
+          <span class="proof__label">{item.label[locale]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="selected-title">
+    <SectionHeading
+      eyebrow={t.home.selectedEyebrow}
+      title={t.home.selectedTitle}
+      lead={t.home.selectedLead}
+      glyph={t.accents.work}
+      side={`${works.length} ${t.work.tierFlagship}`}
+      id="selected-title"
+    />
+    <div class="featured-list">
+      {works.map((work, index) => (
+        <article
+          class:list={['featured-row', index % 2 === 1 && 'featured-row--flip']}
+          data-category={work.category}
+        >
+          <a
+            class="featured-media"
+            href={localizedPath(locale, `/work/${work.slug}/`)}
+            aria-label={`${t.work.openCase}: ${work.title[locale]}`}
+          >
+            <img
+              src={withBase(work.cover.src)}
+              alt={work.cover.alt[locale]}
+              width={work.cover.width}
+              height={work.cover.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : undefined}
+              decoding="async"
+            />
+          </a>
+          <div class="featured-body">
+            <span class="featured-index">
+              {String(index + 1).padStart(2, '0')} — {categoryLabel(work.category)} · {work.year}
+            </span>
+            <h3 class="featured-title">
+              <a href={localizedPath(locale, `/work/${work.slug}/`)}>{work.title[locale]}</a>
+            </h3>
+            <p class="featured-headline">{work.headline[locale]}</p>
+            <p class="featured-summary">{work.summary[locale]}</p>
+            <p class="featured-meta">
+              <span>{work.role[locale]}</span>
+              <span aria-hidden="true">·</span>
+              <span>{work.timeline[locale]}</span>
+            </p>
+            <MetricList metrics={work.metrics} locale={locale} />
+            <a class="link-arrow" href={localizedPath(locale, `/work/${work.slug}/`)}>
+              {t.work.openCase}
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="section-action">
+      <a class="btn btn--glass" href={workPath}>
+        {t.home.selectedAll}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="capabilities-title">
+    <SectionHeading
+      eyebrow={t.home.capabilitiesEyebrow}
+      title={t.home.capabilitiesTitle}
+      lead={t.home.capabilitiesLead}
+      glyph={t.accents.cap}
+      id="capabilities-title"
+    />
+    <ol class="cap-teaser-grid">
+      {siteData.capabilitiesTeaser.map((capability) => (
+        <li class="cap-teaser">
+          <span class="cap-teaser__index">{capability.index}</span>
+          <h3>{capability.title[locale]}</h3>
+          <p>{capability.desc[locale]}</p>
+          <a class="link-arrow" href={localizedPath(locale, capability.href)}>
+            {t.home.evidenceLink}
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section container" aria-labelledby="about-title">
+    <SectionHeading
+      eyebrow={t.home.aboutEyebrow}
+      title={t.home.aboutTitle}
+      glyph={t.accents.story}
+      id="about-title"
+    />
+    <div class="about-teaser">
+      <div class="about-teaser__media">
+        <img
+          src={withBase(siteData.profile.avatar)}
+          alt={siteData.profile.avatarAlt[locale]}
+          width="700"
+          height="700"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="about-teaser__body">
+        <p>{t.home.aboutLead}</p>
+        <p>{aboutData.lead[locale]}</p>
+        <ul class="principle-list">
+          {aboutData.principles.map((principle) => (
+            <li>
+              <strong>{principle.title[locale]}</strong>
+              {principle.desc[locale]}
+            </li>
+          ))}
+        </ul>
+        <div class="about-teaser__actions">
+          <a class="link-arrow" href={aboutPath}>
+            {t.home.moreAbout}
+            <Icon name="arrow-right" size={14} />
+          </a>
+          <a class="btn btn--glass btn--sm" href={withBase(siteData.contact.cvUrl)} download>
+            <Icon name="download" size={14} />
+            {t.common.cv}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-label={`${t.home.recognitionTitle} · ${t.home.archiveTitle}`}>
+    <div class="teaser-split">
+      <article class="teaser-card" aria-labelledby="recognition-preview-title">
+        <p class="mini-label">{t.home.recognitionEyebrow}</p>
+        <h2 id="recognition-preview-title">{t.home.recognitionTitle}</h2>
+        <ul class="recog-mini">
+          {recognitionPreview.map((item) => (
+            <li>
+              <span>{item.year}</span>
+              <div>
+                <strong>{item.title[locale]}</strong>
+                {item.org[locale]} · {item.project[locale]}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="link-arrow" href={`${aboutPath}#recognition`}>
+          {t.home.recognitionAll}
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </article>
+      <article class="teaser-card" aria-labelledby="archive-preview-title">
+        <p class="mini-label">{t.home.archiveEyebrow}</p>
+        <h2 id="archive-preview-title">{t.home.archiveTitle}</h2>
+        <p class="teaser-card__lead">{archiveData.intro[locale]}</p>
+        <div class="archive-mini-grid">
+          {archivePreview.map((item) => (
+            <a
+              href={`${archivePath}#${item.id}`}
+              aria-label={`${t.archive.openAsset}: ${item.title[locale]}`}
+            >
+              <img
+                src={withBase(item.src)}
+                alt={item.alt[locale]}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          ))}
+        </div>
+        <a class="link-arrow" href={archivePath}>
+          {t.home.archiveAll}
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="contact-cta-title">
+    <div class="contact-cta">
+      <div class="contact-cta__copy">
+        <p class="eyebrow">
+          <i class="eyebrow__dot" aria-hidden="true"></i>
+          {t.home.contactEyebrow}
+          <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+        </p>
+        <h2 id="contact-cta-title">{t.home.contactTitle}</h2>
+        <p>{t.home.contactLead}</p>
+      </div>
+      <div class="contact-cta__actions">
+        <a class="btn btn--primary btn--lg" href={contactPath}>
+          {t.home.contactCta}
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

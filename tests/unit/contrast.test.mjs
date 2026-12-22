@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokensCss = readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
 
-/* WCAG 2.x contrast guards for the PRISM v3 light matte palettes. */
+/* WCAG 2.x contrast guards for the PRISM v4 light matte palette tokens. */
 const rgb = (hex) => {
   const value = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
@@ -119,6 +119,8 @@ test('buttons, seals and navigation pills meet WCAG AA', () => {
     const activeChip = mix(v.a1s, v.paper, 0.2);
     assertContrast(v.ink, activeChip, 7, `${mood} active filter label`);
     assertContrast(v.a1i, activeChip, 4.5, `${mood} active filter count`);
+    assertContrast(v.focus, v.bg, 3, `${mood} focus ring on paper background`);
+    assertContrast(v.focus, v.paper, 3, `${mood} focus ring on card paper`);
   }
-  assert.ok(checked >= 150, `expected at least 150 contrast checks, ran ${checked}`);
+  assert.ok(checked >= 190, `expected at least 190 contrast checks, ran ${checked}`);
 });

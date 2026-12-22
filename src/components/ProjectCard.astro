@@ -1,0 +1,32 @@
+---
+import type { Locale, Work } from '../types';
+import { getUi, worksData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props { work: Work; locale: Locale; }
+const { work, locale } = Astro.props;
+const t = getUi(locale);
+const cat = worksData.categories.find((c) => c.id === work.category);
+const categoryLabel = cat ? (locale === 'zh' ? cat.zh : cat.en) : work.category;
+const tierLabel = work.tier === 'flagship' ? t.work.tierFlagship : t.work.tierCompact;
+const href = localizedPath(locale, `/work/${work.slug}/`);
+---
+<a class="work-card" href={href} data-category={work.category} data-tier={work.tier} data-slug={work.slug}>
+  <div class="work-card__media">
+    <img src={withBase(work.cover.src)} alt={work.cover.alt[locale]} width={work.cover.width} height={work.cover.height} loading="lazy" decoding="async" />
+  </div>
+  <div class="work-card__body">
+    <div class="work-card__meta">
+      <span class="pill pill--tone">{categoryLabel}</span>
+      <span>{tierLabel} · {work.year}</span>
+    </div>
+    <h2 class="work-card__title">{work.title[locale]}</h2>
+    <p class="work-card__headline">{work.headline[locale]}</p>
+    <p class="work-card__summary">{work.summary[locale]}</p>
+    <div class="work-card__foot">
+      <span class="work-card__open">{t.work.openCase} <Icon name="arrow-right" size={15} /></span>
+      <span class="count">{work.role[locale]}</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../types';
+import { getUi } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/privacy/"
+  title={`${t.privacy.eyebrow} — PRISM Portfolio`}
+  description={t.privacy.lead}
+>
+  <div class="prose-page container">
+    <article class="prose">
+      <p class="eyebrow">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {t.privacy.eyebrow}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.privacy}</span>
+      </p>
+      <h1>{t.privacy.title}</h1>
+      <p>{t.privacy.lead}</p>
+      {t.privacy.body.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="prose-back">
+        <a class="link-arrow" href={localizedPath(locale, '/')}>
+          <Icon name="arrow-left" size={14} />
+          {t.privacy.backHome}
+        </a>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

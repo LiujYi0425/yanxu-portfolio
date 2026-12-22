@@ -1,0 +1,701 @@
+{
+  "eyebrow": {
+    "zh": "关于我",
+    "en": "About"
+  },
+  "title": {
+    "zh": "[ 关于我：一句具体、可信的标题 ]",
+    "en": "[ About me — a specific, credible headline ]"
+  },
+  "lead": {
+    "zh": "[ 用一到两句说清你的背景、关注点与下一步。]",
+    "en": "[ One or two lines on your background, focus and what comes next. ]"
+  },
+  "story": [
+    {
+      "zh": "[ 第一段：你是谁、如何进入设计与工程交叉领域、你长期关注什么。]",
+      "en": "[ Paragraph one: who you are, how you came to design + engineering, and what you keep returning to. ]"
+    },
+    {
+      "zh": "[ 第二段：你如何工作——如何理解问题、做取舍、与团队协作。]",
+      "en": "[ Paragraph two: how you work — how you frame problems, make trade-offs and collaborate. ]"
+    },
+    {
+      "zh": "[ 第三段：你正在寻找什么机会，以及你希望下一段经历带来什么。]",
+      "en": "[ Paragraph three: what you are looking for next, and the kind of work you want to grow into. ]"
+    }
+  ],
+  "peopleLine": {
+    "zh": "[ 我的服务对象是：在意工艺与可访问性、又需要有人同时能设计并实现的产品团队。]",
+    "en": "[ My people are product teams who care about craft and accessibility — and need someone who can design and build. ]"
+  },
+  "principles": [
+    {
+      "title": {
+        "zh": "[ 先让问题清晰 ]",
+        "en": "[ Make the problem clear first ]"
+      },
+      "desc": {
+        "zh": "[ 在打开设计工具前，先定义用户、约束与成功标准。]",
+        "en": "[ Define the user, constraints and success criteria before opening a design tool. ]"
+      },
+      "evidence": {
+        "label": {
+          "zh": "旗舰案例 01",
+          "en": "Flagship case 01"
+        },
+        "href": "/work/project-01/"
+      }
+    },
+    {
+      "title": {
+        "zh": "[ 可访问性是默认项 ]",
+        "en": "[ Accessibility is the default ]"
+      },
+      "desc": {
+        "zh": "[ 键盘、对比度、减少动态与语义结构进入每个交付。]",
+        "en": "[ Keyboard, contrast, reduced motion and semantics are part of every delivery. ]"
+      },
+      "evidence": {
+        "label": {
+          "zh": "本站点作为工程案例",
+          "en": "This site as an engineering case"
+        },
+        "href": "/work/project-02/"
+      }
+    },
+    {
+      "title": {
+        "zh": "[ 用证据做取舍 ]",
+        "en": "[ Trade-offs need evidence ]"
+      },
+      "desc": {
+        "zh": "[ 每个关键决定都说明替代方案、代价与验证方式。]",
+        "en": "[ Every key decision names the alternative, cost and how it was validated. ]"
+      },
+      "evidence": {
+        "label": {
+          "zh": "过程与结果",
+          "en": "Process & outcomes"
+        },
+        "href": "/work/project-03/"
+      }
+    },
+    {
+      "title": {
+        "zh": "[ 留下可维护的系统 ]",
+        "en": "[ Leave a maintainable system ]"
+      },
+      "desc": {
+        "zh": "[ 交付组件、文档与清晰边界，让团队能继续迭代。]",
+        "en": "[ Ship components, docs and clear boundaries so the team can keep improving. ]"
+      },
+      "evidence": {
+        "label": {
+          "zh": "能力矩阵",
+          "en": "Capability matrix"
+        },
+        "href": "/about/#capabilities"
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "design",
+      "title": {
+        "zh": "产品与界面设计",
+        "en": "Product & interface design"
+      },
+      "summary": {
+        "zh": "[ 从问题定义到流程、界面与原型。]",
+        "en": "[ From framing to flows, interfaces and prototypes. ]"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "[ 产品思维与流程 ]",
+            "en": "[ Product thinking & flows ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 界面与视觉系统 ]",
+            "en": "[ Interface & visual systems ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 原型与可用性验证 ]",
+            "en": "[ Prototyping & usability checks ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 信息架构 ]",
+            "en": "[ Information architecture ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": {
+        "zh": "前端与工程实现",
+        "en": "Front-end & engineering"
+      },
+      "summary": {
+        "zh": "[ 把设计做成快速、可访问、可维护的界面。]",
+        "en": "[ Turning design into fast, accessible, maintainable interfaces. ]"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "[ 组件与前端实现 ]",
+            "en": "[ Components & front-end build ]"
+          },
+          "level": {
+            "zh": "熟练",
+            "en": "Working"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 性能与核心指标 ]",
+            "en": "[ Performance & Core Web Vitals ]"
+          },
+          "level": {
+            "zh": "熟练",
+            "en": "Working"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 可访问性工程 ]",
+            "en": "[ Accessibility engineering ]"
+          },
+          "level": {
+            "zh": "熟练",
+            "en": "Working"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 动效与交互细节 ]",
+            "en": "[ Motion & interaction detail ]"
+          },
+          "level": {
+            "zh": "熟练",
+            "en": "Working"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "collaboration",
+      "title": {
+        "zh": "协作与系统治理",
+        "en": "Collaboration & systems"
+      },
+      "summary": {
+        "zh": "[ 让设计决策成为团队可复用的语言。]",
+        "en": "[ Making design decisions a shared team language. ]"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "[ 跨职能协作 ]",
+            "en": "[ Cross-functional collaboration ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 文档与设计系统治理 ]",
+            "en": "[ Documentation & system stewardship ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        },
+        {
+          "name": {
+            "zh": "[ 评审与反馈 ]",
+            "en": "[ Reviews & feedback ]"
+          },
+          "level": {
+            "zh": "核心",
+            "en": "Core"
+          },
+          "evidence": {
+            "zh": "[ 关联案例或说明 ]",
+            "en": "[ Related case or note ]"
+          }
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "[ 起止时间 ]",
+      "role": {
+        "zh": "[ 职位名称 01 ]",
+        "en": "[ ROLE 01 ]"
+      },
+      "org": {
+        "zh": "[ 公司 / 团队 01 ]",
+        "en": "[ COMPANY / TEAM 01 ]"
+      },
+      "location": {
+        "zh": "[ 城市 / 远程 ]",
+        "en": "[ CITY / REMOTE ]"
+      },
+      "desc": {
+        "zh": "[ 用一句话说明这份工作的职责与业务背景。]",
+        "en": "[ One line on the scope and context of this role. ]"
+      },
+      "points": [
+        {
+          "zh": "[ 成果要点 01：做了什么 + 量化结果 ]",
+          "en": "[ Result 01: what you did + measurable impact ]"
+        },
+        {
+          "zh": "[ 成果要点 02：负责的项目或方法创新 ]",
+          "en": "[ Result 02: project ownership or a new method ]"
+        },
+        {
+          "zh": "[ 成果要点 03：协作范围或长期影响 ]",
+          "en": "[ Result 03: collaboration scope or lasting impact ]"
+        }
+      ],
+      "tags": [
+        "[ 技能 01 ]",
+        "[ 技能 02 ]",
+        "[ 技能 03 ]"
+      ]
+    },
+    {
+      "period": "[ 起止时间 ]",
+      "role": {
+        "zh": "[ 职位名称 02 ]",
+        "en": "[ ROLE 02 ]"
+      },
+      "org": {
+        "zh": "[ 公司 / 团队 02 ]",
+        "en": "[ COMPANY / TEAM 02 ]"
+      },
+      "location": {
+        "zh": "[ 城市 / 远程 ]",
+        "en": "[ CITY / REMOTE ]"
+      },
+      "desc": {
+        "zh": "[ 用一句话说明这份工作的职责与业务背景。]",
+        "en": "[ One line on the scope and context of this role. ]"
+      },
+      "points": [
+        {
+          "zh": "[ 成果要点 01：做了什么 + 量化结果 ]",
+          "en": "[ Result 01: what you did + measurable impact ]"
+        },
+        {
+          "zh": "[ 成果要点 02：负责的项目或方法创新 ]",
+          "en": "[ Result 02: project ownership or a new method ]"
+        },
+        {
+          "zh": "[ 成果要点 03：协作范围或长期影响 ]",
+          "en": "[ Result 03: collaboration scope or lasting impact ]"
+        }
+      ],
+      "tags": [
+        "[ 技能 01 ]",
+        "[ 技能 02 ]",
+        "[ 技能 03 ]"
+      ]
+    },
+    {
+      "period": "[ 起止时间 ]",
+      "role": {
+        "zh": "[ 职位名称 03 ]",
+        "en": "[ ROLE 03 ]"
+      },
+      "org": {
+        "zh": "[ 公司 / 团队 03 ]",
+        "en": "[ COMPANY / TEAM 03 ]"
+      },
+      "location": {
+        "zh": "[ 城市 / 远程 ]",
+        "en": "[ CITY / REMOTE ]"
+      },
+      "desc": {
+        "zh": "[ 用一句话说明这份工作的职责与业务背景。]",
+        "en": "[ One line on the scope and context of this role. ]"
+      },
+      "points": [
+        {
+          "zh": "[ 成果要点 01：做了什么 + 量化结果 ]",
+          "en": "[ Result 01: what you did + measurable impact ]"
+        },
+        {
+          "zh": "[ 成果要点 02：负责的项目或方法创新 ]",
+          "en": "[ Result 02: project ownership or a new method ]"
+        },
+        {
+          "zh": "[ 成果要点 03：协作范围或长期影响 ]",
+          "en": "[ Result 03: collaboration scope or lasting impact ]"
+        }
+      ],
+      "tags": [
+        "[ 技能 01 ]",
+        "[ 技能 02 ]",
+        "[ 技能 03 ]"
+      ]
+    },
+    {
+      "period": "[ 起止时间 ]",
+      "role": {
+        "zh": "[ 职位名称 04 ]",
+        "en": "[ ROLE 04 ]"
+      },
+      "org": {
+        "zh": "[ 公司 / 团队 04 ]",
+        "en": "[ COMPANY / TEAM 04 ]"
+      },
+      "location": {
+        "zh": "[ 城市 / 远程 ]",
+        "en": "[ CITY / REMOTE ]"
+      },
+      "desc": {
+        "zh": "[ 用一句话说明这份工作的职责与业务背景。]",
+        "en": "[ One line on the scope and context of this role. ]"
+      },
+      "points": [
+        {
+          "zh": "[ 成果要点 01：做了什么 + 量化结果 ]",
+          "en": "[ Result 01: what you did + measurable impact ]"
+        },
+        {
+          "zh": "[ 成果要点 02：负责的项目或方法创新 ]",
+          "en": "[ Result 02: project ownership or a new method ]"
+        }
+      ],
+      "tags": [
+        "[ 技能 01 ]",
+        "[ 技能 02 ]"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "[ 起止时间 ]",
+      "title": {
+        "zh": "[ 学历 / 课程名称 01 ]",
+        "en": "[ DEGREE / PROGRAM 01 ]"
+      },
+      "org": {
+        "zh": "[ 学校 / 机构 01 ]",
+        "en": "[ SCHOOL / INSTITUTION 01 ]"
+      },
+      "note": {
+        "zh": "[ 补充说明占位：方向、荣誉、课程内容或成果 ]",
+        "en": "[ Add focus, honors, coursework or outcome placeholder ]"
+      }
+    },
+    {
+      "period": "[ 起止时间 ]",
+      "title": {
+        "zh": "[ 证书 / 进修 02 ]",
+        "en": "[ CERTIFICATE / TRAINING 02 ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 02 ]",
+        "en": "[ ISSUER 02 ]"
+      },
+      "note": {
+        "zh": "[ 补充说明占位：方向、荣誉、课程内容或成果 ]",
+        "en": "[ Add focus, honors, coursework or outcome placeholder ]"
+      }
+    }
+  ],
+  "recognition": [
+    {
+      "id": "recognition-featured",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "title": {
+        "zh": "[ 焦点荣誉标题占位 ]",
+        "en": "[ FEATURED HONOR TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 / 评审方 ]",
+        "en": "[ ISSUER / JURY ]"
+      },
+      "project": {
+        "zh": "[ 焦点荣誉 ]",
+        "en": "[ FEATURED ]"
+      },
+      "note": {
+        "zh": "[ 说明这项荣誉的评审范围、含金量，以及它为什么值得放在焦点位置。]",
+        "en": "[ Explain the scope of this honor and why it deserves the spotlight. ]"
+      }
+    },
+    {
+      "id": "honor-01",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "title": {
+        "zh": "[ 荣誉 01 标题 ]",
+        "en": "[ HONOR 01 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 01 ]",
+        "en": "[ ISSUER 01 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
+      }
+    },
+    {
+      "id": "honor-02",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "title": {
+        "zh": "[ 荣誉 02 标题 ]",
+        "en": "[ HONOR 02 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 02 ]",
+        "en": "[ ISSUER 02 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
+      }
+    },
+    {
+      "id": "honor-03",
+      "year": "[ YYYY ]",
+      "type": "milestone",
+      "title": {
+        "zh": "[ 里程碑 03 标题 ]",
+        "en": "[ MILESTONE 03 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 机构 / 平台 03 ]",
+        "en": "[ ORGANIZATION 03 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这个里程碑的意义、数据或影响范围。]",
+        "en": "[ Explain why this milestone matters, with data if possible. ]"
+      }
+    },
+    {
+      "id": "honor-04",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "title": {
+        "zh": "[ 荣誉 04 标题 ]",
+        "en": "[ HONOR 04 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 04 ]",
+        "en": "[ ISSUER 04 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
+      }
+    },
+    {
+      "id": "honor-05",
+      "year": "[ YYYY ]",
+      "type": "published",
+      "title": {
+        "zh": "[ 发表 / 分享 05 标题 ]",
+        "en": "[ PUBLISHED 05 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 刊物 / 平台 05 ]",
+        "en": "[ PUBLICATION 05 ]"
+      },
+      "project": {
+        "zh": "[ 文章 / 演讲主题 ]",
+        "en": "[ ARTICLE / TALK ]"
+      },
+      "note": {
+        "zh": "[ 补充发表内容、阅读量、主题或链接占位说明。]",
+        "en": "[ Add topic, reach or a note about the publication. ]"
+      }
+    },
+    {
+      "id": "honor-06",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "title": {
+        "zh": "[ 荣誉 06 标题 ]",
+        "en": "[ HONOR 06 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 06 ]",
+        "en": "[ ISSUER 06 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
+      }
+    },
+    {
+      "id": "honor-07",
+      "year": "[ YYYY ]",
+      "type": "milestone",
+      "title": {
+        "zh": "[ 里程碑 07 标题 ]",
+        "en": "[ MILESTONE 07 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 机构 / 平台 07 ]",
+        "en": "[ ORGANIZATION 07 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这个里程碑的意义、数据或影响范围。]",
+        "en": "[ Explain why this milestone matters, with data if possible. ]"
+      }
+    },
+    {
+      "id": "honor-08",
+      "year": "[ YYYY ]",
+      "type": "published",
+      "title": {
+        "zh": "[ 发表 / 分享 08 标题 ]",
+        "en": "[ PUBLISHED 08 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 刊物 / 平台 08 ]",
+        "en": "[ PUBLICATION 08 ]"
+      },
+      "project": {
+        "zh": "[ 文章 / 演讲主题 ]",
+        "en": "[ ARTICLE / TALK ]"
+      },
+      "note": {
+        "zh": "[ 补充发表内容、阅读量、主题或链接占位说明。]",
+        "en": "[ Add topic, reach or a note about the publication. ]"
+      }
+    }
+  ],
+  "now": {
+    "title": {
+      "zh": "正在关注",
+      "en": "Now"
+    },
+    "items": [
+      {
+        "zh": "[ 正在学习 / 研究的方向 01 ]",
+        "en": "[ Learning / exploring 01 ]"
+      },
+      {
+        "zh": "[ 正在做的副项目或写作 02 ]",
+        "en": "[ Side project or writing 02 ]"
+      },
+      {
+        "zh": "[ 正在寻找的合作或岗位 03 ]",
+        "en": "[ Looking for 03 ]"
+      },
+      {
+        "zh": "[ 其他的当前状态占位 04 ]",
+        "en": "[ Other current note 04 ]"
+      }
+    ]
+  },
+  "offClock": {
+    "zh": "[ 工作之外：两三个具体、有人味的兴趣，而不是泛泛的“热爱生活”。]",
+    "en": "[ Beyond work: two or three specific, human interests — not a generic “loves life”. ]"
+  },
+  "cvNote": {
+    "zh": "[ 占位简历 PDF：上线前替换为你的真实简历。]",
+    "en": "[ Placeholder CV PDF: replace with your real résumé before launch. ]"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "intro": {
-    "zh": "所有作品默认完整显示，无需翻页或展开隐藏内容；选择分类可快速筛选，每张卡片拥有独立的玻璃模块颜色与交互反馈。",
-    "en": "Every work is visible by default — no pagination, no hidden panels. Filter by category and explore cards with their own glass colour module and interaction."
+    "zh": "所有项目默认可见。前三个是完整案例，后三个是紧凑案例；筛选条件会同步到 URL，方便分享与返回。",
+    "en": "Every project is visible by default. The first three are flagship case studies; the last three are compact cases. Filters stay in the URL for sharing and back-button support."
   },
   "categories": [
     {
@@ -32,526 +32,1096 @@
   ],
   "items": [
     {
-      "id": "slot-01",
-      "index": "01",
-      "accent": "a1",
-      "effect": "bloom",
+      "id": "project-01",
+      "slug": "project-01",
+      "tier": "flagship",
+      "featured": true,
+      "order": 1,
       "category": "product",
       "year": "[ YYYY ]",
-      "span": "wide",
       "title": {
-        "zh": "[ 作品 01 标题 ]",
-        "en": "[ PROJECT 01 TITLE ]"
+        "zh": "[ 项目 01 名称 ]",
+        "en": "[ Project 01 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 成果导向标题 01：例如 把新用户激活周期从 9 步缩短到 4 步。]",
+        "en": "[ Outcome-led headline 01 — e.g. Cutting onboarding from 9 steps to 4. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-01.svg",
-      "coverAlt": {
-        "zh": "[ 作品 01 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 01 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-01.svg",
+        "alt": {
+          "zh": "[ 项目 01 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 01: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-01",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-01",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 02 标题 ]",
+              "en": "[ Decision 02 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 03 标题 ]",
+              "en": "[ Decision 03 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 01 名称 ] — 案例研究",
+          "en": "[ Project 01 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-01.jpg"
+      }
     },
     {
-      "id": "slot-02",
-      "index": "02",
-      "accent": "a2",
-      "effect": "focus",
+      "id": "project-02",
+      "slug": "project-02",
+      "tier": "flagship",
+      "featured": true,
+      "order": 2,
       "category": "web",
       "year": "[ YYYY ]",
-      "span": "narrow",
       "title": {
-        "zh": "[ 作品 02 标题 ]",
-        "en": "[ PROJECT 02 TITLE ]"
+        "zh": "[ 项目 02 名称 ]",
+        "en": "[ Project 02 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 成果导向标题 02：例如 把新用户激活周期从 9 步缩短到 4 步。]",
+        "en": "[ Outcome-led headline 02 — e.g. Cutting onboarding from 9 steps to 4. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-02.svg",
-      "coverAlt": {
-        "zh": "[ 作品 02 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 02 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-02.svg",
+        "alt": {
+          "zh": "[ 项目 02 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 02: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-02",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-02",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 02 标题 ]",
+              "en": "[ Decision 02 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 03 标题 ]",
+              "en": "[ Decision 03 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 02 名称 ] — 案例研究",
+          "en": "[ Project 02 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-02.jpg"
+      }
     },
     {
-      "id": "slot-03",
-      "index": "03",
-      "accent": "a3",
-      "effect": "ripple",
+      "id": "project-03",
+      "slug": "project-03",
+      "tier": "flagship",
+      "featured": true,
+      "order": 3,
       "category": "brand",
       "year": "[ YYYY ]",
-      "span": "narrow",
       "title": {
-        "zh": "[ 作品 03 标题 ]",
-        "en": "[ PROJECT 03 TITLE ]"
+        "zh": "[ 项目 03 名称 ]",
+        "en": "[ Project 03 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 成果导向标题 03：例如 把新用户激活周期从 9 步缩短到 4 步。]",
+        "en": "[ Outcome-led headline 03 — e.g. Cutting onboarding from 9 steps to 4. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-03.svg",
-      "coverAlt": {
-        "zh": "[ 作品 03 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 03 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-03.svg",
+        "alt": {
+          "zh": "[ 项目 03 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 03: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-03",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-03",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 02 标题 ]",
+              "en": "[ Decision 02 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          },
+          {
+            "title": {
+              "zh": "[ 关键决策 03 标题 ]",
+              "en": "[ Decision 03 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：两种目标冲突的地方。]",
+              "en": "[ Tension: where two goals were in conflict. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法：具体到界面、流程或系统。]",
+              "en": "[ What you decided and did — at interface, flow or system level. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍：替代方案与判断依据。]",
+              "en": "[ Why this trade-off, and what alternatives were rejected. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果：数据、原型或用户反馈。]",
+              "en": "[ Evidence: data, prototype or user feedback. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 03 名称 ] — 案例研究",
+          "en": "[ Project 03 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-03.jpg"
+      }
     },
     {
-      "id": "slot-04",
-      "index": "04",
-      "accent": "a4",
-      "effect": "spring",
+      "id": "project-04",
+      "slug": "project-04",
+      "tier": "compact",
+      "featured": false,
+      "order": 4,
       "category": "motion",
       "year": "[ YYYY ]",
-      "span": "wide",
       "title": {
-        "zh": "[ 作品 04 标题 ]",
-        "en": "[ PROJECT 04 TITLE ]"
+        "zh": "[ 项目 04 名称 ]",
+        "en": "[ Project 04 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 紧凑案例 04：一句话说明解决的问题与结果。]",
+        "en": "[ Compact case 04: one line on the problem solved and the outcome. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-04.svg",
-      "coverAlt": {
-        "zh": "[ 作品 04 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 04 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-04.svg",
+        "alt": {
+          "zh": "[ 项目 04 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 04: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-04",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-04",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：只保留最重要的一处。]",
+              "en": "[ Tension: keep only the most important trade-off. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法。]",
+              "en": "[ What you decided and did. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍。]",
+              "en": "[ Why this choice. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果。]",
+              "en": "[ Evidence. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 04 名称 ] — 案例研究",
+          "en": "[ Project 04 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-04.jpg"
+      }
     },
     {
-      "id": "slot-05",
-      "index": "05",
-      "accent": "a5",
-      "effect": "slide",
+      "id": "project-05",
+      "slug": "project-05",
+      "tier": "compact",
+      "featured": false,
+      "order": 5,
       "category": "web",
       "year": "[ YYYY ]",
-      "span": "wide",
       "title": {
-        "zh": "[ 作品 05 标题 ]",
-        "en": "[ PROJECT 05 TITLE ]"
+        "zh": "[ 项目 05 名称 ]",
+        "en": "[ Project 05 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 紧凑案例 05：一句话说明解决的问题与结果。]",
+        "en": "[ Compact case 05: one line on the problem solved and the outcome. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-05.svg",
-      "coverAlt": {
-        "zh": "[ 作品 05 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 05 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-05.svg",
+        "alt": {
+          "zh": "[ 项目 05 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 05: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-05",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-05",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：只保留最重要的一处。]",
+              "en": "[ Tension: keep only the most important trade-off. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法。]",
+              "en": "[ What you decided and did. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍。]",
+              "en": "[ Why this choice. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果。]",
+              "en": "[ Evidence. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 05 名称 ] — 案例研究",
+          "en": "[ Project 05 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-05.jpg"
+      }
     },
     {
-      "id": "slot-06",
-      "index": "06",
-      "accent": "a6",
-      "effect": "flow",
+      "id": "project-06",
+      "slug": "project-06",
+      "tier": "compact",
+      "featured": false,
+      "order": 6,
       "category": "product",
       "year": "[ YYYY ]",
-      "span": "narrow",
       "title": {
-        "zh": "[ 作品 06 标题 ]",
-        "en": "[ PROJECT 06 TITLE ]"
+        "zh": "[ 项目 06 名称 ]",
+        "en": "[ Project 06 name ]"
       },
-      "subtitle": {
-        "zh": "[ 项目类型 · 你的角色 ]",
-        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      "headline": {
+        "zh": "[ 紧凑案例 06：一句话说明解决的问题与结果。]",
+        "en": "[ Compact case 06: one line on the problem solved and the outcome. ]"
       },
       "summary": {
-        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
-        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
-      },
-      "cover": "/works/slot-06.svg",
-      "coverAlt": {
-        "zh": "[ 作品 06 封面占位图：抽象玻璃与流光图形 ]",
-        "en": "[ Project 06 cover placeholder: abstract glass and flowing light ]"
+        "zh": "[ 两行内摘要：它是什么、为谁服务、为什么值得看。]",
+        "en": "[ Two-line summary: what it is, who it serves and why it matters. ]"
       },
       "role": {
-        "zh": "[ 你的角色占位 ]",
-        "en": "[ YOUR ROLE ]"
+        "zh": "[ 你的角色 · 例如 产品设计 + 前端实现 ]",
+        "en": "[ Your role · e.g. product design + front-end ]"
+      },
+      "team": {
+        "zh": "[ 团队 · 例如 2 设计 + 4 工程 ]",
+        "en": "[ Team · e.g. 2 designers + 4 engineers ]"
       },
       "timeline": {
-        "zh": "[ 起止时间 · 周期 ]",
-        "en": "[ DATES · DURATION ]"
+        "zh": "[ 周期 · 例如 2026.02 — 2026.05 · 12 周 ]",
+        "en": "[ Timeline · e.g. Feb — May 2026 · 12 weeks ]"
       },
-      "tags": [
-        "[ 工具 / 技术 01 ]",
-        "[ 工具 / 技术 02 ]",
-        "[ 方法 03 ]"
+      "stack": [
+        "[ Stack / Tool 01 ]",
+        "[ Stack / Tool 02 ]",
+        "[ Method 03 ]"
       ],
-      "challenge": {
-        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
-        "en": "[ Brief: describe the context, goals and constraints. ]"
-      },
-      "approach": {
-        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
-        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
-      },
-      "outcome": {
-        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
-        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
-      },
       "metrics": [
         {
-          "value": "[ 数据 ]",
+          "value": "[ +18% ]",
           "label": {
-            "zh": "[ 指标 01 名称 ]",
-            "en": "[ METRIC 01 ]"
+            "zh": "[ 核心指标名称 ]",
+            "en": "[ Primary metric ]"
+          },
+          "note": {
+            "zh": "[ 口径：基线、周期、样本 ]",
+            "en": "[ Baseline, period, sample ]"
           }
         },
         {
-          "value": "[ 数据 ]",
+          "value": "[ 4 → 1 ]",
           "label": {
-            "zh": "[ 指标 02 名称 ]",
-            "en": "[ METRIC 02 ]"
+            "zh": "[ 流程 / 步骤变化 ]",
+            "en": "[ Steps / flow change ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
+          }
+        },
+        {
+          "value": "[ 2.1s ]",
+          "label": {
+            "zh": "[ 性能 / 体验指标 ]",
+            "en": "[ Performance / UX metric ]"
+          },
+          "note": {
+            "zh": "[ 口径说明 ]",
+            "en": "[ Measurement note ]"
           }
         }
       ],
+      "cover": {
+        "src": "/works/slot-06.svg",
+        "alt": {
+          "zh": "[ 项目 06 封面占位图：浅色粉彩纸感图形 ]",
+          "en": "[ Cover placeholder for project 06: light pastel paper artwork ]"
+        },
+        "width": 1200,
+        "height": 900
+      },
       "links": [
         {
           "label": {
-            "zh": "访问成品",
-            "en": "Visit project"
+            "zh": "查看成品",
+            "en": "View live"
           },
           "url": "https://example.com/your-project-06",
-          "placeholder": true,
-          "kind": "primary"
+          "kind": "live",
+          "placeholder": true
         },
         {
           "label": {
-            "zh": "源码 / 案例",
-            "en": "Source / case"
+            "zh": "案例源码 / 文档",
+            "en": "Source / case notes"
           },
           "url": "https://example.com/your-source-06",
-          "placeholder": true,
-          "kind": "ghost"
+          "kind": "source",
+          "placeholder": true
         }
-      ]
+      ],
+      "sections": {
+        "problem": {
+          "zh": "[ 背景与问题：谁遇到了什么困难？为什么现在值得解决？]",
+          "en": "[ Context & problem: who struggled, with what, and why it mattered now. ]"
+        },
+        "constraints": {
+          "zh": "[ 约束与范围：时间、技术、合规、团队边界，以及你负责的部分。]",
+          "en": "[ Constraints: time, technology, compliance and team boundaries — plus the part you owned. ]"
+        },
+        "decisions": [
+          {
+            "title": {
+              "zh": "[ 关键决策 01 标题 ]",
+              "en": "[ Decision 01 title ]"
+            },
+            "tension": {
+              "zh": "[ 张力 / 权衡：只保留最重要的一处。]",
+              "en": "[ Tension: keep only the most important trade-off. ]"
+            },
+            "decision": {
+              "zh": "[ 你的决策与做法。]",
+              "en": "[ What you decided and did. ]"
+            },
+            "why": {
+              "zh": "[ 为什么这样取舍。]",
+              "en": "[ Why this choice. ]"
+            },
+            "evidence": {
+              "zh": "[ 证据 / 结果。]",
+              "en": "[ Evidence. ]"
+            }
+          }
+        ],
+        "outcome": {
+          "zh": "[ 结果：定量与定性变化，诚实标注范围与限制。]",
+          "en": "[ Outcome: measurable and qualitative change, with scope and honest limits. ]"
+        },
+        "outcomeNote": {
+          "zh": "[ 数据口径：来源、时间范围、样本量。]",
+          "en": "[ Measurement note: source, period and sample size. ]"
+        },
+        "reflection": {
+          "zh": "[ 反思：什么有效、什么会重做、下一步是什么。]",
+          "en": "[ Reflection: what worked, what you would change and what comes next. ]"
+        }
+      },
+      "gallery": [],
+      "seo": {
+        "title": {
+          "zh": "[ 项目 06 名称 ] — 案例研究",
+          "en": "[ Project 06 name ] — Case study"
+        },
+        "description": {
+          "zh": "[ 案例页 SEO 描述占位，说明问题、角色与结果。]",
+          "en": "[ Case SEO description placeholder: problem, role and outcome. ]"
+        },
+        "ogImage": "/og/og-project-06.jpg"
+      }
     }
   ]
 }

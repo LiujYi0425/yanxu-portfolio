@@ -1,0 +1,155 @@
+---
+import serifNormal from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import dmMono400 from '@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2?url';
+import dmMono500 from '@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2?url';
+import '../styles/index.css';
+import type { Locale } from '../types';
+import { getUi, siteData } from '../lib/content';
+import { absoluteUrl, withBase } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: Locale;
+  logicalPath: string;
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  redirectLegacy?: boolean;
+  noindex?: boolean;
+}
+const {
+  locale,
+  logicalPath,
+  title,
+  description,
+  ogImage = '/og/og-default.jpg',
+  ogType = 'website',
+  jsonLd,
+  redirectLegacy = false,
+  noindex = false,
+} = Astro.props;
+const t = getUi(locale);
+const site = Astro.site;
+const canonical = absoluteUrl(site, logicalPath, locale);
+const enUrl = absoluteUrl(site, logicalPath, 'en');
+const zhUrl = absoluteUrl(site, logicalPath, 'zh');
+const ogUrl = ogImage.startsWith('http') ? ogImage : new URL(withBase(ogImage), site ?? new URL('https://example.com')).toString();
+const htmlLang = locale === 'zh' ? 'zh-CN' : 'en';
+const defaultJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: siteData.profile.name.en,
+    jobTitle: siteData.profile.role.en,
+    description: siteData.profile.positioning.en,
+    url: absoluteUrl(site, '/', 'en'),
+    email: `mailto:${siteData.contact.email}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'PRISM Portfolio',
+    url: absoluteUrl(site, '/', 'en'),
+    inLanguage: ['en', 'zh-CN'],
+    author: { '@type': 'Person', name: siteData.profile.name.en },
+  },
+];
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : defaultJsonLd;
+const latinFontCss = `
+@font-face{font-family:'Instrument Serif';src:url('${serifNormal}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('${serifItalic}') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Manrope Variable';src:url('${manropeLatin}') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('${dmMono400}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('${dmMono500}') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+`;
+---
+<!doctype html>
+<html lang={htmlLang} data-mood="oat" data-base={withBase('/')} data-redirect-legacy={redirectLegacy ? 'true' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#F3EEE5" />
+    <meta name="color-scheme" content="light" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/icons/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="PRISM Portfolio" />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <style is:inline set:html={latinFontCss}></style>
+    <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var m = localStorage.getItem('prism:mood');
+          if (m === 'oat' || m === 'porcelain' || m === 'clay') {
+            d.dataset.mood = m;
+            var colors = { oat: '#F3EEE5', porcelain: '#F5F6F2', clay: '#F4EDE3' };
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', colors[m]);
+          }
+        } catch (e) {}
+        if (d.dataset.redirectLegacy === 'true') {
+          var map = { '#work': '/work/', '#vault': '/archive/', '#about': '/about/', '#honors': '/about/#recognition', '#journey': '/about/#experience', '#contact': '/contact/' };
+          var redirect = function () {
+            var hash = location.hash;
+            if (!map[hash]) return;
+            var base = d.dataset.base || '/';
+            var zh = /\/zh\/?$/.test(location.pathname);
+            var dest = map[hash];
+            location.replace(zh ? base + 'zh' + dest : base + dest.replace(/^\//, ''));
+          };
+          redirect();
+          window.addEventListener('hashchange', redirect);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header locale={locale} logicalPath={logicalPath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <div
+      class="site-status"
+      role="status"
+      aria-live="polite"
+      data-site-status
+      data-copied={t.common.copied}
+      data-copyfail={t.common.copyFail}
+      data-placeholder={t.common.placeholderLink}
+    ></div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

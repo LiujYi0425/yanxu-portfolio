@@ -1,0 +1,106 @@
+---
+import type { Locale } from '../types';
+import { getUi, siteData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const year = new Date().getFullYear();
+const other: Locale = locale === 'en' ? 'zh' : 'en';
+const name = siteData.profile.name[locale];
+const moods = ['oat', 'porcelain', 'clay'] as const;
+const moodLabels = { oat: t.mood.oat, porcelain: t.mood.porcelain, clay: t.mood.clay };
+const moodZh = { oat: t.mood.oatZh, porcelain: t.mood.porcelainZh, clay: t.mood.clayZh };
+const moodDots = { oat: '#8FA98C', porcelain: '#9DC5DA', clay: '#D69A78' };
+const credits = [
+  { label: 'Astro', license: 'MIT', url: 'https://astro.build/' },
+  { label: 'React islands', license: 'MIT', url: 'https://react.dev/' },
+  { label: 'Instrument Serif · Manrope · DM Mono · Noto SC', license: 'SIL OFL 1.1', url: 'https://fonts.google.com/' },
+  { label: 'Playwright (dev)', license: 'Apache-2.0', url: 'https://playwright.dev/' },
+];
+const aboutPath = localizedPath(locale, '/about/');
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-panel glass">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <Logo locale={locale} footer />
+          <p class="footer-statement">{siteData.footer.statement[locale]}</p>
+          <p class="footer-colophon">{siteData.footer.colophon[locale]}</p>
+        </div>
+        <nav class="footer-col" aria-label={t.footer.navTitle}>
+          <h2>{t.footer.navTitle}</h2>
+          <ul>
+            {siteData.nav.map((item) => (
+              <li><a href={localizedPath(locale, item.href)}>{locale === 'zh' ? item.zh : item.en}</a></li>
+            ))}
+            <li><a href={`${aboutPath}#experience`}>{t.about.experienceTitle}</a></li>
+            <li><a href={`${aboutPath}#recognition`}>{t.about.recognitionTitle}</a></li>
+            <li><a href={localizedPath(locale, '/contact/')}>{t.nav.contact}</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h2>{t.footer.connectTitle}</h2>
+          <p><a class="footer-email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a></p>
+          <ul>
+            {siteData.contact.socials.map((social) => (
+              <li>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-placeholder-link={social.placeholder ? 'true' : undefined}
+                  data-placeholder-message={social.placeholder ? t.common.placeholderLink : undefined}
+                >
+                  {social.label[locale]} <Icon name="arrow-up-right" size={13} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul class="footer-actions" style="margin-top:10px">
+            <li><button type="button" class="link-arrow" data-copy-email={siteData.contact.email}><Icon name="copy" size={14} /> {t.common.copyEmail}</button></li>
+            <li><a href={withBase(siteData.contact.cvUrl)} download><Icon name="download" size={14} /> {t.common.cv}</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-credits">
+          <h2>{t.footer.creditsTitle}</h2>
+          <p>{t.footer.creditsNote}</p>
+          <ul>
+            {credits.map((credit) => (
+              <li><a href={credit.url} target="_blank" rel="noopener noreferrer" aria-label={`${credit.label} ${credit.license} — ${t.common.external}`}>{credit.label} <small>{credit.license}</small></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-preferences">
+        <div>
+          <p class="mini-label">{t.footer.appearanceTitle}</p>
+          <p>{t.footer.appearanceNote}</p>
+        </div>
+        <div class="palette-group" role="group" aria-label={t.footer.appearanceLabel}>
+          {moods.map((mood) => (
+            <button type="button" class="palette-option" data-mood-option={mood} aria-pressed={mood === 'oat'}>
+              <i style={`background:${moodDots[mood]}`}></i>
+              <span>{moodLabels[mood]}</span><small lang="zh-Hans">{moodZh[mood]}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© {year} PRISM · {name} · {t.footer.rights}</p>
+        <div class="footer-bottom__end">
+          <a href={localizedPath(other, '/')} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{other === 'zh' ? '中文' : 'EN'}</a>
+          <a href={withBase(siteData.contact.cvUrl)} download>{t.footer.cvLabel}</a>
+          <a href={localizedPath(locale, '/privacy/')}>{t.footer.privacyLink}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">PRISM</div>
+  </div>
+</footer>

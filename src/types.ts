@@ -1,199 +1,153 @@
-import uiJson from './content/ui.json';
-
-export type Locale = 'zh' | 'en';
+export type Locale = 'en' | 'zh';
 export type Mood = 'oat' | 'porcelain' | 'clay';
-export type AccentKey = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7';
-export type WorkEffect = 'bloom' | 'focus' | 'ripple' | 'spring' | 'slide' | 'flow';
+export type CategoryId = 'product' | 'web' | 'brand' | 'motion';
+export type Tier = 'flagship' | 'compact';
+export type HonorType = 'award' | 'milestone' | 'published';
+export type AssetKind = 'image' | 'video' | 'ip';
 
 export interface Localized {
-  zh: string;
   en: string;
+  zh: string;
 }
 
 /* ---------- site.json ---------- */
-
-export interface NavItem {
-  id: string;
-  zh: string;
-  en: string;
-}
-
-export interface Skill {
-  id: string;
-  index: string;
-  accent: AccentKey;
-  title: Localized;
-  kicker: Localized;
-  desc: Localized;
-  tags: string[];
-}
-
 export interface SiteData {
-  brand: {
-    mark: string;
+  brand: { mark: string; legalName: Localized };
+  seo: { title: Localized; description: Localized; siteUrl: string };
+  profile: {
     name: Localized;
     role: Localized;
-    status: Localized;
+    positioning: Localized;
+    availability: Localized;
     location: Localized;
     timezone: string;
-  };
-  seo: {
-    title: Localized;
-    description: Localized;
-  };
-  nav: NavItem[];
-  hero: {
-    kicker: Localized;
-    titleName: Localized;
-    titleTagline: Localized;
-    lead: Localized;
-    primaryCta: Localized;
-    overviewCta: Localized;
-    deckHint: Localized;
-    statusChip: Localized;
-    floatingTags: Localized[];
-  };
-  ticker: Localized[];
-  about: {
-    eyebrow: Localized;
-    title: Localized;
-    lead: Localized;
-    paragraphs: Localized[];
+    status: Localized;
     avatar: string;
     avatarAlt: Localized;
-    quote: Localized;
-    facts: Array<{ value: string; label: Localized }>;
-    expandingLabel: Localized;
-    expanding: Localized[];
-    skills: Skill[];
   };
+  hero: { kicker: Localized; lead: Localized; primaryCta: Localized; secondaryCta: Localized };
+  proof: Array<{ value: string; label: Localized }>;
+  capabilitiesTeaser: Array<{ index: string; title: Localized; desc: Localized; href: string }>;
+  nav: Array<{ id: string; href: string; zh: string; en: string }>;
   contact: {
     eyebrow: Localized;
     title: Localized;
     lead: Localized;
     email: string;
     responseTime: Localized;
+    cvUrl: string;
     topics: Array<{ id: string; zh: string; en: string }>;
-    socials: Array<{ label: Localized | string; url: string; placeholder?: boolean }>;
+    socials: Array<{ label: Localized; url: string; placeholder?: boolean }>;
   };
-  footer: {
-    statement: Localized;
-    colophon: Localized;
-  };
+  footer: { statement: Localized; colophon: Localized };
 }
 
 /* ---------- works.json ---------- */
+export interface Metric {
+  value: string;
+  label: Localized;
+  note?: Localized;
+}
 
 export interface WorkLink {
   label: Localized;
   url: string;
+  kind: 'live' | 'source' | 'press';
   placeholder?: boolean;
-  kind?: 'primary' | 'ghost';
 }
 
-export interface WorkMetric {
-  value: string;
-  label: Localized;
+export interface Decision {
+  title: Localized;
+  tension: Localized;
+  decision: Localized;
+  why: Localized;
+  evidence: Localized;
 }
 
 export interface Work {
   id: string;
-  index: string;
-  accent: AccentKey;
-  effect: WorkEffect;
-  category: string;
+  slug: string;
+  tier: Tier;
+  featured: boolean;
+  order: number;
+  category: CategoryId;
   year: string;
-  span: 'wide' | 'narrow';
   title: Localized;
-  subtitle: Localized;
+  headline: Localized;
   summary: Localized;
-  cover: string;
-  coverAlt: Localized;
   role: Localized;
+  team?: Localized;
   timeline: Localized;
-  tags: string[];
-  challenge: Localized;
-  approach: Localized;
-  outcome: Localized;
-  metrics: WorkMetric[];
+  stack: string[];
+  metrics: Metric[];
+  cover: { src: string; alt: Localized; width: number; height: number };
   links: WorkLink[];
+  sections: {
+    problem: Localized;
+    constraints: Localized;
+    decisions: Decision[];
+    outcome: Localized;
+    outcomeNote: Localized;
+    reflection: Localized;
+  };
+  gallery: Array<{ src: string; alt: Localized; caption?: Localized }>;
+  seo: { title: Localized; description: Localized; ogImage: string };
 }
 
 export interface WorksData {
   intro: Localized;
-  categories: Array<{ id: string; zh: string; en: string }>;
+  categories: Array<{ id: 'all' | CategoryId; zh: string; en: string }>;
   items: Work[];
 }
 
-/* ---------- achievements.json ---------- */
-
-export type HonorType = 'award' | 'milestone' | 'published';
-
-export interface HonorItem {
-  id: string;
-  year: string;
-  type: HonorType;
-  accent: AccentKey;
+/* ---------- about.json ---------- */
+export interface AboutData {
+  eyebrow: Localized;
   title: Localized;
-  org: Localized;
-  project: Localized;
-  note: Localized;
-}
-
-export interface AchievementsData {
-  intro: Localized;
-  featured: {
+  lead: Localized;
+  story: Localized[];
+  peopleLine: Localized;
+  principles: Array<{ title: Localized; desc: Localized; evidence: { label: Localized; href: string } }>;
+  capabilities: Array<{
+    id: string;
+    title: Localized;
+    summary: Localized;
+    items: Array<{ name: Localized; level: Localized; evidence: Localized }>;
+  }>;
+  experience: Array<{
+    period: string;
+    role: Localized;
+    org: Localized;
+    location: Localized;
+    desc: Localized;
+    points: Localized[];
+    tags: string[];
+  }>;
+  education: Array<{ period: string; title: Localized; org: Localized; note: Localized }>;
+  recognition: Array<{
+    id: string;
     year: string;
-    accent: AccentKey;
-    badge: Localized;
+    type: HonorType;
     title: Localized;
     org: Localized;
-    desc: Localized;
-    tags: string[];
-  };
-  items: HonorItem[];
+    project: Localized;
+    note: Localized;
+  }>;
+  now: { title: Localized; items: Localized[] };
+  offClock: Localized;
+  cvNote: Localized;
 }
 
-/* ---------- resume.json ---------- */
-
-export interface ResumeExperience {
-  period: string;
-  accent: AccentKey;
-  role: Localized;
-  org: Localized;
-  location: Localized;
-  desc: Localized;
-  points: Localized[];
-  tags: string[];
-}
-
-export interface ResumeEducation {
-  period: string;
-  accent: AccentKey;
-  title: Localized;
-  org: Localized;
-  note: Localized;
-}
-
-export interface ResumeData {
-  intro: Localized;
-  summary: Localized;
-  experiences: ResumeExperience[];
-  education: ResumeEducation[];
-  toolkit: Array<{ group: Localized; accent: AccentKey; items: string[] }>;
-}
-
-/* ---------- assets.json ---------- */
-
-export type AssetKind = 'image' | 'video' | 'ip';
-
+/* ---------- archive.json ---------- */
 export interface ArchiveAsset {
   id: string;
   kind: AssetKind;
   title: Localized;
-  alt: Localized;
   src: string;
   poster?: string;
+  width: number;
+  height: number;
+  alt: Localized;
   year: string;
   medium: Localized;
   size: string;
@@ -203,21 +157,20 @@ export interface ArchiveAsset {
   tags: string[];
 }
 
-export interface AssetCategory {
-  id: string;
+export interface ArchiveCategory {
+  id: 'images' | 'motion' | 'ip';
   index: string;
-  accent: AccentKey;
   title: Localized;
   subtitle: Localized;
   ratio: string;
   items: ArchiveAsset[];
 }
 
-export interface AssetsData {
+export interface ArchiveData {
   intro: Localized;
-  categories: AssetCategory[];
+  categories: ArchiveCategory[];
 }
 
 /* ---------- ui.json ---------- */
-
-export type UiStrings = typeof uiJson.zh;
+import uiJson from './content/ui.json';
+export type UiStrings = typeof uiJson.en;

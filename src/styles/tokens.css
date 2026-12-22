@@ -1,17 +1,19 @@
-/* PRISM v3 tokens · light matte pastel moods (oat / porcelain / clay) */
+/* PRISM v4 tokens — light paper, three palettes, semantic tokens */
 @font-face {
   font-family: 'Noto Sans SC';
-  src: url('/fonts/noto-sans-sc-var.woff2') format('woff2');
+  src: url('../assets/fonts/noto-sans-sc-var.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF;
 }
 @font-face {
   font-family: 'Noto Serif SC Accent';
-  src: url('/fonts/noto-serif-sc-accents.woff2') format('woff2');
+  src: url('../assets/fonts/noto-serif-sc-accents.woff2') format('woff2');
   font-weight: 500 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF;
 }
 
 :root {
@@ -20,38 +22,46 @@
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --font-zh-accent: 'Noto Serif SC Accent', 'Noto Sans SC', 'Songti SC', serif;
 
-  --line: rgba(44, 41, 37, 0.11);
-  --line-strong: rgba(44, 41, 37, 0.22);
-  --glass: rgba(var(--tint), var(--glass-alpha));
-  --glass-strong: rgba(var(--tint), var(--glass-strong-alpha));
+  --line: rgba(44, 41, 37, 0.12);
+  --line-strong: rgba(44, 41, 37, 0.24);
+  --glass: rgba(var(--tint), 0.72);
+  --glass-strong: rgba(var(--tint), 0.88);
   --glass-border: rgba(255, 255, 255, 0.62);
-  --glass-edge: rgba(44, 41, 37, 0.1);
-  --glass-alpha: 0.62;
-  --glass-strong-alpha: 0.8;
-  --shadow-soft: 0 18px 44px -24px rgba(58, 46, 34, 0.28), 0 2px 6px rgba(58, 46, 34, 0.05);
-  --shadow-lift: 0 30px 64px -28px rgba(58, 46, 34, 0.34), 0 4px 12px rgba(58, 46, 34, 0.07);
-  --blur: 20px;
+  --glass-edge: rgba(44, 41, 37, 0.09);
+  --surface-warm: rgba(var(--tint), 0.56);
+  --surface-soft: rgba(var(--tint), 0.36);
+  --shadow-soft: 0 16px 38px -26px rgba(58, 46, 34, 0.28), 0 2px 6px rgba(58, 46, 34, 0.04);
+  --shadow-lift: 0 28px 56px -30px rgba(58, 46, 34, 0.32), 0 4px 12px rgba(58, 46, 34, 0.06);
+  --blur: 18px;
 
-  --r-xs: 10px;
-  --r-sm: 14px;
-  --r-md: 20px;
-  --r-lg: 26px;
-  --r-xl: 34px;
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
   --r-pill: 999px;
 
   --gutter: clamp(18px, 4vw, 40px);
   --max-w: 1280px;
-  --header-h: 76px;
+  --header-h: 68px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --ink-soft: var(--ink-2);
+  --accent-warm: var(--a2);
+  --accent-warm-ink: var(--a2i);
+  --accent-warm-soft: var(--a2s);
+  --accent-green: var(--a1);
+  --accent-green-ink: var(--a1i);
+  --accent-green-soft: var(--a1s);
+  --error: #8F2C20;
+  --error-bg: #FBF2EF;
+  --error-border: #E4BDB5;
 }
 
 :root,
 [data-mood='oat'] {
   --bg: #F3EEE5;
-  --bg-2: #ECE5D8;
   --paper: #FBF8F2;
   --tint: 255,252,246;
   --ink: #2C2925;
@@ -87,11 +97,15 @@
   --a7b: #B7D8CD;
   --a7s: #E1EFEA;
   --a7i: #2A574B;
+  --accent: var(--a2);
+  --accent-ink: var(--a2i);
+  --accent-soft: var(--a2s);
+  --accent-2: var(--a1);
+  --accent-2-ink: var(--a1i);
+  --accent-2-soft: var(--a1s);
 }
-
 [data-mood='porcelain'] {
   --bg: #F5F6F2;
-  --bg-2: #E9EDE7;
   --paper: #FCFCF9;
   --tint: 253,254,251;
   --ink: #24292C;
@@ -127,11 +141,15 @@
   --a7b: #F2CDBB;
   --a7s: #F9E5DA;
   --a7i: #864628;
+  --accent: var(--a2);
+  --accent-ink: var(--a2i);
+  --accent-soft: var(--a2s);
+  --accent-2: var(--a1);
+  --accent-2-ink: var(--a1i);
+  --accent-2-soft: var(--a1s);
 }
-
 [data-mood='clay'] {
   --bg: #F4EDE3;
-  --bg-2: #ECE1D2;
   --paper: #FCF8F1;
   --tint: 255,250,243;
   --ink: #2B2520;
@@ -167,72 +185,27 @@
   --a7b: #BFDBCE;
   --a7s: #E2EFE8;
   --a7i: #2A5845;
+  --accent: var(--a2);
+  --accent-ink: var(--a2i);
+  --accent-soft: var(--a2s);
+  --accent-2: var(--a1);
+  --accent-2-ink: var(--a1i);
+  --accent-2-soft: var(--a1s);
 }
+/* Category tones (kept muted; colour is never the only signal) */
+[data-category='product'] { --cat: var(--a4); --cat-ink: var(--a4i); --cat-soft: var(--a4s); }
+[data-category='web'] { --cat: var(--a1); --cat-ink: var(--a1i); --cat-soft: var(--a1s); }
+[data-category='brand'] { --cat: var(--a2); --cat-ink: var(--a2i); --cat-soft: var(--a2s); }
+[data-category='motion'] { --cat: var(--a6); --cat-ink: var(--a6i); --cat-soft: var(--a6s); }
+.accent-a1 { --ca: var(--a1); --cink: var(--a1i); --csoft: var(--a1s); }
+.accent-a2 { --ca: var(--a2); --cink: var(--a2i); --csoft: var(--a2s); }
+.accent-a3 { --ca: var(--a3); --cink: var(--a3i); --csoft: var(--a3s); }
+.accent-a4 { --ca: var(--a4); --cink: var(--a4i); --csoft: var(--a4s); }
+.accent-a5 { --ca: var(--a5); --cink: var(--a5i); --csoft: var(--a5s); }
+.accent-a6 { --ca: var(--a6); --cink: var(--a6i); --csoft: var(--a6s); }
+.accent-a7 { --ca: var(--a7); --cink: var(--a7i); --csoft: var(--a7s); }
 
-.accent-a1 {
-  --ca: var(--a1);
-  --cb: var(--a1b);
-  --csoft: var(--a1s);
-  --cink: var(--a1i);
-  --cg: linear-gradient(135deg, var(--a1), var(--a1b));
-}
-.accent-a2 {
-  --ca: var(--a2);
-  --cb: var(--a2b);
-  --csoft: var(--a2s);
-  --cink: var(--a2i);
-  --cg: linear-gradient(135deg, var(--a2), var(--a2b));
-}
-.accent-a3 {
-  --ca: var(--a3);
-  --cb: var(--a3b);
-  --csoft: var(--a3s);
-  --cink: var(--a3i);
-  --cg: linear-gradient(135deg, var(--a3), var(--a3b));
-}
-.accent-a4 {
-  --ca: var(--a4);
-  --cb: var(--a4b);
-  --csoft: var(--a4s);
-  --cink: var(--a4i);
-  --cg: linear-gradient(135deg, var(--a4), var(--a4b));
-}
-.accent-a5 {
-  --ca: var(--a5);
-  --cb: var(--a5b);
-  --csoft: var(--a5s);
-  --cink: var(--a5i);
-  --cg: linear-gradient(135deg, var(--a5), var(--a5b));
-}
-.accent-a6 {
-  --ca: var(--a6);
-  --cb: var(--a6b);
-  --csoft: var(--a6s);
-  --cink: var(--a6i);
-  --cg: linear-gradient(135deg, var(--a6), var(--a6b));
-}
-.accent-a7 {
-  --ca: var(--a7);
-  --cb: var(--a7b);
-  --csoft: var(--a7s);
-  --cink: var(--a7i);
-  --cg: linear-gradient(135deg, var(--a7), var(--a7b));
-}
-
-/* mood swatches */
-.mood-dot--oat i { background: linear-gradient(135deg, #8FA98C 0 50%, #D9956F 50% 100%); }
-.mood-dot--porcelain i { background: linear-gradient(135deg, #9DC5DA 0 50%, #E6D48F 50% 100%); }
-.mood-dot--clay i { background: linear-gradient(135deg, #A8AD7C 0 50%, #D69B78 50% 100%); }
-
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulseDot { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.55); opacity: .45; } }
-@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@keyframes floatSlow { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-9px,0) rotate(1.4deg); } }
-@keyframes rippleOut { 0% { width: 8px; height: 8px; opacity: .5; } 100% { width: 320px; height: 320px; opacity: 0; } }
-@keyframes rippleOutSoft { 0% { width: 8px; height: 8px; opacity: .32; } 100% { width: 220px; height: 220px; opacity: 0; } }
-@keyframes bloomPulse { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.08); opacity: .8; } }
-@keyframes flowBorder { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes drawerIn { from { transform: translateX(36px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes sheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes drawerIn { from { transform: translateX(26px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pulseDot { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .45; transform: scale(1.4); } }

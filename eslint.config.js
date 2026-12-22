@@ -11,6 +11,8 @@ export default tseslint.config(
       'artifacts/**',
       'scripts/fonts-src/**',
       'public/**',
+      '.astro/**',
+      'src/assets/**',
     ],
   },
   js.configs.recommended,
@@ -31,14 +33,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['shared/**/*.js', 'api/**/*.js', 'netlify/**/*.mjs', 'tests/**/*.mjs', 'scripts/**/*.mjs', 'vite.config.ts'],
+    files: ['shared/**/*.js', 'api/**/*.js', 'netlify/**/*.mjs', 'tests/**/*.mjs', 'scripts/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.node,
     },
   },
   {
-    // page.evaluate callbacks and page.route handlers run in the browser context
     files: ['tests/e2e/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
