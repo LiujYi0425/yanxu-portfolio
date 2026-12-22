@@ -122,6 +122,13 @@ npx vercel --prod
 
 环境变量见 `.env.example`。完整步骤（Resend 域名验证、自定义域名、SEO 替换清单、缓存、回滚、统计接入、可选数据库）见 **[docs/部署与运维.md](docs/部署与运维.md)**。
 
+## 交付与上线状态（2026-12-22）
+
+- **本地可运行成品**：`npm run preview` → `http://localhost:4173/`；生产文件在 `dist/`（1.9 MB / 40 个文件）。
+- **源码仓库**：<https://github.com/LiujYi0425/yanxu-portfolio>（仓库名沿用 v1，`main` 已是 PRISM v2；提交 `5440639`）。
+- **GitHub Actions**：`Deploy to GitHub Pages` run `50985382696` **success**（Node 22、`npm ci`、`VITE_BASE=/yanxu-portfolio/` 子路径构建、上传并部署；仅有一条 Node 20 actions 弃用提示）。
+- **公网状态（未通过）**：部署成功后 `https://liuyi0425.github.io/yanxu-portfolio/`（以及 `https://liuyi0425.github.io/`）仍返回 GitHub Pages 的 **404 “Site not found”**，与 v1 现象一致，属账号侧 Pages 对外服务问题，不是构建或配置错误。请按 [docs/测试报告.md](docs/测试报告.md) §5 与 §8 核对邮箱验证 / Pages 设置，或直接导入 Vercel / Netlify 获得可用域名。
+
 ## 测试与质量
 
 - `npm run verify`：TypeScript 严格模式 0 错误、ESLint 0 错误、单元测试 **19/19**（内容 8 + 联系接口 6 + 对比度 5）、生产构建成功。
