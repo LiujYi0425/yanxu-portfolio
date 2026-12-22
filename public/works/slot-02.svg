@@ -1,80 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Project 02 placeholder cover">
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050714"/>
-      <stop offset=".52" stop-color="#0c1132"/>
-      <stop offset="1" stop-color="#050714"/>
-    </linearGradient>
-    <radialGradient id="orbA" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#3ed8ff" stop-opacity=".95"/>
-      <stop offset=".55" stop-color="#3ed8ff" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#3ed8ff" stop-opacity="0"/>
+    <filter id="gc1" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.22 0"/>
+    </filter>
+    <filter id="softc1" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <radialGradient id="fadec1" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#fffdf8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fffdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="orbB" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#6ef3c5" stop-opacity=".9"/>
-      <stop offset=".55" stop-color="#6ef3c5" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#6ef3c5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orbC" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#8b7bff" stop-opacity=".88"/>
-      <stop offset=".55" stop-color="#8b7bff" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#8b7bff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
-      <stop offset=".45" stop-color="#ffffff" stop-opacity=".06"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".18"/>
-    </linearGradient>
-    <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0e24" stop-opacity=".72"/>
-      <stop offset="1" stop-color="#101838" stop-opacity=".34"/>
-    </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#3ed8ff"/>
-      <stop offset=".52" stop-color="#6ef3c5"/>
-      <stop offset="1" stop-color="#8b7bff"/>
-    </linearGradient>
-    <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
-      <stop offset=".22" stop-color="#3ed8ff" stop-opacity=".92"/>
-      <stop offset=".72" stop-color="#6ef3c5" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#0a0d24" stop-opacity=".95"/>
-    </linearGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="64"/></filter>
-    <filter id="blurS"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="glow"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
-      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
-    </pattern>
-    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".16"/>
-    </pattern>
+    <clipPath id="clipc1"><rect x="0" y="0" width="1200" height="900" rx="0"/></clipPath>
   </defs>
-  <rect width="1200" height="900" fill="url(#bg)"/>
-  <rect width="1200" height="900" fill="url(#grid)"/>
-  <g><circle cx="240" cy="260" r="320" fill="url(#orbA)" filter="url(#blur)"/><circle cx="940" cy="230" r="280" fill="url(#orbC)" filter="url(#blur)"/><circle cx="720" cy="700" r="340" fill="url(#orbB)" filter="url(#blur)"/></g>
-  <rect x="30" y="30" width="1140" height="840" rx="34" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
-  
-      <g transform="rotate(-10 330 430)">
-        <rect x="160" y="230" width="380" height="440" rx="46" fill="url(#glassDark)" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
-        <rect x="196" y="276" width="120" height="120" rx="34" fill="url(#line)" opacity=".9"/>
-        <rect x="196" y="428" width="268" height="18" rx="9" fill="#fff" fill-opacity=".5"/>
-        <rect x="196" y="462" width="206" height="14" rx="7" fill="#fff" fill-opacity=".24"/>
-        <rect x="196" y="500" width="240" height="14" rx="7" fill="#fff" fill-opacity=".18"/>
-        <rect x="196" y="570" width="128" height="46" rx="23" fill="url(#line)"/>
-      </g>
-      <g transform="rotate(8 850 470)">
-        <rect x="650" y="250" width="400" height="440" rx="52" fill="url(#glass)" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
-        <circle cx="852" cy="438" r="104" fill="url(#sphere)" filter="url(#glow)"/>
-        <rect x="700" y="586" width="200" height="18" rx="9" fill="#fff" fill-opacity=".45"/>
-        <rect x="700" y="618" width="140" height="12" rx="6" fill="#fff" fill-opacity=".22"/>
-      </g>
-      <rect x="536" y="588" width="140" height="44" rx="22" fill="#0a0e24" fill-opacity=".68" stroke="#fff" stroke-opacity=".28"/>
-      <rect x="560" y="606" width="92" height="8" rx="4" fill="url(#line)"/>
-  <g font-family="'DM Mono', Consolas, monospace" font-size="15" fill="#fff" fill-opacity=".62" letter-spacing="4">
+  <g clip-path="url(#clipc1)">
+    <rect width="1200" height="900" fill="#F8F4EC"/>
+    <rect width="1200" height="900" fill="url(#fadec1)"/>
+    <path d="M150 710 L150 405 A165 165 0 0 1 480 405 L480 710 Z" fill="#F0C6AE" opacity="0.86"/>
+      <path d="M230 710 L230 435 A105 105 0 0 1 440 435 L440 710 Z" fill="#D9956F" opacity="0.95"/>
+      <rect x="560" y="160" width="430" height="510" rx="38" fill="#DFD3E8" opacity=".8" transform="rotate(5 775 415)"/>
+      <circle cx="775" cy="415" r="138" fill="none" stroke="#844529" stroke-width="4" opacity=".45"/>
+      <circle cx="775" cy="415" r="82" fill="#F8F4EC" opacity=".88"/>
+      <path d="M690 610 q85 -70 170 0" fill="none" stroke="#844529" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <path d="M1030 726 Q1030 760 1064 760 Q1030 760 1030 794 Q1030 760 996 760 Q1030 760 1030 726Z" fill="#D9956F" opacity="0.9"/> <path d="M1080 100 Q1080 120 1100 120 Q1080 120 1080 140 Q1080 120 1060 120 Q1080 120 1080 100Z" fill="#844529" opacity="0.4"/> <path d="M120 736 Q120 760 144 760 Q120 760 120 784 Q120 760 96 760 Q120 760 120 736Z" fill="#B9A7C9" opacity="0.85"/>
+      <path d="M80 760 h210 M80 780 h130" stroke="#844529" stroke-width="4" opacity=".3" stroke-linecap="round"/><rect x="26" y="26" width="1148" height="848" rx="34" fill="none" stroke="#2C2925" stroke-width="2" opacity=".16"/>
+    <rect width="1200" height="900" filter="url(#gc1)" opacity=".85"/>
   </g>
-  <g font-family="Sora, 'Helvetica Neue', Arial, sans-serif">
-  </g>
-  <rect x="60" y="122" width="9" height="60" rx="4.5" fill="url(#line)"/>
 </svg>

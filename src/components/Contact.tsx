@@ -25,9 +25,7 @@ interface FormState {
   consent: boolean;
   website: string;
 }
-
 type Status = 'idle' | 'submitting' | 'success' | 'fallback' | 'error';
-
 interface ApiResponse {
   ok?: boolean;
   delivered?: boolean;
@@ -49,11 +47,11 @@ function checkForm(state: FormState): Record<string, string> {
 }
 
 function celebrate() {
-  const colors = ['#8b7bff', '#3ed8ff', '#ff7ac8', '#ffb86b', '#6ef3c5', '#fff6ea'];
+  const colors = ['#8FA98C', '#D9956F', '#E3C77A', '#9BB7C9', '#B9A7C9', '#D9A3A6', '#FBF8F2'];
   void confetti({
     particleCount: 80,
     spread: 74,
-    startVelocity: 34,
+    startVelocity: 32,
     origin: { y: 0.68 },
     colors,
     scalar: 0.9,
@@ -117,7 +115,6 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
     event.preventDefault();
     if (status === 'submitting') return;
     setAttempted(true);
-
     if (Object.keys(liveErrors).length > 0) {
       const order = ['name', 'email', 'topic', 'message', 'consent'];
       const first = order.find((field) => liveErrors[field]) ?? order[0];
@@ -127,7 +124,6 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
 
     setStatus('submitting');
     track('contact_submit', { topic: form.topic });
-
     const startedAt = startedAtRef.current ?? Date.now();
     if (startedAtRef.current === null) startedAtRef.current = startedAt;
     const wait = Math.max(0, CONTACT_LIMITS.minElapsedMs + 100 - (Date.now() - startedAt));
@@ -209,25 +205,24 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
       <div className="container contact__grid">
         <motion.div
           className="contact__copy"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-70px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="eyebrow">
             <i className="eyebrow__dot" aria-hidden="true" />
             {L(site.contact.eyebrow)}
+            <span className="glyph-tag" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
           </p>
-          <h2 id="contact-title" className="contact__title">
-            {L(site.contact.title)}
-          </h2>
+          <h2 id="contact-title" className="contact__title">{L(site.contact.title)}</h2>
           <p className="contact__lead">{L(site.contact.lead)}</p>
 
-          <div className="contact__direct glass accent-a1">
+          <div className="contact__direct glass accent-a2">
             <span className="mini-label">{t.contact.direct}</span>
             <a className="contact__email" href={`mailto:${site.contact.email}`}>
               {site.contact.email}
-              <ArrowUpRight size={21} />
+              <ArrowUpRight size={20} />
             </a>
             <button type="button" className="btn btn-glass btn--sm" onClick={copyEmail}>
               <CopyIcon size={15} />
@@ -236,14 +231,8 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
           </div>
 
           <ul className="contact__facts">
-            <li className="glass-pill">
-              <ClockIcon size={15} />
-              {L(site.contact.responseTime)}
-            </li>
-            <li className="glass-pill">
-              <SparkleIcon size={15} />
-              {L(site.brand.status)}
-            </li>
+            <li className="glass-pill"><ClockIcon size={15} />{L(site.contact.responseTime)}</li>
+            <li className="glass-pill"><SparkleIcon size={15} />{L(site.brand.status)}</li>
           </ul>
 
           <div className="contact__socials">
@@ -268,29 +257,24 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
         </motion.div>
 
         <motion.div
-          className="contact__panel glass-strong"
-          initial={{ opacity: 0, y: 34, scale: 0.98 }}
+          className="contact__panel glass-strong accent-a1"
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-70px' }}
+          viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
         >
-          <BorderBeam size={100} duration={9} colorFrom="var(--g1a)" colorTo="var(--g3a)" borderWidth={1.5} />
-
+          <BorderBeam size={100} duration={10} colorFrom="var(--g1a)" colorTo="var(--g2a)" borderWidth={1.5} />
           {isResult ? (
             <div className="form-result" role="status">
-              <span className="result-seal" aria-hidden="true">
-                {status === 'success' ? '寄' : '邮'}
-              </span>
+              <span className="result-seal" aria-hidden="true">{status === 'success' ? '达' : '邮'}</span>
               <p className="eyebrow form-result__eyebrow">
                 {status === 'success' ? t.contact.successEn : 'MAILTO · FALLBACK'}
               </p>
               <h3>{status === 'success' ? t.contact.successTitle : t.contact.fallbackTitle}</h3>
-              <p className="form-result__body">
-                {status === 'success' ? t.contact.successBody : t.contact.fallbackBody}
-              </p>
+              <p className="form-result__body">{status === 'success' ? t.contact.successBody : t.contact.fallbackBody}</p>
               <div className="result-email glass-pill">
                 <code>{site.contact.email}</code>
-                <button type="button" className="glass-btn" onClick={copyEmail} aria-label={t.contact.copyEmail}>
+                <button type="button" className="icon-btn" onClick={copyEmail} aria-label={t.contact.copyEmail}>
                   <CopyIcon size={15} />
                 </button>
               </div>
@@ -314,18 +298,12 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                   <p className="mini-label">{t.contact.formEn}</p>
                   <h3>{t.contact.formTitle}</h3>
                 </div>
-                <span className="form-head__mark" aria-hidden="true">
-                  <i />
-                  <i />
-                </span>
+                <span className="form-head__mark" aria-hidden="true"><i /><i /></span>
               </div>
 
               <div className="form-row">
                 <div className={`field ${visibleError('name') ? 'has-error' : ''}`}>
-                  <label htmlFor="contact-name">
-                    {t.contact.name}
-                    <span className="req" aria-hidden="true">*</span>
-                  </label>
+                  <label htmlFor="contact-name">{t.contact.name}<span className="req" aria-hidden="true">*</span></label>
                   <input
                     ref={nameRef}
                     id="contact-name"
@@ -341,18 +319,11 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                     aria-invalid={visibleError('name') ? true : undefined}
                     aria-describedby={visibleError('name') ? 'contact-name-error' : undefined}
                   />
-                  {visibleError('name') && (
-                    <p className="field-error" id="contact-name-error">
-                      {errorMessage(visibleError('name') as string)}
-                    </p>
-                  )}
+                  {visibleError('name') && <p className="field-error" id="contact-name-error">{errorMessage(visibleError('name') as string)}</p>}
                 </div>
 
                 <div className={`field ${visibleError('email') ? 'has-error' : ''}`}>
-                  <label htmlFor="contact-email">
-                    {t.contact.email}
-                    <span className="req" aria-hidden="true">*</span>
-                  </label>
+                  <label htmlFor="contact-email">{t.contact.email}<span className="req" aria-hidden="true">*</span></label>
                   <input
                     id="contact-email"
                     name="email"
@@ -368,25 +339,15 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                     aria-invalid={visibleError('email') ? true : undefined}
                     aria-describedby={visibleError('email') ? 'contact-email-error' : undefined}
                   />
-                  {visibleError('email') && (
-                    <p className="field-error" id="contact-email-error">
-                      {errorMessage(visibleError('email') as string)}
-                    </p>
-                  )}
+                  {visibleError('email') && <p className="field-error" id="contact-email-error">{errorMessage(visibleError('email') as string)}</p>}
                 </div>
               </div>
 
               <fieldset className={`field topic-fieldset ${visibleError('topic') ? 'has-error' : ''}`}>
-                <legend>
-                  {t.contact.topic}
-                  <span className="req" aria-hidden="true">*</span>
-                </legend>
+                <legend>{t.contact.topic}<span className="req" aria-hidden="true">*</span></legend>
                 <div className="topic-options">
                   {site.contact.topics.map((topic, index) => (
-                    <label
-                      key={topic.id}
-                      className={`topic-chip accent-a${index + 1} ${form.topic === topic.id ? 'is-checked' : ''}`}
-                    >
+                    <label key={topic.id} className={`topic-chip accent-a${(index % 7) + 1} ${form.topic === topic.id ? 'is-checked' : ''}`}>
                       <input
                         type="radio"
                         name="topic"
@@ -399,19 +360,12 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                     </label>
                   ))}
                 </div>
-                {visibleError('topic') && (
-                  <p className="field-error" id="contact-topic-error">
-                    {errorMessage(visibleError('topic') as string)}
-                  </p>
-                )}
+                {visibleError('topic') && <p className="field-error" id="contact-topic-error">{errorMessage(visibleError('topic') as string)}</p>}
               </fieldset>
 
               <div className={`field field--message ${visibleError('message') ? 'has-error' : ''}`}>
                 <div className="field__label-row">
-                  <label htmlFor="contact-message">
-                    {t.contact.message}
-                    <span className="req" aria-hidden="true">*</span>
-                  </label>
+                  <label htmlFor="contact-message">{t.contact.message}<span className="req" aria-hidden="true">*</span></label>
                   <span className="field__hint" id="contact-message-hint">
                     {t.contact.messageHint} · <span aria-hidden="true">{form.message.length}/{CONTACT_LIMITS.messageMax}</span>
                   </span>
@@ -429,24 +383,12 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                   aria-invalid={visibleError('message') ? true : undefined}
                   aria-describedby={messageDescribedBy}
                 />
-                {visibleError('message') && (
-                  <p className="field-error" id="contact-message-error">
-                    {errorMessage(visibleError('message') as string)}
-                  </p>
-                )}
+                {visibleError('message') && <p className="field-error" id="contact-message-error">{errorMessage(visibleError('message') as string)}</p>}
               </div>
 
               <div className="hp-field" aria-hidden="true">
                 <label htmlFor="contact-website">{t.contact.honeypot}</label>
-                <input
-                  id="contact-website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={form.website}
-                  onChange={(event) => update('website', event.target.value)}
-                />
+                <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => update('website', event.target.value)} />
               </div>
 
               <div className={`field field--consent ${visibleError('consent') ? 'has-error' : ''}`}>
@@ -463,26 +405,16 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
                       aria-invalid={visibleError('consent') ? true : undefined}
                       aria-describedby={visibleError('consent') ? 'contact-consent-error' : undefined}
                     />
-                    <span className="checkbox-ui" aria-hidden="true">
-                      <CheckIcon size={13} />
-                    </span>
+                    <span className="checkbox-ui" aria-hidden="true"><CheckIcon size={13} /></span>
                     <span>{t.contact.consent}</span>
                   </label>
-                  <button type="button" className="link-btn" onClick={onOpenPrivacy}>
-                    {t.contact.privacyLink}
-                  </button>
+                  <button type="button" className="link-btn" onClick={onOpenPrivacy}>{t.contact.privacyLink}</button>
                 </div>
-                {visibleError('consent') && (
-                  <p className="field-error" id="contact-consent-error">
-                    {errorMessage(visibleError('consent') as string)}
-                  </p>
-                )}
+                {visibleError('consent') && <p className="field-error" id="contact-consent-error">{errorMessage(visibleError('consent') as string)}</p>}
               </div>
 
               {attempted && Object.keys(liveErrors).length > 0 && (
-                <p className="form-summary" role="alert">
-                  {t.contact.errors.formInvalid}
-                </p>
+                <p className="form-summary" role="alert">{t.contact.errors.formInvalid}</p>
               )}
               {status === 'error' && (
                 <div className="form-alert" role="alert">
@@ -492,29 +424,16 @@ export function Contact({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
               )}
 
               <div className="form-submit-row">
-                <button
-                  type="submit"
-                  className="btn btn-primary btn--lg btn-send"
-                  disabled={status === 'submitting'}
-                  aria-busy={status === 'submitting'}
-                >
+                <button type="submit" className="btn btn-primary btn--lg btn-send ripple-btn" disabled={status === 'submitting'} aria-busy={status === 'submitting'}>
                   {status === 'submitting' ? (
-                    <>
-                      <SpinnerIcon size={18} />
-                      <span>{t.contact.submitting}</span>
-                    </>
+                    <><SpinnerIcon size={18} /><span>{t.contact.submitting}</span></>
                   ) : (
-                    <>
-                      <span>{t.contact.submit}</span>
-                      <ArrowRight size={18} />
-                    </>
+                    <><span>{t.contact.submit}</span><ArrowRight size={18} /></>
                   )}
                 </button>
                 <p className="form-privacy">
                   {t.contact.privacyPrefix}{' '}
-                  <button type="button" className="link-btn" onClick={onOpenPrivacy}>
-                    {t.contact.privacyLink}
-                  </button>
+                  <button type="button" className="link-btn" onClick={onOpenPrivacy}>{t.contact.privacyLink}</button>
                 </p>
               </div>
             </form>

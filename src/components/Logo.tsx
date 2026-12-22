@@ -21,14 +21,14 @@ export function PrismMark({ size = 38, className = '' }: { size?: number; classN
 }
 
 export function Logo({ compact = false }: { compact?: boolean }) {
-  const { L } = useI18n();
+  const { t } = useI18n();
   return (
-    <span className="logo" aria-label={`${L({ zh: 'PRISM', en: 'PRISM' })} — ${L({ zh: '个人作品集', en: 'Portfolio' })}`}>
+    <span className="logo" aria-label={`PRISM — ${t.accents.folio}`}>
       <PrismMark size={compact ? 32 : 38} />
       {!compact && (
         <span className="logo__text">
           <span className="logo__word">PRISM</span>
-          <span className="logo__sub">PORTFOLIO</span>
+          <span className="logo__sub">PORTFOLIO <i lang="zh-Hans">{t.accents.folio}</i></span>
         </span>
       )}
     </span>

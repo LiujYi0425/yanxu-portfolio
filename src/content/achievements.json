@@ -165,7 +165,7 @@
       "id": "honor-07",
       "year": "[ YYYY ]",
       "type": "milestone",
-      "accent": "a1",
+      "accent": "a7",
       "title": {
         "zh": "[ 里程碑 07 标题 ]",
         "en": "[ MILESTONE 07 TITLE ]"
@@ -187,7 +187,7 @@
       "id": "honor-08",
       "year": "[ YYYY ]",
       "type": "published",
-      "accent": "a2",
+      "accent": "a1",
       "title": {
         "zh": "[ 发表 / 分享 08 标题 ]",
         "en": "[ PUBLISHED 08 TITLE ]"

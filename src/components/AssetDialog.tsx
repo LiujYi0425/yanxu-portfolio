@@ -62,7 +62,7 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
   return (
     <dialog
       ref={dialogRef}
-      className={`asset-dialog ${category ? `accent-${category.accent}` : ''}`}
+      className={`drawer asset-dialog ${category ? `accent-${category.accent}` : ''}`}
       aria-labelledby="asset-dialog-title"
       onClose={onClose}
       onClick={(event) => {
@@ -70,8 +70,8 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
       }}
     >
       {category && asset && (
-        <div className="asset-dialog__panel glass-strong">
-          <button type="button" className="glass-btn dialog-close asset-close" onClick={close} aria-label={t.common.close}>
+        <div className="drawer-panel glass-strong asset-panel">
+          <button type="button" className="icon-btn drawer-close asset-close" onClick={close} aria-label={t.common.close}>
             <CloseIcon size={20} />
           </button>
 
@@ -107,15 +107,10 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
                 />
               )}
             </div>
-
             {items.length > 1 && (
               <div className="asset-arrows">
-                <button type="button" className="asset-arrow glass-btn" onClick={() => go(-1)} aria-label={t.vault.prevAsset}>
-                  <ArrowLeft size={20} />
-                </button>
-                <button type="button" className="asset-arrow glass-btn" onClick={() => go(1)} aria-label={t.vault.nextAsset}>
-                  <ArrowRight size={20} />
-                </button>
+                <button type="button" className="icon-btn" onClick={() => go(-1)} aria-label={t.vault.prevAsset}><ArrowLeft size={19} /></button>
+                <button type="button" className="icon-btn" onClick={() => go(1)} aria-label={t.vault.nextAsset}><ArrowRight size={19} /></button>
               </div>
             )}
           </div>
@@ -125,29 +120,13 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
               <i className="eyebrow__dot" aria-hidden="true" />
               {L(category.title)} · {pad(index + 1)} / {pad(items.length)}
             </p>
-            <h2 id="asset-dialog-title" className="asset-title">
-              {L(asset.title)}
-            </h2>
+            <h2 id="asset-dialog-title" className="asset-title">{L(asset.title)}</h2>
 
             <dl className="asset-meta">
-              <div>
-                <dt>{t.vault.meta.medium}</dt>
-                <dd>{L(asset.medium)}</dd>
-              </div>
-              <div>
-                <dt>{t.vault.meta.year}</dt>
-                <dd>{asset.year}</dd>
-              </div>
-              <div>
-                <dt>{t.vault.meta.size}</dt>
-                <dd>{asset.size}</dd>
-              </div>
-              {asset.duration && (
-                <div>
-                  <dt>{t.vault.meta.duration}</dt>
-                  <dd>{asset.duration}</dd>
-                </div>
-              )}
+              <div><dt>{t.vault.meta.medium}</dt><dd>{L(asset.medium)}</dd></div>
+              <div><dt>{t.vault.meta.year}</dt><dd>{asset.year}</dd></div>
+              <div><dt>{t.vault.meta.size}</dt><dd>{asset.size}</dd></div>
+              {asset.duration && <div><dt>{t.vault.meta.duration}</dt><dd>{asset.duration}</dd></div>}
             </dl>
 
             {asset.palette && (
@@ -155,40 +134,31 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
                 <span className="mini-label">{t.vault.meta.palette}</span>
                 <ul>
                   {asset.palette.map((hex) => (
-                    <li key={hex}>
-                      <i style={{ background: hex }} aria-hidden="true" />
-                      <code>{hex}</code>
-                    </li>
+                    <li key={hex}><i style={{ background: hex }} aria-hidden="true" /><code>{hex}</code></li>
                   ))}
                 </ul>
               </div>
             )}
 
-            <div className="asset-note-block">
+            <div className="asset-note">
               <span className="mini-label">{t.vault.meta.note}</span>
-              <p className="asset-note">{L(asset.note)}</p>
+              <p>{L(asset.note)}</p>
             </div>
 
             {asset.kind === 'video' && <p className="asset-video-tip">{t.vault.videoTip}</p>}
 
             <ul className="tag-row asset-tags" aria-label={t.vault.meta.tags}>
-              {asset.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
+              {asset.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
 
             {items.length > 1 && (
               <div className="asset-pager">
-                <button type="button" className="asset-pager__btn glass-pill" onClick={() => go(-1)}>
-                  <ArrowLeft size={15} />
-                  <span>{t.vault.prevAsset}</span>
+                <button type="button" className="glass-pill asset-pager__btn" onClick={() => go(-1)}>
+                  <ArrowLeft size={15} /><span>{t.vault.prevAsset}</span>
                 </button>
-                <span className="asset-pager__count" aria-hidden="true">
-                  {pad(index + 1)} / {pad(items.length)}
-                </span>
-                <button type="button" className="asset-pager__btn glass-pill" onClick={() => go(1)}>
-                  <span>{t.vault.nextAsset}</span>
-                  <ArrowRight size={15} />
+                <span className="asset-pager__count" aria-hidden="true">{pad(index + 1)} / {pad(items.length)}</span>
+                <button type="button" className="glass-pill asset-pager__btn" onClick={() => go(1)}>
+                  <span>{t.vault.nextAsset}</span><ArrowRight size={15} />
                 </button>
               </div>
             )}

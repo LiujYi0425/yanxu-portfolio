@@ -1,54 +1,21 @@
-/* ==========================================================================
-   Print stylesheet — outputs only the CV (Journey) as a clean A4 document
-   ========================================================================== */
-
 @media print {
   @page {
     size: A4;
-    margin: 15mm 14mm;
+    margin: 14mm 13mm;
   }
 
-  :root,
-  [data-atmosphere] {
-    --ink: #111111;
-    --ink-2: #222222;
-    --muted: #555555;
-    --faint: #777777;
-    --line: #cccccc;
-    --line-strong: #999999;
-    --g1a: #111111;
-    --g1b: #111111;
-    --g2a: #111111;
-    --g2b: #111111;
-    --g3a: #111111;
-    --g3b: #111111;
-    --g4a: #111111;
-    --g4b: #111111;
-    --g5a: #111111;
-    --g5b: #111111;
-  }
-
-  html,
   body {
-    background: #ffffff !important;
-    color: #111111 !important;
+    background: #fff !important;
+    color: #111 !important;
     font-size: 10.5pt;
     line-height: 1.55;
   }
 
-  .atmosphere,
-  .scroll-progress,
-  .skip-link,
+  body::after,
+  .sky,
+  .ripple-layer,
   .site-header,
-  .menu-dialog,
-  .preloader,
-  .toaster,
-  .cookie-note,
-  .privacy-dialog,
-  .overview-dialog,
-  .work-dialog,
-  .asset-dialog,
-  .ticker,
+  .skip-link,
   .hero,
   #work,
   #honors,
@@ -56,213 +23,112 @@
   #vault,
   #contact,
   .site-footer,
-  .btn-print,
-  .journey__aside,
-  .section-heading .eyebrow,
-  .section-heading__aside,
-  .journey__subhead span,
-  .timeline__rail,
-  .timeline-card__node,
-  .journey__hint,
-  .journey__demo {
+  .cookie-note,
+  .toaster,
+  dialog.drawer {
     display: none !important;
   }
 
   .app,
-  main,
-  .section,
-  .journey,
-  .journey .container,
-  .journey__grid,
-  .journey__main {
+  .app main,
+  .section.journey,
+  .journey .container {
     display: block !important;
-    position: static !important;
     width: auto !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: #ffffff !important;
-    color: #111111 !important;
-    overflow: visible !important;
   }
 
-  .journey::before,
-  .glass::before,
-  .glass-strong::before {
+  .journey .section-head,
+  .journey__print,
+  .timeline__track,
+  .timeline-node {
     display: none !important;
+  }
+
+  .journey__grid,
+  .journey__main {
+    display: block !important;
+  }
+
+  .journey__side {
+    position: static !important;
+    display: block !important;
+  }
+
+  .journey__summary,
+  .toolkit,
+  .timeline-card,
+  .edu-card {
+    margin-bottom: 10px;
+    border: 1px solid #c9c4bc !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    color: #111 !important;
+    padding: 10px 12px !important;
+  }
+
+  .timeline {
+    padding-left: 0 !important;
+    display: block !important;
+  }
+
+  .timeline-item {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .timeline-card__top h4,
+  .edu-card h4,
+  .journey__summary-text,
+  .timeline-desc,
+  .timeline-points li,
+  .edu-card__note,
+  .edu-card__org,
+  .toolkit__group {
+    color: #111 !important;
+  }
+
+  .toolkit__chips li,
+  .tag-row li {
+    border: 1px solid #bbb !important;
+    background: #fff !important;
+    color: #222 !important;
+  }
+
+  .edu-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .mini-label,
+  .timeline-period,
+  .eyebrow {
+    color: #333 !important;
   }
 
   .print-header {
     display: flex !important;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding-bottom: 8px;
-    margin-bottom: 14px;
-    border-bottom: 2px solid #111111;
-    font-size: 9.5pt;
-    color: #111111 !important;
-  }
-
-  .print-header strong {
-    font-size: 16pt;
-    letter-spacing: 0.04em;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #222;
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .print-footer {
     display: block !important;
-    margin-top: 16px;
-    padding-top: 7px;
-    border-top: 1px solid #cccccc;
+    margin-top: 12px;
+    padding-top: 6px;
+    border-top: 1px solid #222;
     font-size: 8.5pt;
-    color: #666666 !important;
-  }
-
-  .section-heading {
-    display: block !important;
-    margin-bottom: 12px !important;
-  }
-
-  .section-heading__title {
-    margin-top: 4px;
-    font-size: 24pt;
-    color: #111111 !important;
-    filter: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .section-heading__lead {
-    margin-top: 8px;
-    font-size: 10pt;
-    color: #333333 !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .journey__summary {
-    display: block !important;
-    margin-bottom: 14px;
-    padding: 0 !important;
-    border: 0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    color: #111111 !important;
-  }
-
-  .mini-label {
-    color: #555555 !important;
-    font-size: 8pt;
-  }
-
-  .journey__summary-text {
-    margin: 4px 0 0 !important;
-    font-size: 10.5pt;
-    color: #222222 !important;
-  }
-
-  .journey__subhead {
-    display: block !important;
-    margin: 12px 0 8px !important;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #999999;
-  }
-
-  .journey__subhead h3 {
-    font-size: 13pt;
-    color: #111111 !important;
-  }
-
-  .timeline {
-    display: block !important;
-    padding-left: 0 !important;
-    margin-bottom: 12px !important;
-  }
-
-  .timeline-card,
-  .edu-card {
-    display: block !important;
-    margin-bottom: 10px !important;
-    padding: 9px 11px !important;
-    border: 1px solid #cccccc !important;
-    border-radius: 0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    color: #111111 !important;
-    transform: none !important;
-    opacity: 1 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .period {
-    display: inline-block;
-    padding: 1px 6px !important;
-    border: 1px solid #999999 !important;
-    border-radius: 2px !important;
-    background: #ffffff !important;
-    color: #111111 !important;
-    font-size: 8.5pt;
-  }
-
-  .timeline-card__top {
-    display: block !important;
-  }
-
-  .timeline-card__top h4,
-  .edu-card h4 {
-    display: inline;
-    margin-left: 6px;
-    font-size: 11.5pt;
-    color: #111111 !important;
-  }
-
-  .timeline-card__org,
-  .edu-card__org {
-    margin-top: 4px;
-    color: #444444 !important;
-    font-size: 9.5pt;
-  }
-
-  .timeline-card__desc,
-  .timeline-card__points li,
-  .edu-card__note {
-    color: #333333 !important;
-    font-size: 9.8pt;
-    line-height: 1.55;
-  }
-
-  .timeline-card__desc {
-    margin-top: 5px;
-  }
-
-  .timeline-card__points {
-    margin: 5px 0 6px;
-    gap: 2px;
-  }
-
-  .tag-row {
-    gap: 4px;
-  }
-
-  .tag-row li {
-    padding: 1px 6px;
-    border: 1px solid #bbbbbb;
-    background: #ffffff !important;
-    color: #333333 !important;
-    font-size: 8.5pt;
-  }
-
-  .edu-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
+    text-align: right;
   }
 }

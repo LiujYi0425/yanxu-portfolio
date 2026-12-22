@@ -1,9 +1,9 @@
 import uiJson from './content/ui.json';
 
 export type Locale = 'zh' | 'en';
-export type Atmosphere = 'aurora' | 'solstice' | 'abyss';
-export type AccentKey = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
-export type WorkEffect = 'tilt' | 'sheen' | 'magnet' | 'prism' | 'flow' | 'lens';
+export type Mood = 'oat' | 'porcelain' | 'clay';
+export type AccentKey = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7';
+export type WorkEffect = 'bloom' | 'focus' | 'ripple' | 'spring' | 'slide' | 'flow';
 
 export interface Localized {
   zh: string;

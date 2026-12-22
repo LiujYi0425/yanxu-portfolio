@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1220" width="1600" height="1220" font-family="Arial, Helvetica, sans-serif">
+  <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.28 0 0 0 0 0.23 0 0 0 0 0.17 0 0 0 0.22 0"/></filter></defs>
+  <rect width="1600" height="1220" fill="#F7F3EB"/>
+  <text x="64" y="86" font-family="Georgia, serif" font-size="56" fill="#2C2925">PRISM v3 — Light Matte Paper</text>
+  <text x="66" y="122" font-size="15" fill="#6C6257" letter-spacing="4">MOODBOARD · THREE LIGHT MOODS · SEVEN PASTELS EACH · FRONT / BACK TYPOGRAPHY</text>
+  <line x1="64" y1="144" x2="1536" y2="144" stroke="#2C2925" stroke-opacity=".15"/><rect x="64" y="178" width="1472" height="218" rx="28" fill="#F3EEE5" stroke="#2C2925" stroke-opacity=".08"/>
+    <text x="96" y="222" font-family="Georgia, serif" font-size="30" fill="#2C2925">Oat Garden</text>
+    <text x="96" y="246" font-size="13" fill="#6C6257" letter-spacing="2">燕麦花园 · BASE #F3EEE5 · PAPER #FBF8F2</text><circle cx="128" cy="294" r="36" fill="#8FA98C"/>
+      <rect x="94" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="128" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#8FA98C</text><circle cx="260" cy="294" r="36" fill="#D9956F"/>
+      <rect x="226" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="260" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#D9956F</text><circle cx="392" cy="294" r="36" fill="#E3C77A"/>
+      <rect x="358" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="392" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#E3C77A</text><circle cx="524" cy="294" r="36" fill="#9BB7C9"/>
+      <rect x="490" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="524" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#9BB7C9</text><circle cx="656" cy="294" r="36" fill="#B9A7C9"/>
+      <rect x="622" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="656" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#B9A7C9</text><circle cx="788" cy="294" r="36" fill="#D9A3A6"/>
+      <rect x="754" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="788" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#D9A3A6</text><circle cx="920" cy="294" r="36" fill="#84B8A8"/>
+      <rect x="886" y="340" width="68" height="22" rx="11" fill="#FBF8F2" opacity=".8"/>
+      <text x="920" y="355" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#84B8A8</text><rect x="1090" y="208" width="410" height="158" rx="22" fill="#FBF8F2" opacity=".82" stroke="#fff" stroke-opacity=".7"/>
+    <rect x="1090" y="208" width="410" height="158" rx="22" fill="none" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1116" y="248" font-family="Georgia, serif" font-size="37" fill="#2C2925">Make it quiet.</text>
+    <text x="1116" y="278" font-size="15" font-weight="600" fill="#2C2925">Manrope · soft interface copy &amp; body text</text>
+    <text x="1116" y="302" font-family="'Courier New', monospace" font-size="11" fill="#6C6257" letter-spacing="2">DM MONO · EYEBROW / DATA / COOKIE</text>
+    <text x="1116" y="334" font-size="15" fill="#2C2925" opacity=".72">磨砂纸感 · Matte frosted paper, no gloss</text><rect x="64" y="428" width="1472" height="218" rx="28" fill="#F5F6F2" stroke="#2C2925" stroke-opacity=".08"/>
+    <text x="96" y="472" font-family="Georgia, serif" font-size="30" fill="#2C2925">Porcelain Sky</text>
+    <text x="96" y="496" font-size="13" fill="#6C6257" letter-spacing="2">瓷白晴空 · BASE #F5F6F2 · PAPER #FCFCF9</text><circle cx="128" cy="544" r="36" fill="#9DC5DA"/>
+      <rect x="94" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="128" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#9DC5DA</text><circle cx="260" cy="544" r="36" fill="#9CCBB7"/>
+      <rect x="226" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="260" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#9CCBB7</text><circle cx="392" cy="544" r="36" fill="#E6D48F"/>
+      <rect x="358" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="392" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#E6D48F</text><circle cx="524" cy="544" r="36" fill="#B7B3DB"/>
+      <rect x="490" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="524" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#B7B3DB</text><circle cx="656" cy="544" r="36" fill="#E4B4BF"/>
+      <rect x="622" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="656" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#E4B4BF</text><circle cx="788" cy="544" r="36" fill="#94C7C2"/>
+      <rect x="754" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="788" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#94C7C2</text><circle cx="920" cy="544" r="36" fill="#E5AA8F"/>
+      <rect x="886" y="590" width="68" height="22" rx="11" fill="#FCFCF9" opacity=".8"/>
+      <text x="920" y="605" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#E5AA8F</text><rect x="1090" y="458" width="410" height="158" rx="22" fill="#FCFCF9" opacity=".82" stroke="#fff" stroke-opacity=".7"/>
+    <rect x="1090" y="458" width="410" height="158" rx="22" fill="none" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1116" y="498" font-family="Georgia, serif" font-size="37" fill="#2C2925">Make it quiet.</text>
+    <text x="1116" y="528" font-size="15" font-weight="600" fill="#2C2925">Manrope · soft interface copy &amp; body text</text>
+    <text x="1116" y="552" font-family="'Courier New', monospace" font-size="11" fill="#6C6257" letter-spacing="2">DM MONO · EYEBROW / DATA / COOKIE</text>
+    <text x="1116" y="584" font-size="15" fill="#2C2925" opacity=".72">磨砂纸感 · Matte frosted paper, no gloss</text><rect x="64" y="678" width="1472" height="218" rx="28" fill="#F4EDE3" stroke="#2C2925" stroke-opacity=".08"/>
+    <text x="96" y="722" font-family="Georgia, serif" font-size="30" fill="#2C2925">Rice &amp; Clay</text>
+    <text x="96" y="746" font-size="13" fill="#6C6257" letter-spacing="2">宣纸陶土 · BASE #F4EDE3 · PAPER #FCF8F1</text><circle cx="128" cy="794" r="36" fill="#A8AD7C"/>
+      <rect x="94" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="128" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#A8AD7C</text><circle cx="260" cy="794" r="36" fill="#D69A78"/>
+      <rect x="226" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="260" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#D69A78</text><circle cx="392" cy="794" r="36" fill="#DDBB6C"/>
+      <rect x="358" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="392" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#DDBB6C</text><circle cx="524" cy="794" r="36" fill="#93A6BC"/>
+      <rect x="490" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="524" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#93A6BC</text><circle cx="656" cy="794" r="36" fill="#D6A5A0"/>
+      <rect x="622" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="656" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#D6A5A0</text><circle cx="788" cy="794" r="36" fill="#B79B82"/>
+      <rect x="754" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="788" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#B79B82</text><circle cx="920" cy="794" r="36" fill="#8FBAA5"/>
+      <rect x="886" y="840" width="68" height="22" rx="11" fill="#FCF8F1" opacity=".8"/>
+      <text x="920" y="855" text-anchor="middle" font-size="10" fill="#2C2925" letter-spacing="1">#8FBAA5</text><rect x="1090" y="708" width="410" height="158" rx="22" fill="#FCF8F1" opacity=".82" stroke="#fff" stroke-opacity=".7"/>
+    <rect x="1090" y="708" width="410" height="158" rx="22" fill="none" stroke="#2C2925" stroke-opacity=".1"/>
+    <text x="1116" y="748" font-family="Georgia, serif" font-size="37" fill="#2C2925">Make it quiet.</text>
+    <text x="1116" y="778" font-size="15" font-weight="600" fill="#2C2925">Manrope · soft interface copy &amp; body text</text>
+    <text x="1116" y="802" font-family="'Courier New', monospace" font-size="11" fill="#6C6257" letter-spacing="2">DM MONO · EYEBROW / DATA / COOKIE</text>
+    <text x="1116" y="834" font-size="15" fill="#2C2925" opacity=".72">磨砂纸感 · Matte frosted paper, no gloss</text><rect x="64" y="960" width="720" height="206" rx="26" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+  <text x="92" y="1002" font-size="11" fill="#6C6257" letter-spacing="3">TYPOGRAPHY MIX</text>
+  <text x="92" y="1056" font-family="Georgia, serif" font-size="54" fill="#2C2925">Instrument Serif</text>
+  <text x="92" y="1094" font-size="22" font-weight="600" fill="#2C2925">Manrope Variable — readable, even, modern</text>
+  <text x="92" y="1128" font-family="'Courier New', monospace" font-size="14" fill="#6C6257" letter-spacing="2">DM MONO · 0123456789 · EYEBROWS</text>
+  <text x="92" y="1154" font-family="Georgia, serif" font-size="20" fill="#2C2925">中文点缀：作 誉 能 迹 藏 信 · Noto Serif SC subset</text>
+  <rect x="816" y="960" width="720" height="206" rx="26" fill="#FBF8F2" stroke="#2C2925" stroke-opacity=".1"/>
+  <text x="844" y="1002" font-size="11" fill="#6C6257" letter-spacing="3">MATERIAL RULES</text>
+  <text x="844" y="1042" font-size="18" font-weight="600" fill="#2C2925">1. Frosted paper: blur 18–24px, warm white 62–80%</text>
+  <text x="844" y="1072" font-size="18" font-weight="600" fill="#2C2925">2. Grain via SVG noise + multiply, never gloss</text>
+  <text x="844" y="1102" font-size="18" font-weight="600" fill="#2C2925">3. Pastel fills only; deep ink for text &amp; buttons</text>
+  <text x="844" y="1132" font-size="18" font-weight="600" fill="#2C2925">4. Warm diffuse shadows, 1px low-contrast edges</text>
+  <text x="844" y="1156" font-size="13" fill="#6C6257">Import this SVG into Figma as editable vectors.</text>
+  <rect width="1600" height="1220" filter="url(#grain)" opacity=".55" style="mix-blend-mode:multiply"/>
+</svg>

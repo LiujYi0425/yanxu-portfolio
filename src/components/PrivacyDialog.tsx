@@ -1,12 +1,11 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useI18n } from '../lib/i18n';
 import { useScrollLock } from '../lib/hooks';
-import { CloseIcon, ShieldIcon } from './Icons';
+import { CloseIcon } from './Icons';
 
 export function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
   useScrollLock(open);
 
   useEffect(() => {
@@ -16,36 +15,31 @@ export function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () =>
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const close = () => dialogRef.current?.close();
-
   return (
     <dialog
       ref={dialogRef}
-      className="privacy-dialog"
-      aria-labelledby={titleId}
+      className="privacy-dialog drawer"
+      aria-labelledby="privacy-title"
       onClose={onClose}
       onClick={(event) => {
-        if (event.target === dialogRef.current) close();
+        if (event.target === dialogRef.current) dialogRef.current?.close();
       }}
     >
-      <div className="privacy-panel glass-strong">
-        <button type="button" className="glass-btn dialog-close" onClick={close} aria-label={t.common.close}>
-          <CloseIcon size={20} />
+      <div className="drawer-panel glass-strong privacy-panel">
+        <button type="button" className="icon-btn drawer-close" onClick={() => dialogRef.current?.close()} aria-label={t.privacy.close}>
+          <CloseIcon size={19} />
         </button>
-        <span className="privacy-panel__icon" aria-hidden="true">
-          <ShieldIcon size={24} />
-        </span>
-        <p className="eyebrow">
-          <i className="eyebrow__dot" aria-hidden="true" />
-          COOKIES · LOCAL STORAGE · PRIVACY
-        </p>
-        <h2 id={titleId}>{t.privacy.title}</h2>
-        <div className="privacy-panel__body">
-          {t.privacy.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        <p className="eyebrow"><i className="eyebrow__dot" aria-hidden="true" />{t.cookie.prefsEn}</p>
+        <h2 id="privacy-title">{t.privacy.title}</h2>
+        <div className="privacy-list">
+          {t.privacy.body.map((paragraph, index) => (
+            <p key={paragraph.slice(0, 24)}>
+              <span aria-hidden="true">0{index + 1}</span>
+              {paragraph}
+            </p>
           ))}
         </div>
-        <button type="button" className="btn btn-primary btn--md" onClick={close}>
+        <button type="button" className="btn btn-primary btn--md" onClick={() => dialogRef.current?.close()}>
           {t.privacy.close}
         </button>
       </div>

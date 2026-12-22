@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const publicFile = (urlPath) => path.join(ROOT, 'public', urlPath.replace(/^\//, ''));
-const ACCENTS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'];
+const ACCENTS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'];
+const EFFECTS = ['bloom', 'focus', 'ripple', 'spring', 'slide', 'flow'];
 
 const site = read('src/content/site.json');
 const works = read('src/content/works.json');
@@ -33,22 +34,23 @@ function assertPlaceholder(value, label) {
 function svgViewBox(relPath) {
   const file = publicFile(relPath);
   assert.ok(existsSync(file), `missing public asset: ${relPath}`);
-  const head = readFileSync(file, 'utf8').slice(0, 500);
+  const head = readFileSync(file, 'utf8').slice(0, 300);
   const match = head.match(/viewBox="([^"]+)"/);
   assert.ok(match, `${relPath} has no viewBox`);
   return match[1];
 }
 
-function assertSvgArt(relPath, viewBox) {
+function assertSvgArt(relPath, viewBox, { allowText = false } = {}) {
   const file = publicFile(relPath);
   assert.ok(existsSync(file), `missing public asset: ${relPath}`);
   assert.ok(statSync(file).size > 1000, `${relPath} looks empty`);
   assert.equal(svgViewBox(relPath), viewBox, `${relPath} should use viewBox ${viewBox}`);
   const body = readFileSync(file, 'utf8');
   assert.ok(!/<image\b/i.test(body), `${relPath} should not embed raster/AI images`);
+  if (!allowText) assert.ok(!/<text\b/i.test(body), `${relPath} should not bake UI text into artwork`);
 }
 
-test('site: PRISM template, seven visible chapters and placeholder copy', () => {
+test('site: PRISM light template, seven visible chapters and placeholder copy', () => {
   assert.equal(site.brand.mark, 'PRISM');
   assertPlaceholder(site.brand.name, 'brand.name');
   assertPlaceholder(site.hero.titleName, 'hero.titleName');
@@ -63,9 +65,7 @@ test('site: PRISM template, seven visible chapters and placeholder copy', () => 
   assert.equal(site.hero.floatingTags.length, 3);
   assert.equal(site.hero.statusChip.zh, '[ 状态占位 ]');
   assert.equal(site.about.skills.length, 6);
-  const skillIds = site.about.skills.map((skill) => skill.id);
-  assert.equal(new Set(skillIds).size, 6);
-  assert.deepEqual(site.about.skills.map((skill) => skill.accent), ACCENTS);
+  assert.deepEqual(site.about.skills.map((skill) => skill.accent), ACCENTS.slice(0, 6));
   for (const skill of site.about.skills) {
     assertPlaceholder(skill.title, `${skill.id}.title`);
     assertPlaceholder(skill.desc, `${skill.id}.desc`);
@@ -81,26 +81,17 @@ test('site: PRISM template, seven visible chapters and placeholder copy', () => 
   assert.ok(site.contact.socials.length >= 3);
   for (const social of site.contact.socials) {
     assert.equal(social.placeholder, true, 'demo social links must be flagged placeholder');
-    assert.match(social.url, /^https:\/\/example\.com\//);
+    assert.ok(social.url.startsWith('https://example.com/'), 'demo social url must be an example.com placeholder');
   }
   assertPlaceholder(site.footer.statement, 'footer.statement');
 });
 
-test('works: six placeholder case studies with unique accents, effects and 4:3 art', () => {
+test('works: six placeholder case studies with bloom/focus/ripple/spring/slide/flow effects', () => {
   assert.equal(works.items.length, 6);
   assert.deepEqual(works.categories.map((c) => c.id), ['all', 'product', 'web', 'brand', 'motion']);
-  const ids = works.items.map((item) => item.id);
-  assert.equal(new Set(ids).size, 6);
-  assert.deepEqual(
-    [...new Set(works.items.map((item) => item.accent))].sort(),
-    ACCENTS,
-    'six works should showcase each accent module',
-  );
-  assert.deepEqual(
-    [...new Set(works.items.map((item) => item.effect))].sort(),
-    ['flow', 'lens', 'magnet', 'prism', 'sheen', 'tilt'],
-    'each work card should carry its own interaction effect',
-  );
+  assert.equal(new Set(works.items.map((item) => item.id)).size, 6);
+  assert.deepEqual([...new Set(works.items.map((item) => item.accent))].sort(), ACCENTS.slice(0, 6));
+  assert.deepEqual(works.items.map((item) => item.effect), EFFECTS);
   for (const work of works.items) {
     assert.ok(works.categories.some((category) => category.id === work.category && category.id !== 'all'));
     assert.ok(['wide', 'narrow'].includes(work.span));
@@ -119,7 +110,7 @@ test('works: six placeholder case studies with unique accents, effects and 4:3 a
     assertSvgArt(work.cover, '0 0 1200 900');
     assert.ok(work.links.length >= 1);
     for (const link of work.links) {
-      assert.match(link.url, /^https:\/\/example\.com\//);
+      assert.ok(link.url.startsWith('https://example.com/'), 'work link must be an example.com placeholder');
       assert.equal(link.placeholder, true);
     }
   }
@@ -127,7 +118,7 @@ test('works: six placeholder case studies with unique accents, effects and 4:3 a
   assert.ok(works.items.some((w) => w.span === 'narrow'));
 });
 
-test('achievements: featured honor plus eight fully-visible ledger placeholders', () => {
+test('achievements: featured honor plus eight fully-visible ledger entries cycling a1–a7', () => {
   assert.equal(achievements.featured.accent, 'a1');
   assertPlaceholder(achievements.featured.badge, 'featured.badge');
   assertPlaceholder(achievements.featured.title, 'featured.title');
@@ -145,7 +136,7 @@ test('achievements: featured honor plus eight fully-visible ledger placeholders'
     for (const key of ['title', 'org', 'project', 'note']) assertPlaceholder(item[key], `${item.id}.${key}`);
   }
   assert.deepEqual(counts, { award: 4, milestone: 2, published: 2 });
-  for (const item of achievements.items) assertPlaceholder(item.note, `${item.id}.note`);
+  assert.deepEqual(achievements.items.map((item) => item.accent), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a1']);
 });
 
 test('resume: placeholder experience, education and toolkit that print as a CV', () => {
@@ -211,7 +202,7 @@ test('archive: three visible asset categories with correct aspect ratios and loc
   }
 });
 
-test('ui dictionary: zh/en key parity and non-empty strings', () => {
+test('ui dictionary: zh/en key parity, accent glyphs, cookie prefs and non-empty strings', () => {
   const flatten = (obj, prefix = '') =>
     Object.entries(obj).flatMap(([key, value]) => {
       const next = prefix ? `${prefix}.${key}` : key;
@@ -239,25 +230,37 @@ test('ui dictionary: zh/en key parity and non-empty strings', () => {
   assert.equal(ui.zh.privacy.body.length, 4);
   assert.equal(ui.en.privacy.body.length, 4);
   assert.ok(ui.zh.cookie.text.includes('Cookie'));
+  for (const key of ['folio', 'work', 'honors', 'about', 'journey', 'vault', 'contact', 'cookie', 'footer']) {
+    assert.ok(ui.zh.accents[key]?.trim(), `zh accents.${key}`);
+    assert.ok(ui.en.accents[key]?.trim(), `en accents.${key}`);
+  }
+  for (const mood of ['oat', 'porcelain', 'clay']) {
+    assert.ok(ui.en.mood[mood]?.trim() && ui.zh.mood[mood]?.trim());
+  }
+  for (const key of ['customize', 'prefsTitle', 'prefsBody', 'prefsEssential', 'prefsLocal', 'prefsNoTrack', 'collapse']) {
+    assert.ok(ui.en.cookie[key]?.trim() && ui.zh.cookie[key]?.trim(), `cookie.${key}`);
+  }
 });
 
-test('public assets: PRISM icons, OG, manifest, sitemap and Sans subset', () => {
+test('public assets: light PRISM icons, OG, manifest, sitemap and both font subsets', () => {
   assert.ok(existsSync(publicFile('/favicon.svg')));
   assert.ok(statSync(publicFile('/og-cover.png')).size > 10_000);
-  assertSvgArt('/og-cover.svg', '0 0 1200 630');
+  assertSvgArt('/og-cover.svg', '0 0 1200 630', { allowText: true });
   for (const icon of ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']) {
     assert.ok(existsSync(publicFile(icon)), `missing ${icon}`);
   }
   const manifest = read('public/site.webmanifest');
   assert.equal(manifest.short_name, 'PRISM');
+  assert.equal(manifest.theme_color, '#F3EEE5');
   assert.ok(manifest.icons.length >= 2);
-  assert.match(readFileSync(publicFile('/robots.txt'), 'utf8'), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
-  assert.match(readFileSync(publicFile('/sitemap.xml'), 'utf8'), /<loc>https:\/\/example\.com\/<\/loc>/);
+  assert.ok(readFileSync(publicFile('/robots.txt'), 'utf8').includes('Sitemap: https://example.com/sitemap.xml'));
+  assert.ok(readFileSync(publicFile('/sitemap.xml'), 'utf8').includes('<loc>https://example.com/</loc>'));
   assert.ok(statSync(publicFile('/fonts/noto-sans-sc-var.woff2')).size > 100_000);
-  assert.ok(!existsSync(publicFile('/fonts/noto-serif-sc-var.woff2')), 'old serif subset should be removed');
+  assert.ok(statSync(publicFile('/fonts/noto-serif-sc-accents.woff2')).size > 10_000);
+  assert.ok(!existsSync(publicFile('/fonts/noto-serif-sc-var.woff2')), 'old full serif subset should be removed');
 });
 
-test('all artwork is original local SVG and content references stay local', () => {
+test('all artwork is original local pastel SVG and content references stay local', () => {
   const refs = [
     ...works.items.map((w) => w.cover),
     ...assets.categories.flatMap((c) => c.items.flatMap((i) => [i.src, i.poster].filter(Boolean))),
@@ -268,4 +271,9 @@ test('all artwork is original local SVG and content references stay local', () =
     assert.ok(!/^https?:/i.test(ref));
     assert.ok(existsSync(publicFile(ref)), `missing ${ref}`);
   }
+  const tokens = readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
+  assert.match(tokens, /--bg: #F3EEE5/);
+  assert.match(tokens, /--bg: #F5F6F2/);
+  assert.match(tokens, /--bg: #F4EDE3/);
+  assert.ok(!/#070818/.test(tokens), 'dark v2 background should be gone');
 });

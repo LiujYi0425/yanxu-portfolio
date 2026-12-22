@@ -3,7 +3,7 @@
     "skip": "跳到主要内容",
     "loader": {
       "loading": "正在点亮光域",
-      "note": "玻璃 · 流动光线 · 与你的全部内容入口",
+      "note": "纸感 · 磨砂 · 流动光线 · 你的全部作品入口",
       "skip": "跳过开场",
       "ready": "即将呈现"
     },
@@ -39,7 +39,7 @@
     },
     "overview": {
       "eyebrow": "ALL IN ONE · 全景总览",
-      "title": "所有内容，一屏可见",
+      "title": "所有内容，一眼看见",
       "subtitle": "全部作品、荣誉、能力、履历与资产默认展开；点击条目可直接跳转或打开作品案例。",
       "close": "关闭总览",
       "works": "作品",
@@ -182,9 +182,20 @@
     },
     "cookie": {
       "label": "隐私与 Cookie 提示",
-      "text": "本站不使用追踪 Cookie，只把语言、氛围与偏好保存在浏览器本地（localStorage）。",
+      "text": "本站不使用追踪 Cookie，只把语言、氛围与外观偏好保存在浏览器本地（localStorage）。",
       "accept": "知道了",
-      "details": "查看说明"
+      "details": "查看说明",
+      "customize": "自定义",
+      "prefsTitle": "本地偏好说明",
+      "prefsEn": "COOKIE & LOCAL STORAGE",
+      "prefsBody": "这里没有追踪脚本。下面说明站点会保存在你浏览器本地的内容。",
+      "prefsEssential": "必要存储",
+      "prefsEssentialDesc": "记住你是否已确认此提示（prism:cookie-choice）。",
+      "prefsLocal": "外观偏好",
+      "prefsLocalDesc": "记住你选择的浅色氛围、语言与开场是否已看过（prism:mood / prism:locale / prism:visited）。",
+      "prefsNoTrack": "不追踪",
+      "prefsNoTrackDesc": "不设置广告或分析 Cookie，不向第三方发送浏览数据。",
+      "collapse": "收起说明"
     },
     "privacy": {
       "title": "隐私与 Cookie 说明",
@@ -218,13 +229,37 @@
       "next": "下一项",
       "external": "在新窗口打开",
       "copyEmail": "复制邮箱"
+    },
+    "accents": {
+      "folio": "作品集",
+      "work": "作",
+      "honors": "誉",
+      "about": "能",
+      "journey": "迹",
+      "vault": "藏",
+      "contact": "信",
+      "cookie": "饼",
+      "footer": "序",
+      "hero": "光",
+      "note": "纸",
+      "play": "动",
+      "mood": "色"
+    },
+    "mood": {
+      "label": "浅色氛围",
+      "oat": "燕麦花园",
+      "porcelain": "瓷白晴空",
+      "clay": "宣纸陶土",
+      "oatZh": "燕麦",
+      "porcelainZh": "晴空",
+      "clayZh": "陶土"
     }
   },
   "en": {
     "skip": "Skip to main content",
     "loader": {
       "loading": "IGNITING THE LIGHT FIELD",
-      "note": "Glass · flowing light · and every entry to your work",
+      "note": "Paper · frosted glass · flowing light · every way into your work",
       "skip": "Skip intro",
       "ready": "READY TO REVEAL"
     },
@@ -260,8 +295,8 @@
     },
     "overview": {
       "eyebrow": "ALL IN ONE · OVERVIEW",
-      "title": "Everything, in one glass view",
-      "subtitle": "Every work, honor, skill, role and asset is visible by default. Click any row to jump or open a case study.",
+      "title": "Everything, in one calm view",
+      "subtitle": "Every work, honor, skill, role and asset is visible by default. Pick any row to jump or open a case study.",
       "close": "Close overview",
       "works": "Works",
       "honors": "Honors",
@@ -403,9 +438,20 @@
     },
     "cookie": {
       "label": "Privacy & cookie notice",
-      "text": "No tracking cookies here — language, atmosphere and preferences live only in your browser’s localStorage.",
+      "text": "No tracking cookies here — language, mood and appearance preferences live only in your browser’s localStorage.",
       "accept": "Got it",
-      "details": "Read note"
+      "details": "Read note",
+      "customize": "Customize",
+      "prefsTitle": "A note on local storage",
+      "prefsEn": "COOKIE & LOCAL STORAGE",
+      "prefsBody": "No tracking scripts live here. This is exactly what the site keeps in your browser.",
+      "prefsEssential": "Essential",
+      "prefsEssentialDesc": "Remembers that you dismissed this note (prism:cookie-choice).",
+      "prefsLocal": "Appearance preferences",
+      "prefsLocalDesc": "Remembers your light mood, language and intro state (prism:mood / prism:locale / prism:visited).",
+      "prefsNoTrack": "No tracking",
+      "prefsNoTrackDesc": "No advertising or analytics cookies, and no browsing data sent to third parties.",
+      "collapse": "Hide details"
     },
     "privacy": {
       "title": "Privacy & Cookie Note",
@@ -439,6 +485,30 @@
       "next": "Next",
       "external": "Opens in a new window",
       "copyEmail": "Copy email"
+    },
+    "accents": {
+      "folio": "作品集",
+      "work": "作",
+      "honors": "誉",
+      "about": "能",
+      "journey": "迹",
+      "vault": "藏",
+      "contact": "信",
+      "cookie": "饼",
+      "footer": "序",
+      "hero": "光",
+      "note": "纸",
+      "play": "动",
+      "mood": "色"
+    },
+    "mood": {
+      "label": "Light mood",
+      "oat": "Oat Garden",
+      "porcelain": "Porcelain Sky",
+      "clay": "Rice & Clay",
+      "oatZh": "燕麦",
+      "porcelainZh": "晴空",
+      "clayZh": "陶土"
     }
   }
 }
