@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Image 04 placeholder">
+  
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050714"/>
+      <stop offset=".52" stop-color="#0c1132"/>
+      <stop offset="1" stop-color="#050714"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#6c6cff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#6c6cff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#6c6cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff7ad9" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#ff7ad9" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3ed8ff" stop-opacity=".88"/>
+      <stop offset=".55" stop-color="#3ed8ff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#3ed8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e24" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#101838" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6c6cff"/>
+      <stop offset=".52" stop-color="#ff7ad9"/>
+      <stop offset="1" stop-color="#3ed8ff"/>
+    </linearGradient>
+    <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".22" stop-color="#6c6cff" stop-opacity=".92"/>
+      <stop offset=".72" stop-color="#ff7ad9" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0a0d24" stop-opacity=".95"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="64"/></filter>
+    <filter id="blurS"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <rect x="26" y="26" width="748" height="948" rx="34" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+  <circle cx="500" cy="340" r="210" fill="url(#orbA)" filter="url(#blur)"/>
+     <circle cx="500" cy="340" r="108" fill="url(#sphere)" filter="url(#glow)"/>
+     <circle cx="500" cy="340" r="170" fill="none" stroke="url(#line)" stroke-width="3"/>
+     <circle cx="500" cy="340" r="220" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 10"/>
+     <g stroke="url(#line)" stroke-width="5" stroke-linecap="round" opacity=".85">
+       <path d="M140 640h300M180 690h420M120 740h260M320 790h360M160 840h540M260 590h160"/>
+     </g>
+  <g font-family="'DM Mono', Consolas, monospace" font-size="13" fill="#fff" fill-opacity=".6" letter-spacing="3">
+  </g>
+</svg>

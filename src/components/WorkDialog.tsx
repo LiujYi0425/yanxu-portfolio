@@ -1,25 +1,24 @@
 import { useEffect, useRef } from 'react';
-import worksJson from '../content/works.json';
 import { useI18n } from '../lib/i18n';
+import { worksData } from '../lib/content';
 import { assetUrl } from '../lib/asset';
 import { useScrollLock } from '../lib/hooks';
 import { useWorkLink } from '../lib/workLink';
-import type { Work, WorksData } from '../types';
+import type { Work } from '../types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CloseIcon } from './Icons';
-
-const categories = (worksJson as unknown as WorksData).categories;
+import { BorderBeam } from './BorderBeam';
 
 interface WorkDialogProps {
   work: Work | null;
   works: Work[];
   onClose: () => void;
-  onNavigate: (work: Work) => void;
+  onNavigate: (id: string) => void;
 }
 
 export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps) {
   const { L, t, locale } = useI18n();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const handleLink = useWorkLink();
   const open = work !== null;
 
@@ -33,22 +32,20 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
   }, [open]);
 
   useEffect(() => {
-    if (open) boxRef.current?.scrollTo({ top: 0 });
+    if (open) bodyRef.current?.scrollTo({ top: 0 });
   }, [work?.id, open]);
 
   const index = work ? works.findIndex((item) => item.id === work.id) : -1;
   const prev = index >= 0 ? works[(index - 1 + works.length) % works.length] : null;
   const next = index >= 0 ? works[(index + 1) % works.length] : null;
-
-  const category = work ? categories.find((item) => item.id === work.category) : undefined;
+  const category = work ? worksData.categories.find((item) => item.id === work.category) : undefined;
   const categoryLabel = category ? (locale === 'zh' ? category.zh : category.en) : '';
-
   const close = () => dialogRef.current?.close();
 
   return (
     <dialog
       ref={dialogRef}
-      className={`work-dialog ${work ? `c-${work.color}` : ''}`}
+      className={`work-dialog ${work ? `accent-${work.accent}` : ''}`}
       aria-labelledby="work-dialog-title"
       onClose={onClose}
       onClick={(event) => {
@@ -56,48 +53,40 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
       }}
     >
       {work && (
-        <div className="work-dialog-box" ref={boxRef}>
-          <button type="button" className="dialog-close" onClick={close} aria-label={t.common.close}>
-            <CloseIcon size={22} />
+        <div className="work-dialog__panel glass-strong" ref={bodyRef}>
+          <BorderBeam size={110} duration={8} colorFrom="var(--ca)" colorTo="var(--cb)" borderWidth={1.5} />
+          <button type="button" className="glass-btn dialog-close" onClick={close} aria-label={t.common.close}>
+            <CloseIcon size={20} />
           </button>
 
-          <div className="wd-cover">
-            <img
-              src={assetUrl(work.cover)}
-              alt={L(work.coverAlt)}
-              width={1200}
-              height={900}
-            />
-            <div className="wd-cover-bar" aria-hidden="true" />
-            <div className="wd-cover-meta">
-              <span className="wd-index" aria-hidden="true">
+          <div className="work-dialog__cover">
+            <div className="work-dialog__art">
+              <img src={assetUrl(work.cover)} alt={L(work.coverAlt)} width={1200} height={900} />
+            </div>
+            <div className="work-dialog__cover-meta">
+              <span className="work-dialog__index" aria-hidden="true">
                 {work.index}
               </span>
-              <span className="wd-cover-cat">
+              <span className="pill pill--glass">
                 {categoryLabel} · {work.year}
               </span>
             </div>
           </div>
 
-          <div className="wd-content">
-            <p className="eyebrow wd-eyebrow">
-              <span>
-                {t.works.caseNo} {work.index}
-              </span>
-              <span className="sep" aria-hidden="true">/</span>
-              <span>{categoryLabel}</span>
-              <span className="sep" aria-hidden="true">/</span>
-              <span>{work.year}</span>
+          <div className="work-dialog__content">
+            <p className="eyebrow">
+              <i className="eyebrow__dot" aria-hidden="true" />
+              {t.works.caseLabel} {work.index} · {categoryLabel}
             </p>
 
-            <h2 id="work-dialog-title" className="wd-title">
+            <h2 id="work-dialog-title" className="work-dialog__title">
               {L(work.title)}
               <em>{L(work.subtitle)}</em>
             </h2>
 
-            <p className="wd-summary">{L(work.summary)}</p>
+            <p className="work-dialog__summary">{L(work.summary)}</p>
 
-            <dl className="wd-meta">
+            <dl className="work-dialog__meta">
               <div>
                 <dt>{t.works.role}</dt>
                 <dd>{L(work.role)}</dd>
@@ -108,19 +97,16 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
               </div>
             </dl>
 
-            <div className="wd-narrative">
+            <div className="case-blocks">
               {[
-                { n: '01', title: t.works.challenge, en: t.works.challengeEn, text: L(work.challenge) },
-                { n: '02', title: t.works.approach, en: t.works.approachEn, text: L(work.approach) },
-                { n: '03', title: t.works.outcome, en: t.works.outcomeEn, text: L(work.outcome) },
+                { n: '01', title: t.works.challenge, text: L(work.challenge) },
+                { n: '02', title: t.works.approach, text: L(work.approach) },
+                { n: '03', title: t.works.outcome, text: L(work.outcome) },
               ].map((block) => (
-                <section className="wd-block" key={block.n}>
-                  <div className="wd-block-head">
-                    <span className="wd-block-num">{block.n}</span>
-                    <h3>
-                      {block.title}
-                      <em>{block.en}</em>
-                    </h3>
+                <section className="case-block" key={block.n}>
+                  <div className="case-block__head">
+                    <span>{block.n}</span>
+                    <h3>{block.title}</h3>
                   </div>
                   <p>{block.text}</p>
                 </section>
@@ -128,8 +114,8 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
             </div>
 
             {work.metrics.length > 0 && (
-              <div className="wd-metrics">
-                <h3 className="wd-label">{t.works.metrics}</h3>
+              <div className="work-dialog__metrics">
+                <h3 className="mini-label">{t.works.metrics}</h3>
                 <ul>
                   {work.metrics.map((metric) => (
                     <li key={L(metric.label)}>
@@ -141,8 +127,8 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
               </div>
             )}
 
-            <div className="wd-stack">
-              <h3 className="wd-label">{t.works.tags}</h3>
+            <div className="work-dialog__tags">
+              <h3 className="mini-label">{t.works.tags}</h3>
               <ul className="tag-row">
                 {work.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
@@ -151,14 +137,14 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
             </div>
 
             {work.links.length > 0 && (
-              <div className="wd-links">
-                <h3 className="wd-label">{t.works.links}</h3>
-                <div className="wd-link-row">
+              <div className="work-dialog__links">
+                <h3 className="mini-label">{t.works.links}</h3>
+                <div className="work-dialog__link-row">
                   {work.links.map((link) => (
                     <a
                       key={link.url}
                       href={link.url}
-                      className={`btn ${link.kind === 'ghost' ? 'btn--line' : 'btn--ink'} btn--md`}
+                      className={`btn ${link.kind === 'ghost' ? 'btn-glass' : 'btn-primary'} btn--md`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(event) => handleLink(event, link, work.id)}
@@ -169,15 +155,15 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
                   ))}
                 </div>
                 {work.links.some((link) => link.placeholder) && (
-                  <p className="wd-links-note">{t.works.linksNote}</p>
+                  <p className="work-dialog__links-note">{t.works.linksNote}</p>
                 )}
               </div>
             )}
 
-            <nav className="wd-nav" aria-label={t.works.dialogLabel}>
+            <nav className="work-dialog__nav" aria-label={t.works.dialogLabel}>
               {prev && (
-                <button type="button" className="wd-nav-btn" onClick={() => onNavigate(prev)}>
-                  <ArrowLeft size={18} />
+                <button type="button" className="case-nav glass-pill" onClick={() => onNavigate(prev.id)}>
+                  <ArrowLeft size={17} />
                   <span>
                     <small>{t.works.prevWork}</small>
                     <strong>{L(prev.title)}</strong>
@@ -187,14 +173,14 @@ export function WorkDialog({ work, works, onClose, onNavigate }: WorkDialogProps
               {next && (
                 <button
                   type="button"
-                  className="wd-nav-btn wd-nav-btn--next"
-                  onClick={() => onNavigate(next)}
+                  className="case-nav case-nav--next glass-pill"
+                  onClick={() => onNavigate(next.id)}
                 >
                   <span>
                     <small>{t.works.nextWork}</small>
                     <strong>{L(next.title)}</strong>
                   </span>
-                  <ArrowRight size={18} />
+                  <ArrowRight size={17} />
                 </button>
               )}
             </nav>

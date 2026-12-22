@@ -1,13 +1,12 @@
 import { useEffect, useId, useRef } from 'react';
 import { useI18n } from '../lib/i18n';
 import { useScrollLock } from '../lib/hooks';
-import { CloseIcon } from './Icons';
+import { CloseIcon, ShieldIcon } from './Icons';
 
 export function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-
   useScrollLock(open);
 
   useEffect(() => {
@@ -29,20 +28,24 @@ export function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () =>
         if (event.target === dialogRef.current) close();
       }}
     >
-      <div className="privacy-box">
-        <button type="button" className="dialog-close" onClick={close} aria-label={t.common.close}>
-          <CloseIcon size={22} />
+      <div className="privacy-panel glass-strong">
+        <button type="button" className="glass-btn dialog-close" onClick={close} aria-label={t.common.close}>
+          <CloseIcon size={20} />
         </button>
+        <span className="privacy-panel__icon" aria-hidden="true">
+          <ShieldIcon size={24} />
+        </span>
         <p className="eyebrow">
-          <span aria-hidden="true">§</span> PRIVACY · 隐私
+          <i className="eyebrow__dot" aria-hidden="true" />
+          COOKIES · LOCAL STORAGE · PRIVACY
         </p>
         <h2 id={titleId}>{t.privacy.title}</h2>
-        <div className="privacy-body">
+        <div className="privacy-panel__body">
           {t.privacy.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <button type="button" className="btn btn--ink btn--md" onClick={close}>
+        <button type="button" className="btn btn-primary btn--md" onClick={close}>
           {t.privacy.close}
         </button>
       </div>

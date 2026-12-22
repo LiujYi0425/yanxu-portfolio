@@ -85,7 +85,7 @@ test('processContact: validation, spam trap, mail config and delivery', async ()
   const env = {
     RESEND_API_KEY: 're_test_key',
     CONTACT_TO_EMAIL: 'owner@example.com',
-    CONTACT_FROM_EMAIL: 'YANXU <letters@example.com>',
+    CONTACT_FROM_EMAIL: 'PRISM <letters@example.com>',
   };
   const ok = await processContact(validPayload({ email: 'guest@example.com' }), {
     ip: '198.51.100.4',
@@ -103,7 +103,7 @@ test('processContact: validation, spam trap, mail config and delivery', async ()
   const sent = JSON.parse(captured.init.body);
   assert.deepEqual(sent.to, ['owner@example.com']);
   assert.equal(sent.reply_to, 'guest@example.com');
-  assert.equal(sent.from, 'YANXU <letters@example.com>');
+  assert.equal(sent.from, 'PRISM <letters@example.com>');
   assert.match(sent.subject, /林小砚/);
   assert.match(sent.text, /品牌官网/);
   assert.match(sent.html, /林小砚/);

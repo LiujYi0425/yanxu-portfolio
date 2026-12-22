@@ -14,7 +14,7 @@ import type { Locale, Localized, SiteData, UiStrings } from '../types';
 export const site = siteJson as unknown as SiteData;
 export const ui = uiJson as unknown as Record<Locale, UiStrings>;
 
-const STORAGE_KEY = 'yanxu:locale';
+const STORAGE_KEY = 'prism:locale';
 
 interface I18nValue {
   locale: Locale;

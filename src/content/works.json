@@ -1,266 +1,557 @@
 {
+  "intro": {
+    "zh": "所有作品默认完整显示，无需翻页或展开隐藏内容；选择分类可快速筛选，每张卡片拥有独立的玻璃模块颜色与交互反馈。",
+    "en": "Every work is visible by default — no pagination, no hidden panels. Filter by category and explore cards with their own glass colour module and interaction."
+  },
   "categories": [
-    { "id": "all", "zh": "全部", "en": "All", "color": "ink" },
-    { "id": "web", "zh": "网站与应用", "en": "Web & Apps", "color": "azurite" },
-    { "id": "brand", "zh": "视觉与品牌", "en": "Brand & Visual", "color": "vermilion" },
-    { "id": "creative", "zh": "创意开发", "en": "Creative Dev", "color": "indigo" },
-    { "id": "motion", "zh": "影像与实验", "en": "Motion & Lab", "color": "gamboge" }
+    {
+      "id": "all",
+      "zh": "全部",
+      "en": "All"
+    },
+    {
+      "id": "product",
+      "zh": "产品与界面",
+      "en": "Product & UI"
+    },
+    {
+      "id": "web",
+      "zh": "网站与应用",
+      "en": "Web & Apps"
+    },
+    {
+      "id": "brand",
+      "zh": "品牌与视觉",
+      "en": "Brand & Visual"
+    },
+    {
+      "id": "motion",
+      "zh": "动效与实验",
+      "en": "Motion & Lab"
+    }
   ],
   "items": [
     {
-      "id": "qichi",
+      "id": "slot-01",
       "index": "01",
-      "color": "azurite",
-      "category": "web",
-      "year": "2026",
+      "accent": "a1",
+      "effect": "tilt",
+      "category": "product",
+      "year": "[ YYYY ]",
       "span": "wide",
-      "title": { "zh": "栖迟 QICHI", "en": "QICHI" },
-      "subtitle": { "zh": "东方生活方式品牌 · 内容型电商平台", "en": "Eastern lifestyle brand — editorial commerce platform" },
+      "title": {
+        "zh": "[ 作品 01 标题 ]",
+        "en": "[ PROJECT 01 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
       "summary": {
-        "zh": "为独立器物品牌搭建可编辑的内容型电商，让每件器物都带着它的来历被看见。",
-        "en": "An editable editorial-commerce platform for an independent object brand — so every piece is seen together with where it comes from."
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
       },
-      "cover": "/works/qichi.svg",
+      "cover": "/works/slot-01.svg",
       "coverAlt": {
-        "zh": "《栖迟 QICHI》封面：石青与宣纸色的器物海报，含月洞、茶盏与产品卡片",
-        "en": "QICHI cover: an azurite and paper-toned poster with a moon gate, tea bowl and product cards"
+        "zh": "[ 作品 01 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 01 cover placeholder: abstract glass and flowing light ]"
       },
-      "role": { "zh": "产品策略 · 视觉设计 · 全栈开发", "en": "Product strategy · Visual design · Full-stack build" },
-      "timeline": { "zh": "2026.03 — 2026.08 · 12 周", "en": "Mar — Aug 2026 · 12 weeks" },
-      "tags": ["React", "Headless CMS", "Design System", "SEO"],
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
       "challenge": {
-        "zh": "品牌有很好的器物与故事，却被困在模板化的货架里：商品图与文字割裂，编辑无法自行更新内容，移动端首屏要等上四秒。",
-        "en": "A brand with beautiful objects and stories was trapped in a templated storefront: product images divorced from their narratives, editors unable to update content, and a four-second mobile first paint."
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
       },
       "approach": {
-        "zh": "以“一物一页”为原则重构信息架构；用编辑式网格与可复用版式组件搭建内容系统；图片按视口裁切并转为 AVIF / WebP；把设计令牌直接写进组件库，让视觉与代码同源。",
-        "en": "Rebuilt the IA around “one object, one page”; shaped an editorial grid and reusable layout blocks for the CMS; served responsive AVIF / WebP crops; and wired design tokens straight into the component library so design and code share one source."
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
       },
       "outcome": {
-        "zh": "上线三个月，自然搜索流量提升至 2.4 倍，移动端 LCP 降到 1.2 秒，编辑团队可独立完成九成内容更新。",
-        "en": "Three months after launch, organic search traffic grew 2.4×, mobile LCP dropped to 1.2s, and the editorial team now handles 90% of content updates on its own."
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
       },
       "metrics": [
-        { "value": "2.4×", "label": { "zh": "自然搜索增长", "en": "Organic search growth" } },
-        { "value": "1.2s", "label": { "zh": "移动端 LCP", "en": "Mobile LCP" } },
-        { "value": "90%", "label": { "zh": "内容自助更新率", "en": "Content self-served" } }
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
       ],
       "links": [
-        { "label": { "zh": "在线体验", "en": "Visit live site" }, "url": "https://example.com/qichi", "placeholder": true, "kind": "primary" },
-        { "label": { "zh": "案例源码", "en": "Source code" }, "url": "https://github.com/example/qichi", "placeholder": true, "kind": "ghost" }
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-01",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-01",
+          "placeholder": true,
+          "kind": "ghost"
+        }
       ]
     },
     {
-      "id": "mopan",
+      "id": "slot-02",
       "index": "02",
-      "color": "vermilion",
+      "accent": "a2",
+      "effect": "sheen",
       "category": "web",
-      "year": "2025",
+      "year": "[ YYYY ]",
       "span": "narrow",
-      "title": { "zh": "墨盘 MOPAN", "en": "MOPAN" },
-      "subtitle": { "zh": "本地优先的灵感资产 App · PWA", "en": "Local-first inspiration library — PWA" },
+      "title": {
+        "zh": "[ 作品 02 标题 ]",
+        "en": "[ PROJECT 02 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
       "summary": {
-        "zh": "为视觉创作者做的离线灵感库：把截图、配色与只言片语收进一方可以随身携带的“墨盘”。",
-        "en": "An offline inspiration library for visual makers: screenshots, palettes and half-sentences kept in a pocket-sized inkstone."
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
       },
-      "cover": "/works/mopan.svg",
+      "cover": "/works/slot-02.svg",
       "coverAlt": {
-        "zh": "《墨盘 MOPAN》封面：墨色底上朱红圆日与一部手机界面，显示灵感卡片列表",
-        "en": "MOPAN cover: a vermilion sun and a phone UI showing saved inspiration cards on an ink-dark ground"
+        "zh": "[ 作品 02 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 02 cover placeholder: abstract glass and flowing light ]"
       },
-      "role": { "zh": "产品设计 · 前端架构 · PWA 开发", "en": "Product design · Front-end architecture · PWA" },
-      "timeline": { "zh": "2025.04 — 2025.09 · 10 周", "en": "Apr — Sep 2025 · 10 weeks" },
-      "tags": ["PWA", "IndexedDB", "Offline-first", "Drag & Drop"],
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
       "challenge": {
-        "zh": "灵感散落在相册、聊天记录与十几个标签页里；市面上的收藏工具要么强制登录，要么上传后便难以检索，离线时几乎不可用。",
-        "en": "Inspiration was scattered across camera rolls, chat threads and a dozen tabs. Existing bookmark tools demanded logins, became hard to search once uploaded, and broke offline."
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
       },
       "approach": {
-        "zh": "用 IndexedDB 做本地优先存储，支持拖拽、剪贴板粘贴与网页摘录；以内容寻址的缩略图与标签组合检索；同步层做成可选插件，离线时一切照常；界面遵循“一盘一屏”的克制。",
-        "en": "Built local-first storage on IndexedDB with drag-and-drop, clipboard paste and web clippings; combined thumbnails and tags for instant search; kept sync as an optional add-on so everything still works offline; and restrained the interface to one tray, one screen."
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
       },
       "outcome": {
-        "zh": "内测期 1,200 位创作者录入 8 万条素材，冷启动 0.8 秒，安装后次周留存 46%。",
-        "en": "Across the beta, 1,200 makers archived 80k assets, cold start stayed under 0.8s, and week-two retention after install reached 46%."
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
       },
       "metrics": [
-        { "value": "0.8s", "label": { "zh": "冷启动时间", "en": "Cold start" } },
-        { "value": "80k", "label": { "zh": "内测收藏条目", "en": "Assets archived in beta" } },
-        { "value": "46%", "label": { "zh": "次周留存", "en": "Week-two retention" } }
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
       ],
       "links": [
-        { "label": { "zh": "安装体验", "en": "Open the PWA" }, "url": "https://example.com/mopan", "placeholder": true, "kind": "primary" },
-        { "label": { "zh": "案例源码", "en": "Source code" }, "url": "https://github.com/example/mopan", "placeholder": true, "kind": "ghost" }
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-02",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-02",
+          "placeholder": true,
+          "kind": "ghost"
+        }
       ]
     },
     {
-      "id": "shanwai",
+      "id": "slot-03",
       "index": "03",
-      "color": "jade",
+      "accent": "a3",
+      "effect": "magnet",
       "category": "brand",
-      "year": "2025",
+      "year": "[ YYYY ]",
       "span": "narrow",
-      "title": { "zh": "山外 SHANWAI", "en": "SHANWAI" },
-      "subtitle": { "zh": "独立茶品牌 · 识别、包装与官网", "en": "Independent tea house — identity, packaging & site" },
+      "title": {
+        "zh": "[ 作品 03 标题 ]",
+        "en": "[ PROJECT 03 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
       "summary": {
-        "zh": "为一个只做高山茶的小品牌，画出一座可以带走的山：克制的品牌识别、可堆叠的包装系统与一间线上茶室。",
-        "en": "For a small high-mountain tea house, a mountain you can carry home: a restrained identity, a stackable packaging system and an online tea room."
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
       },
-      "cover": "/works/shanwai.svg",
+      "cover": "/works/slot-03.svg",
       "coverAlt": {
-        "zh": "《山外 SHANWAI》封面：松绿层叠山峦、藤黄圆日与茶叶罐、纸盒包装",
-        "en": "SHANWAI cover: layered pine-green mountains, a gamboge sun, a tea tin and paper boxes"
+        "zh": "[ 作品 03 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 03 cover placeholder: abstract glass and flowing light ]"
       },
-      "role": { "zh": "品牌策略 · 视觉识别 · 包装设计 · 官网", "en": "Brand strategy · Identity · Packaging · Website" },
-      "timeline": { "zh": "2025.01 — 2025.06 · 14 周", "en": "Jan — Jun 2025 · 14 weeks" },
-      "tags": ["Brand Identity", "Packaging", "Art Direction", "Type Design"],
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
       "challenge": {
-        "zh": "山外原先只有一款茶和一张手写价签。它需要一套能同时出现在茶罐、快递盒、市集摊位与手机屏幕上的识别，又不能染上“网红茶”的甜腻。",
-        "en": "SHANWAI began with one tea and a handwritten price tag. It needed an identity that could live on tins, shipping boxes, market stalls and phone screens — without the saccharine look of trend-driven tea brands."
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
       },
       "approach": {
-        "zh": "从海拔等高线提取三层“山外线”，作为贯穿标识、包装与网页的图形母题；选用松绿与未漂白纸色，仅在焙火乌龙上使用藤黄；包装以同一刀模延展出三种规格；官网用节气更新茶单。",
-        "en": "Distilled three contour lines from the tea garden’s altitude maps into a recurring “beyond-mountain” motif across mark, pack and web. Chose pine green on unbleached board, reserving gamboge for roasted oolong only. One die-cut stretches across three pack sizes, and the site’s tea list changes with the solar terms."
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
       },
       "outcome": {
-        "zh": "首季包装上线后，茶盒复购率提升 31%，品牌被三家买手店引入，官网成为市集之外的主要预订入口。",
-        "en": "In the first season after launch, repeat purchases rose 31%, three concept stores picked up the brand, and the website became the main booking channel beyond weekend markets."
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
       },
       "metrics": [
-        { "value": "+31%", "label": { "zh": "复购率", "en": "Repeat purchases" } },
-        { "value": "3", "label": { "zh": "统一刀模规格", "en": "Pack sizes, one die-cut" } },
-        { "value": "3", "label": { "zh": "新增买手店", "en": "New stockists" } }
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
       ],
       "links": [
-        { "label": { "zh": "访问品牌官网", "en": "Visit the tea house" }, "url": "https://example.com/shanwai", "placeholder": true, "kind": "primary" },
-        { "label": { "zh": "查看识别规范", "en": "Brand guidelines" }, "url": "https://example.com/shanwai/brand", "placeholder": true, "kind": "ghost" }
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-03",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-03",
+          "placeholder": true,
+          "kind": "ghost"
+        }
       ]
     },
     {
-      "id": "zhouye",
+      "id": "slot-04",
       "index": "04",
-      "color": "indigo",
-      "category": "creative",
-      "year": "2024",
-      "span": "wide",
-      "title": { "zh": "昼夜 DAY / NIGHT", "en": "DAY / NIGHT" },
-      "subtitle": { "zh": "城市光影互动展 · 官网与生成视觉", "en": "Interactive light exhibition — site & generative visuals" },
-      "summary": {
-        "zh": "为一场关于城市光影的展览，做一个随本地时间呼吸的网页：白昼是藤黄的圆，入夜后成为靛蓝的月。",
-        "en": "A website for an exhibition on urban light that breathes with local time: by day a gamboge sun, by night an indigo moon."
-      },
-      "cover": "/works/zhouye.svg",
-      "coverAlt": {
-        "zh": "《昼夜 DAY / NIGHT》封面：画面一分为二，左侧宣纸底藤黄太阳，右侧靛蓝夜色与月牙",
-        "en": "DAY / NIGHT cover: split between a gamboge sun on paper and a crescent moon in indigo night"
-      },
-      "role": { "zh": "创意方向 · 视觉系统 · Canvas 创意开发", "en": "Creative direction · Visual system · Canvas development" },
-      "timeline": { "zh": "2024.08 — 2024.11 · 9 周", "en": "Aug — Nov 2024 · 9 weeks" },
-      "tags": ["Canvas 2D", "Generative Art", "Scroll Narrative", "Exhibition"],
-      "challenge": {
-        "zh": "展览的主题是“同一座城市在昼与夜之间的两种体温”。官网既要传达这种时间感，又不能在手机上报废性能和电量。",
-        "en": "The exhibition traced two temperatures of one city, from dawn to midnight. Its site had to convey that passage of time without wrecking performance or battery on phones."
-      },
-      "approach": {
-        "zh": "用 Canvas 2D 绘制由渐变墨团与轨道线组成的“昼夜圆盘”，随当地时间与滚动进度改变色温；粒子数按设备能力分级，DPR 上限 1.5，离屏即暂停；文字层则完全走 DOM，保证可读与可被抓取。",
-        "en": "Drew a day-night disc of gradient ink clouds and orbital lines on Canvas 2D, shifting colour temperature with local time and scroll progress. Particle density steps with device capability, DPR caps at 1.5 and rendering pauses off-screen, while all type stays in the DOM for readability and crawlability."
-      },
-      "outcome": {
-        "zh": "展期官网访问 6.8 万次，线上预约转化 38%，作品被两个国际设计平台收录，并在本地分享会做了三次拆解。",
-        "en": "The site drew 68k visits during the run, converted 38% to bookings, was featured by two international design galleries, and was broken down in three local talks."
-      },
-      "metrics": [
-        { "value": "68k", "label": { "zh": "展期访问", "en": "Visits during run" } },
-        { "value": "38%", "label": { "zh": "预约转化率", "en": "Booking conversion" } },
-        { "value": "60fps", "label": { "zh": "中端设备目标帧率", "en": "Target on mid-range" } }
-      ],
-      "links": [
-        { "label": { "zh": "进入展览网站", "en": "Enter the exhibition" }, "url": "https://example.com/daynight", "placeholder": true, "kind": "primary" },
-        { "label": { "zh": "阅读技术手记", "en": "Read the tech notes" }, "url": "https://example.com/daynight/notes", "placeholder": true, "kind": "ghost" }
-      ]
-    },
-    {
-      "id": "yizhu",
-      "index": "05",
-      "color": "gamboge",
+      "accent": "a4",
+      "effect": "prism",
       "category": "motion",
-      "year": "2024",
+      "year": "[ YYYY ]",
       "span": "wide",
-      "title": { "zh": "一炷香 INCENSE", "en": "INCENSE" },
-      "subtitle": { "zh": "东方香氛品牌短片 · 动态视觉", "en": "Eastern fragrance brand film — motion identity" },
+      "title": {
+        "zh": "[ 作品 04 标题 ]",
+        "en": "[ PROJECT 04 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
       "summary": {
-        "zh": "一支四十八秒的品牌短片：没有旁白，只有一缕烟、一盏灯和时间的形状。",
-        "en": "A forty-eight-second brand film with no voice-over — only a thread of smoke, a lamp and the shape of time."
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
       },
-      "cover": "/works/yizhu.svg",
+      "cover": "/works/slot-04.svg",
       "coverAlt": {
-        "zh": "《一炷香 INCENSE》封面：暖墨底色上金色烟雾曲线、线香与竖排标题",
-        "en": "INCENSE cover: golden smoke curves, a burning incense stick and vertical title on warm ink"
+        "zh": "[ 作品 04 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 04 cover placeholder: abstract glass and flowing light ]"
       },
-      "role": { "zh": "概念 · 艺术指导 · 动态设计", "en": "Concept · Art direction · Motion design" },
-      "timeline": { "zh": "2024.03 — 2024.05 · 8 周", "en": "Mar — May 2024 · 8 weeks" },
-      "tags": ["Motion Design", "Brand Film", "Storyboard", "Sound Design"],
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
       "challenge": {
-        "zh": "香氛品类惯用“禅意”符号：木鱼、莲花、古琴。品牌希望避开这些陈词，让年轻人感到安静，而不是被说教。",
-        "en": "Fragrance branding leans on borrowed Zen props — wooden fish, lotus, guqin. The brand wanted quiet without cliché, and calm that speaks to a younger audience instead of lecturing them."
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
       },
       "approach": {
-        "zh": "把“燃烧”当作唯一的叙事动作：一炷香从点燃到成灰，背景由晨雾的米白过渡到夜色的暖墨；字体随时间缓慢拉伸，烟形由多条贝塞尔曲线逐帧生成；声音只留下呼吸与纸页。",
-        "en": "Made burning the only narrative action: one stick travels from ember to ash as the ground shifts from morning mist to warm night ink. Type stretches slowly with time, smoke is drawn frame by frame from layered béziers, and the soundtrack keeps only breath and paper."
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
       },
       "outcome": {
-        "zh": "短片在品牌新品发布会首映，线上播放 23 万次，新品首批在十天内售罄。",
-        "en": "Premiered at the brand’s launch, the film drew 230k online views, and the first production run sold out within ten days."
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
       },
       "metrics": [
-        { "value": "230k", "label": { "zh": "线上播放", "en": "Online views" } },
-        { "value": "0:48", "label": { "zh": "片长", "en": "Running time" } },
-        { "value": "10d", "label": { "zh": "首批售罄", "en": "First run sold out" } }
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
       ],
       "links": [
-        { "label": { "zh": "观看短片", "en": "Watch the film" }, "url": "https://example.com/incense", "placeholder": true, "kind": "primary" },
-        { "label": { "zh": "查看分镜", "en": "View storyboards" }, "url": "https://example.com/incense/storyboard", "placeholder": true, "kind": "ghost" }
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-04",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-04",
+          "placeholder": true,
+          "kind": "ghost"
+        }
       ]
     },
     {
-      "id": "yanxu",
-      "index": "06",
-      "color": "mauve",
-      "category": "creative",
-      "year": "2026",
-      "span": "narrow",
-      "title": { "zh": "砚序 · 数字庭园", "en": "YANXU · Digital Garden" },
-      "subtitle": { "zh": "本站 · 可生长的个人作品集系统", "en": "This site — a portfolio system meant to grow" },
+      "id": "slot-05",
+      "index": "05",
+      "accent": "a5",
+      "effect": "flow",
+      "category": "web",
+      "year": "[ YYYY ]",
+      "span": "wide",
+      "title": {
+        "zh": "[ 作品 05 标题 ]",
+        "en": "[ PROJECT 05 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
       "summary": {
-        "zh": "你正在翻阅的这一本。用杂志的章法，安放作品、荣誉、履历与资产，也安放一个会继续写下去的人。",
-        "en": "The issue you are holding. A magazine’s discipline holds the works, honors, CV and archive — and a person still writing the next page."
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
       },
-      "cover": "/works/yanxu.svg",
+      "cover": "/works/slot-05.svg",
       "coverAlt": {
-        "zh": "《砚序 · 数字庭园》封面：青莲与墨色的杂志封面拼贴，含月窗、六色色票与浏览器窗框",
-        "en": "YANXU Digital Garden cover: a mauve and ink magazine collage with a moon window, six colour chips and a browser frame"
+        "zh": "[ 作品 05 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 05 cover placeholder: abstract glass and flowing light ]"
       },
-      "role": { "zh": "品牌 · 编辑设计 · 动效 · 全栈开发", "en": "Brand · Editorial design · Motion · Full-stack build" },
-      "timeline": { "zh": "2026.11 — 2026.12 · 持续迭代", "en": "Nov — Dec 2026 · ongoing" },
-      "tags": ["Vite", "React", "TypeScript", "Canvas", "Design Tokens"],
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
       "challenge": {
-        "zh": "市面上的作品集大多长着同一张脸：深色底、霓虹渐变、千篇一律的卡片。我需要一套既能装下软件开发、视觉与影像，又能一眼看出“这是砚序”的容器。",
-        "en": "Most portfolios wear the same face: dark ground, neon gradients, interchangeable cards. I needed a container that could hold software, visuals and film while still reading, at a glance, as mine."
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
       },
       "approach": {
-        "zh": "以“一册杂志”为隐喻：七章结构、宋体巨字、六色套印与纸纹颗粒；所有作品共用 4:3 封面；动效只做有意义的标点；全站双语、明暗双主题、键盘可操作，并尊重减少动态偏好。",
-        "en": "Took a single magazine issue as the metaphor: seven chapters, monumental Song type, six-colour overprint and paper grain. Every work shares a 4:3 cover; motion is kept to meaningful punctuation; and the site is bilingual, dual-themed, keyboard-operable and mindful of reduced-motion preferences."
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
       },
       "outcome": {
-        "zh": "完整交付源码、内容 JSON、部署配置与测试记录；首屏脚本与样式经 gzip 后不到 140KB，并可在数分钟内替换为真实作品。",
-        "en": "Delivered with source, JSON content, deployment configs and test records; first-load JS and CSS stay under 140KB gzipped, and the whole site can be swapped to real work in minutes."
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
       },
       "metrics": [
-        { "value": "7", "label": { "zh": "章节目录", "en": "Chapters" } },
-        { "value": "6", "label": { "zh": "套印色彩", "en": "Spot colours" } },
-        { "value": "2", "label": { "zh": "语言版本", "en": "Languages" } }
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
       ],
-      "links": []
+      "links": [
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-05",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-05",
+          "placeholder": true,
+          "kind": "ghost"
+        }
+      ]
+    },
+    {
+      "id": "slot-06",
+      "index": "06",
+      "accent": "a6",
+      "effect": "lens",
+      "category": "product",
+      "year": "[ YYYY ]",
+      "span": "narrow",
+      "title": {
+        "zh": "[ 作品 06 标题 ]",
+        "en": "[ PROJECT 06 TITLE ]"
+      },
+      "subtitle": {
+        "zh": "[ 项目类型 · 你的角色 ]",
+        "en": "[ PROJECT TYPE · YOUR ROLE ]"
+      },
+      "summary": {
+        "zh": "[ 一句话概括：为谁解决了什么问题，最终产生了怎样的结果。]",
+        "en": "[ One line: who you helped, what problem you solved and what changed. ]"
+      },
+      "cover": "/works/slot-06.svg",
+      "coverAlt": {
+        "zh": "[ 作品 06 封面占位图：抽象玻璃与流光图形 ]",
+        "en": "[ Project 06 cover placeholder: abstract glass and flowing light ]"
+      },
+      "role": {
+        "zh": "[ 你的角色占位 ]",
+        "en": "[ YOUR ROLE ]"
+      },
+      "timeline": {
+        "zh": "[ 起止时间 · 周期 ]",
+        "en": "[ DATES · DURATION ]"
+      },
+      "tags": [
+        "[ 工具 / 技术 01 ]",
+        "[ 工具 / 技术 02 ]",
+        "[ 方法 03 ]"
+      ],
+      "challenge": {
+        "zh": "[ 缘起：描述项目背景、目标与限制条件。]",
+        "en": "[ Brief: describe the context, goals and constraints. ]"
+      },
+      "approach": {
+        "zh": "[ 做法：说明关键决策、你的贡献与使用方法。]",
+        "en": "[ Approach: explain key decisions, your contribution and methods. ]"
+      },
+      "outcome": {
+        "zh": "[ 结果：写出可量化的变化、交付物或最终成果。]",
+        "en": "[ Outcome: write down measurable change, deliverables or final results. ]"
+      },
+      "metrics": [
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 01 名称 ]",
+            "en": "[ METRIC 01 ]"
+          }
+        },
+        {
+          "value": "[ 数据 ]",
+          "label": {
+            "zh": "[ 指标 02 名称 ]",
+            "en": "[ METRIC 02 ]"
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "zh": "访问成品",
+            "en": "Visit project"
+          },
+          "url": "https://example.com/your-project-06",
+          "placeholder": true,
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "zh": "源码 / 案例",
+            "en": "Source / case"
+          },
+          "url": "https://example.com/your-source-06",
+          "placeholder": true,
+          "kind": "ghost"
+        }
+      ]
     }
   ]
 }

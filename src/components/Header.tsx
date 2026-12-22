@@ -1,25 +1,29 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { motion } from 'motion/react';
 import { site, useI18n } from '../lib/i18n';
 import { useScrollLock } from '../lib/hooks';
-import { Logo, SealMark } from './Logo';
-import { ArrowUpRight, CloseIcon, MoonIcon, SunIcon } from './Icons';
+import { goToSection } from '../lib/navigation';
+import type { Atmosphere } from '../types';
+import { AtmosphereSwitch } from './AtmosphereSwitch';
+import { CloseIcon, GridIcon, MenuIcon } from './Icons';
+import { Logo, PrismMark } from './Logo';
 
 interface HeaderProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  atmosphere: Atmosphere;
+  onAtmosphere: (atmosphere: Atmosphere) => void;
+  onOpenOverview: () => void;
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ atmosphere, onAtmosphere, onOpenOverview }: HeaderProps) {
   const { L, t, locale, toggleLocale } = useI18n();
-  const [condensed, setCondensed] = useState(false);
-  const [active, setActive] = useState('cover');
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
 
   useScrollLock(menuOpen);
 
-  /* Scroll progress + condensed header */
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -29,7 +33,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       const y = window.scrollY;
       const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
-      setCondensed(y > 42);
+      setScrolled(y > 34);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -44,7 +48,6 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     };
   }, []);
 
-  /* Scroll spy */
   useEffect(() => {
     const sections = site.nav
       .map((item) => document.getElementById(item.id))
@@ -56,11 +59,13 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: '-44% 0px -52% 0px', threshold: 0 },
+      { rootMargin: '-42% 0px -50% 0px', threshold: 0 },
     );
     sections.forEach((section) => spy.observe(section));
     return () => spy.disconnect();
   }, []);
+
+  const closeMenu = useCallback(() => menuRef.current?.close(), []);
 
   const openMenu = () => {
     const dialog = menuRef.current;
@@ -69,20 +74,19 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     setMenuOpen(true);
   };
 
-  const closeMenu = useCallback(() => {
-    menuRef.current?.close();
-  }, []);
-
-  const handleMenuNav = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+  const navTo = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
+    if (menuRef.current?.open) {
+      menuRef.current.close();
+      window.setTimeout(() => goToSection(id), 80);
+    } else {
+      goToSection(id);
+    }
+  };
+
+  const openOverviewFromMenu = () => {
     menuRef.current?.close();
-    window.setTimeout(() => {
-      const target = document.getElementById(id);
-      if (!target) return;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', `#${id}`);
-    }, 70);
+    window.setTimeout(onOpenOverview, 90);
   };
 
   return (
@@ -91,77 +95,63 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         <span ref={progressRef} />
       </div>
 
-      <header className={`site-header ${condensed ? 'is-condensed' : ''}`}>
-        <div className="masthead">
-          <p>{L(site.brand.issue)}</p>
-          <p className="masthead-center">{L(site.brand.role)}</p>
-          <p>
-            {L(site.brand.location)} · {site.brand.timezone}
-          </p>
-        </div>
-
-        <div className="nav-bar container">
-          <a href="#cover" className="brand-link" aria-label={`${L(site.brand.name)} — ${L(site.brand.role)}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="nav-shell glass">
+          <a href="#home" className="brand-link" onClick={navTo('home')} aria-label={`${site.brand.mark} — ${L(site.brand.name)}`}>
             <Logo />
           </a>
 
-          <nav className="primary-nav" aria-label={t.header.primaryNav}>
+          <nav className="main-nav" aria-label={t.header.navLabel}>
             <ul>
-              {site.nav.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`nav-link c-${item.color} ${active === item.id ? 'is-active' : ''}`}
-                    aria-current={active === item.id ? 'true' : undefined}
-                  >
-                    <span className="nav-num">{item.num}</span>
-                    <span className="nav-label">{L({ zh: item.zh, en: item.en })}</span>
-                  </a>
-                </li>
-              ))}
+              {site.nav.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className={`nav-link ${isActive ? 'is-active' : ''}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={navTo(item.id)}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="nav-link__pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        />
+                      )}
+                      <span className="nav-link__label">{L({ zh: item.zh, en: item.en })}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="nav-actions">
+            <div className="nav-atmo">
+              <AtmosphereSwitch atmosphere={atmosphere} onChange={onAtmosphere} />
+            </div>
             <button
               type="button"
-              className="lang-toggle"
+              className="glass-btn lang-btn"
               onClick={toggleLocale}
               aria-label={t.header.langToggle}
             >
-              <span className="lang-toggle-track" aria-hidden="true">
-                <span className={`lang-option ${locale === 'zh' ? 'is-on' : ''}`}>中</span>
-                <span className={`lang-option ${locale === 'en' ? 'is-on' : ''}`}>EN</span>
-              </span>
+              {t.header.langShort}
             </button>
-
+            <button type="button" className="btn btn-primary btn--sm overview-btn" onClick={onOpenOverview}>
+              <GridIcon size={15} />
+              <span className="overview-btn__label">{t.header.overview}</span>
+            </button>
             <button
               type="button"
-              className="icon-btn theme-toggle"
-              onClick={onToggleTheme}
-              aria-label={theme === 'light' ? t.header.toDark : t.header.toLight}
-              title={theme === 'light' ? t.header.toDark : t.header.toLight}
-            >
-              {theme === 'light' ? <MoonIcon size={19} /> : <SunIcon size={19} />}
-            </button>
-
-            <a href="#contact" className="btn btn--ink btn--sm header-cta">
-              <span>{t.header.contact}</span>
-              <ArrowUpRight size={14} />
-            </a>
-
-            <button
-              type="button"
-              className="menu-btn"
+              className="glass-btn menu-btn"
               onClick={openMenu}
               aria-label={t.header.openMenu}
               aria-haspopup="dialog"
             >
-              <span className="menu-lines" aria-hidden="true">
-                <i />
-                <i />
-              </span>
-              <span>{locale === 'zh' ? '目录' : 'Index'}</span>
+              <MenuIcon size={19} />
             </button>
           </div>
         </div>
@@ -170,55 +160,59 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <dialog
         ref={menuRef}
         className="menu-dialog"
-        aria-labelledby="menu-title"
+        aria-labelledby="mobile-menu-title"
         onClose={() => setMenuOpen(false)}
       >
-        <div className="menu-inner">
-          <div className="menu-top">
-            <span className="brand-lockup">
-              <SealMark size={38} />
-              <span className="brand-word">
-                <strong>{L(site.brand.name)}</strong>
-                <small>YANXU · ATELIER</small>
+        <div className="menu-panel">
+          <div className="menu-panel__top">
+            <span className="logo">
+              <PrismMark size={36} />
+              <span className="logo__text">
+                <span className="logo__word">PRISM</span>
+                <span className="logo__sub">PORTFOLIO</span>
               </span>
             </span>
-            <button
-              type="button"
-              className="icon-btn menu-close"
-              onClick={closeMenu}
-              aria-label={t.header.closeMenu}
-            >
-              <CloseIcon size={22} />
+            <button type="button" className="glass-btn" onClick={closeMenu} aria-label={t.header.closeMenu}>
+              <CloseIcon size={20} />
             </button>
           </div>
 
-          <div className="menu-heading">
-            <h2 id="menu-title">{t.header.menuTitle}</h2>
+          <div className="menu-panel__heading">
+            <h2 id="mobile-menu-title">{t.header.menuTitle}</h2>
             <p>{t.header.menuSub}</p>
           </div>
 
           <nav className="menu-nav" aria-label={t.header.menuTitle}>
             <ol>
               {site.nav.map((item, index) => (
-                <li key={item.id} className={`c-${item.color}`}>
-                  <a href={`#${item.id}`} onClick={(event) => handleMenuNav(event, item.id)}>
-                    <span className="menu-num">{item.num}</span>
-                    <span className="menu-name">{L({ zh: item.zh, en: item.en })}</span>
-                    <span className="menu-dot" aria-hidden="true" />
-                    <span className="menu-arrow" aria-hidden="true">
-                      <ArrowUpRight size={22} />
-                    </span>
-                    <span className="menu-bar" style={{ transitionDelay: `${index * 45}ms` }} aria-hidden="true" />
+                <li key={item.id} style={{ '--i': index } as React.CSSProperties}>
+                  <a href={`#${item.id}`} onClick={navTo(item.id)} className={active === item.id ? 'is-active' : ''}>
+                    <span className="menu-nav__index">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="menu-nav__label">{L({ zh: item.zh, en: item.en })}</span>
+                    <i aria-hidden="true" />
                   </a>
                 </li>
               ))}
             </ol>
           </nav>
 
-          <div className="menu-foot">
-            <p>{site.brand.coordinates}</p>
-            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <div className="menu-panel__controls">
+            <div>
+              <span className="menu-label">{t.atmosphere.label}</span>
+              <AtmosphereSwitch atmosphere={atmosphere} onChange={onAtmosphere} showLabels />
+            </div>
+            <div className="menu-panel__mini">
+              <button type="button" className="glass-btn" onClick={toggleLocale} aria-label={t.header.langToggle}>
+                {locale === 'zh' ? '中 / EN' : 'EN / 中'}
+              </button>
+              <button type="button" className="btn btn-primary btn--sm" onClick={openOverviewFromMenu}>
+                <GridIcon size={15} />
+                {t.header.overview}
+              </button>
+            </div>
           </div>
+
+          <p className="menu-panel__email">{site.contact.email}</p>
         </div>
       </dialog>
     </>

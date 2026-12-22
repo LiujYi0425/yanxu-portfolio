@@ -42,8 +42,7 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName;
+      const tag = (event.target as HTMLElement | null)?.tagName;
       if (tag === 'VIDEO' || tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -63,7 +62,7 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
   return (
     <dialog
       ref={dialogRef}
-      className={`asset-dialog ${category ? `c-${category.color}` : ''}`}
+      className={`asset-dialog ${category ? `accent-${category.accent}` : ''}`}
       aria-labelledby="asset-dialog-title"
       onClose={onClose}
       onClick={(event) => {
@@ -71,13 +70,13 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
       }}
     >
       {category && asset && (
-        <div className="asset-dialog-box">
-          <button type="button" className="dialog-close asset-close" onClick={close} aria-label={t.common.close}>
-            <CloseIcon size={22} />
+        <div className="asset-dialog__panel glass-strong">
+          <button type="button" className="glass-btn dialog-close asset-close" onClick={close} aria-label={t.common.close}>
+            <CloseIcon size={20} />
           </button>
 
           <div className="asset-stage">
-            <div className="asset-stage-inner">
+            <div className="asset-stage__inner">
               {asset.kind === 'video' ? (
                 asset.src && !videoFailed ? (
                   <video
@@ -96,28 +95,25 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
                   </video>
                 ) : (
                   <div className="asset-video-missing">
-                    <img
-                      src={assetUrl(asset.poster ?? asset.src)}
-                      alt={asset.alt ? L(asset.alt) : L(asset.title)}
-                    />
-                    <p>{t.archive.videoFallback}</p>
+                    <img src={assetUrl(asset.poster ?? asset.src)} alt={L(asset.alt)} />
+                    <p>{t.vault.videoFallback}</p>
                   </div>
                 )
               ) : (
                 <img
                   className={`asset-full ${asset.kind === 'ip' ? 'asset-full--ip' : ''}`}
                   src={assetUrl(asset.src)}
-                  alt={asset.alt ? L(asset.alt) : L(asset.title)}
+                  alt={L(asset.alt)}
                 />
               )}
             </div>
 
             {items.length > 1 && (
               <div className="asset-arrows">
-                <button type="button" className="asset-arrow" onClick={() => go(-1)} aria-label={t.archive.prevAsset}>
+                <button type="button" className="asset-arrow glass-btn" onClick={() => go(-1)} aria-label={t.vault.prevAsset}>
                   <ArrowLeft size={20} />
                 </button>
-                <button type="button" className="asset-arrow" onClick={() => go(1)} aria-label={t.archive.nextAsset}>
+                <button type="button" className="asset-arrow glass-btn" onClick={() => go(1)} aria-label={t.vault.nextAsset}>
                   <ArrowRight size={20} />
                 </button>
               </div>
@@ -125,34 +121,30 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
           </div>
 
           <aside className="asset-details">
-            <p className="eyebrow asset-eyebrow">
-              <span>{L(category.title)}</span>
-              <span className="sep" aria-hidden="true">/</span>
-              <span>
-                {pad(index + 1)} — {pad(items.length)}
-              </span>
+            <p className="eyebrow">
+              <i className="eyebrow__dot" aria-hidden="true" />
+              {L(category.title)} · {pad(index + 1)} / {pad(items.length)}
             </p>
-
             <h2 id="asset-dialog-title" className="asset-title">
               {L(asset.title)}
             </h2>
 
             <dl className="asset-meta">
               <div>
-                <dt>{t.archive.meta.medium}</dt>
+                <dt>{t.vault.meta.medium}</dt>
                 <dd>{L(asset.medium)}</dd>
               </div>
               <div>
-                <dt>{t.archive.meta.year}</dt>
+                <dt>{t.vault.meta.year}</dt>
                 <dd>{asset.year}</dd>
               </div>
               <div>
-                <dt>{t.archive.meta.size}</dt>
+                <dt>{t.vault.meta.size}</dt>
                 <dd>{asset.size}</dd>
               </div>
               {asset.duration && (
                 <div>
-                  <dt>{t.archive.meta.duration}</dt>
+                  <dt>{t.vault.meta.duration}</dt>
                   <dd>{asset.duration}</dd>
                 </div>
               )}
@@ -160,7 +152,7 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
 
             {asset.palette && (
               <div className="asset-swatches">
-                <span className="asset-label">{t.archive.meta.palette}</span>
+                <span className="mini-label">{t.vault.meta.palette}</span>
                 <ul>
                   {asset.palette.map((hex) => (
                     <li key={hex}>
@@ -173,13 +165,13 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
             )}
 
             <div className="asset-note-block">
-              <span className="asset-label">{t.archive.meta.note}</span>
+              <span className="mini-label">{t.vault.meta.note}</span>
               <p className="asset-note">{L(asset.note)}</p>
             </div>
 
-            {asset.kind === 'video' && <p className="asset-video-tip">{t.archive.videoTip}</p>}
+            {asset.kind === 'video' && <p className="asset-video-tip">{t.vault.videoTip}</p>}
 
-            <ul className="tag-row asset-tags" aria-label={t.archive.meta.tags}>
+            <ul className="tag-row asset-tags" aria-label={t.vault.meta.tags}>
               {asset.tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}
@@ -187,16 +179,16 @@ export function AssetDialog({ category, assetId, onNavigate, onClose }: AssetDia
 
             {items.length > 1 && (
               <div className="asset-pager">
-                <button type="button" className="asset-pager-btn" onClick={() => go(-1)}>
-                  <ArrowLeft size={16} />
-                  <span>{t.archive.prevAsset}</span>
+                <button type="button" className="asset-pager__btn glass-pill" onClick={() => go(-1)}>
+                  <ArrowLeft size={15} />
+                  <span>{t.vault.prevAsset}</span>
                 </button>
-                <span className="asset-pager-count" aria-hidden="true">
+                <span className="asset-pager__count" aria-hidden="true">
                   {pad(index + 1)} / {pad(items.length)}
                 </span>
-                <button type="button" className="asset-pager-btn asset-pager-btn--next" onClick={() => go(1)}>
-                  <span>{t.archive.nextAsset}</span>
-                  <ArrowRight size={16} />
+                <button type="button" className="asset-pager__btn glass-pill" onClick={() => go(1)}>
+                  <span>{t.vault.nextAsset}</span>
+                  <ArrowRight size={15} />
                 </button>
               </div>
             )}

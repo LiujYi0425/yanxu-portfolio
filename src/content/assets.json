@@ -1,138 +1,286 @@
 {
   "intro": {
-    "zh": "作品之外，还有一柜子材料：图像、影像与两个慢慢长大的 IP。它们不一定都是“成品”，却是所有成品的来处。",
-    "en": "Beyond finished works sits a cabinet of materials: images, moving pictures and two characters that grow slowly. Not all are “deliverables”, yet all of them are where deliverables come from."
+    "zh": "图像、影像与 IP 形象全部默认展开显示；点击任意卡片可打开玻璃灯箱查看大图、视频和说明。",
+    "en": "Images, film and IP characters are all visible by default. Click any card to open the glass lightbox with full media and notes."
   },
   "categories": [
     {
       "id": "images",
-      "glyph": "影",
-      "color": "jade",
-      "title": { "zh": "图像", "en": "Images" },
-      "subtitle": { "zh": "海报、数字绘画与视觉习作", "en": "Posters, digital paintings & visual studies" },
+      "index": "01",
+      "accent": "a1",
+      "title": {
+        "zh": "图像资产",
+        "en": "Images"
+      },
+      "subtitle": {
+        "zh": "[ 分类说明占位：摄影、海报、视觉习作或灵感采集 ]",
+        "en": "[ Category note: photography, posters, visual studies or moodboards ]"
+      },
       "ratio": "4 / 5",
       "items": [
         {
-          "id": "img-mist",
+          "id": "image-01",
           "kind": "image",
-          "title": { "zh": "雾山", "en": "MIST RIDGE" },
-          "src": "/assets/img-mist.svg",
-          "alt": { "zh": "松绿与墨色的层叠雾山，远处一轮淡金日", "en": "Layered pine-green and ink mist mountains under a pale gold sun" },
-          "year": "2025",
-          "medium": { "zh": "数字绘画", "en": "Digital painting" },
-          "size": "1080 × 1350",
-          "note": { "zh": "一系列“看不见的山”的第一张：把雾当作留白来画。", "en": "The first of a series on mountains you cannot quite see — treating mist as whitespace." },
-          "tags": ["山水", "雾", "实验"]
+          "title": {
+            "zh": "[ 图像 01 标题 ]",
+            "en": "[ IMAGE 01 TITLE ]"
+          },
+          "src": "/assets/image-01.svg",
+          "alt": {
+            "zh": "[ 图像 01 画面描述占位 ]",
+            "en": "[ Image 01 description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 媒介类型占位 ]",
+            "en": "[ MEDIUM ]"
+          },
+          "size": "[ 尺寸占位 ]",
+          "note": {
+            "zh": "[ 图像说明占位：创作背景、主题或使用方法。]",
+            "en": "[ Image note: background, theme or usage. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         },
         {
-          "id": "img-glaze",
+          "id": "image-02",
           "kind": "image",
-          "title": { "zh": "釉色研究", "en": "GLAZE STUDY" },
-          "src": "/assets/img-glaze.svg",
-          "alt": { "zh": "墨色底上朱砂、藤黄与宣纸色的流动釉面抽象图形", "en": "Abstract flowing glaze in vermilion, gamboge and paper tones on an ink ground" },
-          "year": "2024",
-          "medium": { "zh": "釉上彩 · 数字", "en": "Overglaze · digital" },
-          "size": "1080 × 1350",
-          "note": { "zh": "在窑口旁蹲了两个下午，回来把釉的不可控画成可控的曲线。", "en": "Two afternoons beside a kiln, then turning glaze’s unpredictability into deliberate curves." },
-          "tags": ["色彩", "材质", "抽象"]
+          "title": {
+            "zh": "[ 图像 02 标题 ]",
+            "en": "[ IMAGE 02 TITLE ]"
+          },
+          "src": "/assets/image-02.svg",
+          "alt": {
+            "zh": "[ 图像 02 画面描述占位 ]",
+            "en": "[ Image 02 description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 媒介类型占位 ]",
+            "en": "[ MEDIUM ]"
+          },
+          "size": "[ 尺寸占位 ]",
+          "note": {
+            "zh": "[ 图像说明占位：创作背景、主题或使用方法。]",
+            "en": "[ Image note: background, theme or usage. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         },
         {
-          "id": "img-lattice",
+          "id": "image-03",
           "kind": "image",
-          "title": { "zh": "窗格", "en": "LATTICE" },
-          "src": "/assets/img-lattice.svg",
-          "alt": { "zh": "靛蓝底上藤黄色几何窗格，斜落一道暖光", "en": "Gamboge geometric window lattice on indigo with a slanted shaft of warm light" },
-          "year": "2023",
-          "medium": { "zh": "几何习作 · 矢量", "en": "Geometric study · vector" },
-          "size": "1080 × 1350",
-          "note": { "zh": "为《纸间》做空间推演时的窗格练习，后来也成了本站网格的灵感。", "en": "A lattice exercise while designing spaces for BETWEEN PAGES — later an inspiration for this site’s grid." },
-          "tags": ["几何", "光", "网格"]
+          "title": {
+            "zh": "[ 图像 03 标题 ]",
+            "en": "[ IMAGE 03 TITLE ]"
+          },
+          "src": "/assets/image-03.svg",
+          "alt": {
+            "zh": "[ 图像 03 画面描述占位 ]",
+            "en": "[ Image 03 description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 媒介类型占位 ]",
+            "en": "[ MEDIUM ]"
+          },
+          "size": "[ 尺寸占位 ]",
+          "note": {
+            "zh": "[ 图像说明占位：创作背景、主题或使用方法。]",
+            "en": "[ Image note: background, theme or usage. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         },
         {
-          "id": "img-night",
+          "id": "image-04",
           "kind": "image",
-          "title": { "zh": "夜航", "en": "NIGHT PASSAGE" },
-          "src": "/assets/img-night.svg",
-          "alt": { "zh": "靛蓝夜河上金色月光倒影与一叶小舟", "en": "A small boat under golden moonlit ripples on an indigo night river" },
-          "year": "2025",
-          "medium": { "zh": "海报 · 丝网版", "en": "Poster · screenprint" },
-          "size": "1080 × 1350",
-          "note": { "zh": "《夜航》系列第四幅：水路没有尽头，只有越来越细的金线。", "en": "Fourth piece in the NIGHT PASSAGE series: no end to the waterway, only thinner and thinner gold lines." },
-          "tags": ["夜", "水", "系列"]
+          "title": {
+            "zh": "[ 图像 04 标题 ]",
+            "en": "[ IMAGE 04 TITLE ]"
+          },
+          "src": "/assets/image-04.svg",
+          "alt": {
+            "zh": "[ 图像 04 画面描述占位 ]",
+            "en": "[ Image 04 description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 媒介类型占位 ]",
+            "en": "[ MEDIUM ]"
+          },
+          "size": "[ 尺寸占位 ]",
+          "note": {
+            "zh": "[ 图像说明占位：创作背景、主题或使用方法。]",
+            "en": "[ Image note: background, theme or usage. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         }
       ]
     },
     {
       "id": "motion",
-      "glyph": "动",
-      "color": "vermilion",
-      "title": { "zh": "视频", "en": "Moving Image" },
-      "subtitle": { "zh": "品牌短片、动态视觉与生成影像", "en": "Brand films, motion identity & generative loops" },
+      "index": "02",
+      "accent": "a2",
+      "title": {
+        "zh": "动态影像",
+        "en": "Motion"
+      },
+      "subtitle": {
+        "zh": "[ 分类说明占位：短片、动态视觉、录屏或生成影像 ]",
+        "en": "[ Category note: films, motion graphics, screen captures or generative loops ]"
+      },
       "ratio": "16 / 9",
       "items": [
         {
-          "id": "video-incense",
+          "id": "video-01",
           "kind": "video",
-          "title": { "zh": "一盏", "en": "ONE CUP" },
-          "poster": "/assets/video-incense-poster.svg",
-          "src": "/assets/video-incense.mp4",
-          "alt": { "zh": "《一盏》影像封面：暖墨背景中一只茶盏与升起的金色烟线", "en": "ONE CUP poster: a tea cup with rising golden smoke on warm ink" },
-          "year": "2025",
+          "title": {
+            "zh": "[ 视频 01 标题 ]",
+            "en": "[ VIDEO 01 TITLE ]"
+          },
+          "poster": "/assets/video-poster-01.svg",
+          "src": "/assets/video-loop-01.mp4",
+          "alt": {
+            "zh": "[ 视频 01 封面描述占位 ]",
+            "en": "[ Video 01 poster description placeholder ]"
+          },
+          "year": "[ YYYY ]",
           "duration": "00:06",
-          "size": "960 × 540 · 25fps",
-          "medium": { "zh": "品牌短片 · 动态视觉", "en": "Brand film · motion identity" },
-          "note": { "zh": "为香氛品牌「一盏」制作的循环预告。演示视频由程序渲染生成，可替换为你的真实成片。", "en": "A looping teaser for fragrance house ONE CUP. This demo clip is procedurally rendered and can be replaced by your own film." },
-          "tags": ["循环", "烟", "器皿"]
+          "size": "960 × 540 · 示例占位",
+          "medium": {
+            "zh": "[ 影像类型占位 ]",
+            "en": "[ MOTION TYPE ]"
+          },
+          "note": {
+            "zh": "[ 影像说明占位：内容、时长或用途。演示文件为程序生成的占位素材，可直接替换。]",
+            "en": "[ Video note: content, length or usage. The demo clip is a procedural placeholder ready to replace. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         },
         {
-          "id": "video-borders",
+          "id": "video-02",
           "kind": "video",
-          "title": { "zh": "流动的边界", "en": "FLUID BORDERS" },
-          "poster": "/assets/video-borders-poster.svg",
-          "src": "/assets/video-borders.mp4",
-          "alt": { "zh": "《流动的边界》封面：石青、朱砂与藤黄的流体色带交织", "en": "FLUID BORDERS poster: interweaving ribbons of azurite, vermilion and gamboge" },
-          "year": "2026",
+          "title": {
+            "zh": "[ 视频 02 标题 ]",
+            "en": "[ VIDEO 02 TITLE ]"
+          },
+          "poster": "/assets/video-poster-02.svg",
+          "src": "/assets/video-loop-02.mp4",
+          "alt": {
+            "zh": "[ 视频 02 封面描述占位 ]",
+            "en": "[ Video 02 poster description placeholder ]"
+          },
+          "year": "[ YYYY ]",
           "duration": "00:06",
-          "size": "960 × 540 · 25fps",
-          "medium": { "zh": "生成影像习作", "en": "Generative motion study" },
-          "note": { "zh": "关于“边界如何像墨一样流动”的短片习作；同样由程序渲染，可替换为真实视频文件。", "en": "A short study on borders flowing like ink; also procedurally rendered and ready to swap for real footage." },
-          "tags": ["流体", "色彩", "生成"]
+          "size": "960 × 540 · 示例占位",
+          "medium": {
+            "zh": "[ 影像类型占位 ]",
+            "en": "[ MOTION TYPE ]"
+          },
+          "note": {
+            "zh": "[ 影像说明占位：内容、时长或用途。演示文件为程序生成的占位素材，可直接替换。]",
+            "en": "[ Video note: content, length or usage. The demo clip is a procedural placeholder ready to replace. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         }
       ]
     },
     {
       "id": "ip",
-      "glyph": "灵",
-      "color": "indigo",
-      "title": { "zh": "IP 形象", "en": "IP Characters" },
-      "subtitle": { "zh": "从砚台与苔石里长出来的两个小角色", "en": "Two little characters grown from an inkstone and a mossy stone" },
+      "index": "03",
+      "accent": "a3",
+      "title": {
+        "zh": "IP 形象",
+        "en": "IP Characters"
+      },
+      "subtitle": {
+        "zh": "[ 分类说明占位：原创角色、吉祥物、虚拟形象或品牌 IP ]",
+        "en": "[ Category note: original characters, mascots, avatars or brand IP ]"
+      },
       "ratio": "1 / 1",
       "items": [
         {
-          "id": "ip-xiaoyan",
+          "id": "ip-01",
           "kind": "ip",
-          "title": { "zh": "小砚", "en": "XIAOYAN" },
-          "src": "/assets/ip-xiaoyan.svg",
-          "alt": { "zh": "IP 形象小砚：圆润的墨色砚台精灵，围着朱砂色围巾，头顶一撮墨芽", "en": "Xiaoyan: a round inkstone sprite with a vermilion scarf and an ink sprout on its head" },
-          "year": "2025",
-          "medium": { "zh": "IP 形象 · 墨石精灵", "en": "Character · inkstone sprite" },
+          "title": {
+            "zh": "[ IP 形象 01 名称 ]",
+            "en": "[ IP 01 NAME ]"
+          },
+          "src": "/assets/ip-01.svg",
+          "alt": {
+            "zh": "[ IP 形象 01 外观描述占位 ]",
+            "en": "[ IP 01 visual description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 形象类型占位 ]",
+            "en": "[ CHARACTER TYPE ]"
+          },
           "size": "800 × 800",
-          "palette": ["#1D1A16", "#C8462C", "#C8912F", "#F2E9D9"],
-          "note": { "zh": "砚序的看门小童。性格慢热、好奇，喜欢把捡到的灵感磨成墨。用于表情、贴纸与周边延展。", "en": "The studio’s door-keeper. Slow to warm, endlessly curious, happiest grinding found ideas into ink. Built for stickers, emoji and merchandise." },
-          "tags": ["主形象", "表情", "周边"]
+          "palette": [
+            "#8b7bff",
+            "#3ed8ff",
+            "#ff7ac8",
+            "#f4f6ff"
+          ],
+          "note": {
+            "zh": "[ 角色设定占位：性格、世界观、使用场景或周边延展。]",
+            "en": "[ Character note: personality, world, use cases or merchandise. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         },
         {
-          "id": "ip-taiji",
+          "id": "ip-02",
           "kind": "ip",
-          "title": { "zh": "苔吉", "en": "TAIJI" },
-          "src": "/assets/ip-taiji.svg",
-          "alt": { "zh": "IP 形象苔吉：青绿色圆石精灵，头顶两株小苔芽，脸颊带藤黄腮红", "en": "Taiji: a jade-green pebble sprite with two moss sprouts and gamboge cheeks" },
-          "year": "2026",
-          "medium": { "zh": "IP 形象 · 苔石精灵", "en": "Character · moss-stone sprite" },
+          "title": {
+            "zh": "[ IP 形象 02 名称 ]",
+            "en": "[ IP 02 NAME ]"
+          },
+          "src": "/assets/ip-02.svg",
+          "alt": {
+            "zh": "[ IP 形象 02 外观描述占位 ]",
+            "en": "[ IP 02 visual description placeholder ]"
+          },
+          "year": "[ YYYY ]",
+          "medium": {
+            "zh": "[ 形象类型占位 ]",
+            "en": "[ CHARACTER TYPE ]"
+          },
           "size": "800 × 800",
-          "palette": ["#2F6B50", "#C8912F", "#975A74", "#EFE6D2"],
-          "note": { "zh": "小砚在山里遇见的朋友。话少、爱睡、下雨天最精神，是品牌“慢下来”的那一面。", "en": "The friend Xiaoyan met in the hills. Quiet, sleepy, most alive in rain — the brand’s slower side." },
-          "tags": ["伙伴", "自然", "季节限定"]
+          "palette": [
+            "#6ef3c5",
+            "#3ed8ff",
+            "#ffb86b",
+            "#f4f6ff"
+          ],
+          "note": {
+            "zh": "[ 角色设定占位：性格、世界观、使用场景或周边延展。]",
+            "en": "[ Character note: personality, world, use cases or merchandise. ]"
+          },
+          "tags": [
+            "[ 标签 01 ]",
+            "[ 标签 02 ]"
+          ]
         }
       ]
     }

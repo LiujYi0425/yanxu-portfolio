@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // VITE_BASE lets the same build target GitHub Pages project sites
-// (e.g. VITE_BASE=/yanxu-portfolio/) as well as root domains / Vercel / Netlify.
+// (e.g. VITE_BASE=/prism-portfolio/) as well as root domains / Vercel / Netlify.
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],

@@ -1,119 +1,208 @@
 {
+  "intro": {
+    "zh": "所有荣誉与里程碑默认完整展开，无需点击即可看到年份、颁发方、关联作品与说明。",
+    "en": "Every honor and milestone is fully visible by default — year, issuer, related project and note — with nothing hidden behind clicks."
+  },
   "featured": {
-    "year": "2026",
-    "color": "vermilion",
-    "seal": "新锐",
-    "title": { "zh": "年度新锐创意人", "en": "Emerging Creative of the Year" },
-    "org": { "zh": "亚洲数字设计年鉴 · 评审团大奖（示例）", "en": "Asian Digital Design Annual · Jury Prize (sample)" },
-    "desc": {
-      "zh": "因“在品牌、界面与代码之间建立了罕见而完整的个人语言”获评年度新锐。评审特别提到《昼夜》与《山外》：一个让时间成为界面，一个让山成为可以带走的器物。",
-      "en": "Recognised for “a rare, complete personal language across brand, interface and code.” The jury singled out DAY / NIGHT and SHANWAI — one makes time an interface, the other makes a mountain an object you can carry home."
+    "year": "[ YYYY ]",
+    "accent": "a1",
+    "badge": {
+      "zh": "[ 焦点荣誉 ]",
+      "en": "[ FEATURED ]"
     },
-    "tags": ["个人整体实践", "评审团大奖", "第九届"]
+    "title": {
+      "zh": "[ 焦点荣誉标题占位 ]",
+      "en": "[ FEATURED HONOR TITLE ]"
+    },
+    "org": {
+      "zh": "[ 颁发机构 / 评审方 ]",
+      "en": "[ ISSUER / JURY ]"
+    },
+    "desc": {
+      "zh": "[ 说明这项荣誉的评审范围、含金量，以及它为什么值得放在焦点位置。]",
+      "en": "[ Explain the scope of this honor and why it deserves the spotlight. ]"
+    },
+    "tags": [
+      "[ 荣誉标签 01 ]",
+      "[ 荣誉标签 02 ]",
+      "[ 荣誉标签 03 ]"
+    ]
   },
   "items": [
     {
-      "id": "h1",
-      "year": "2026",
+      "id": "honor-01",
+      "year": "[ YYYY ]",
       "type": "award",
-      "color": "azurite",
-      "title": { "zh": "互动体验 · 金奖", "en": "Interactive Experience · Gold" },
-      "org": { "zh": "华文编辑设计奖（示例）", "en": "Chinese Editorial Design Awards (sample)" },
-      "project": { "zh": "昼夜 DAY / NIGHT", "en": "DAY / NIGHT" },
+      "accent": "a1",
+      "title": {
+        "zh": "[ 荣誉 01 标题 ]",
+        "en": "[ HONOR 01 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 01 ]",
+        "en": "[ ISSUER 01 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
       "note": {
-        "zh": "评委评语：把“昼夜”做成了一种可被感知的界面节奏，而不是一张会动的海报。",
-        "en": "Jury note: it turns day and night into a felt interface rhythm, not merely a moving poster."
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
       }
     },
     {
-      "id": "h2",
-      "year": "2025",
+      "id": "honor-02",
+      "year": "[ YYYY ]",
       "type": "award",
-      "color": "jade",
-      "title": { "zh": "品牌设计 · 银奖", "en": "Brand Design · Silver" },
-      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
-      "project": { "zh": "山外 SHANWAI", "en": "SHANWAI" },
+      "accent": "a2",
+      "title": {
+        "zh": "[ 荣誉 02 标题 ]",
+        "en": "[ HONOR 02 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 02 ]",
+        "en": "[ ISSUER 02 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
       "note": {
-        "zh": "从海拔等高线到一把刀模，完整展示了小品牌如何用克制建立辨识度。",
-        "en": "From altitude contours to a single die-cut, it shows how restraint can give a small brand a clear silhouette."
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
       }
     },
     {
-      "id": "h3",
-      "year": "2025",
+      "id": "honor-03",
+      "year": "[ YYYY ]",
       "type": "milestone",
-      "color": "vermilion",
-      "title": { "zh": "开源组件库 Shuimo UI 获 1.4k Stars", "en": "Shuimo UI open-source kit reaches 1.4k stars" },
-      "org": { "zh": "GitHub 社区（示例）", "en": "GitHub community (sample)" },
-      "project": { "zh": "Shuimo UI", "en": "Shuimo UI" },
+      "accent": "a3",
+      "title": {
+        "zh": "[ 里程碑 03 标题 ]",
+        "en": "[ MILESTONE 03 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 机构 / 平台 03 ]",
+        "en": "[ ORGANIZATION 03 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
       "note": {
-        "zh": "一套面向中文编辑排版的轻量组件与设计令牌，被 60 余个项目引用。",
-        "en": "A lightweight component and token set for Chinese editorial layout, referenced by 60+ projects."
+        "zh": "[ 说明这个里程碑的意义、数据或影响范围。]",
+        "en": "[ Explain why this milestone matters, with data if possible. ]"
       }
     },
     {
-      "id": "h4",
-      "year": "2024",
+      "id": "honor-04",
+      "year": "[ YYYY ]",
       "type": "award",
-      "color": "mauve",
-      "title": { "zh": "创意开发 · 评审提名", "en": "Creative Development · Jury Nominee" },
-      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
-      "project": { "zh": "一炷香 INCENSE", "en": "INCENSE" },
+      "accent": "a4",
+      "title": {
+        "zh": "[ 荣誉 04 标题 ]",
+        "en": "[ HONOR 04 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 04 ]",
+        "en": "[ ISSUER 04 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
       "note": {
-        "zh": "全片以“燃烧”为唯一叙事动作，将品牌从符号堆叠中解放出来。",
-        "en": "With burning as its only narrative act, the film frees the brand from stacked symbolism."
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
       }
     },
     {
-      "id": "h5",
-      "year": "2024",
+      "id": "honor-05",
+      "year": "[ YYYY ]",
       "type": "published",
-      "color": "indigo",
-      "title": { "zh": "专栏《慢一点的界面》", "en": "Column: Interfaces That Take Their Time" },
-      "org": { "zh": "独立设计刊物《留白》第 12 期（示例）", "en": "Independent journal LIUBAI, issue 12 (sample)" },
-      "project": { "zh": "写作 · 编辑设计", "en": "Writing · Editorial design" },
+      "accent": "a5",
+      "title": {
+        "zh": "[ 发表 / 分享 05 标题 ]",
+        "en": "[ PUBLISHED 05 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 刊物 / 平台 05 ]",
+        "en": "[ PUBLICATION 05 ]"
+      },
+      "project": {
+        "zh": "[ 文章 / 演讲主题 ]",
+        "en": "[ ARTICLE / TALK ]"
+      },
       "note": {
-        "zh": "讨论动效节奏、等待感与留白如何成为产品的语气，并附上本站的动效令牌作为案例。",
-        "en": "On how motion pacing, waiting and whitespace become a product’s tone, using this site’s motion tokens as a case study."
+        "zh": "[ 补充发表内容、阅读量、主题或链接占位说明。]",
+        "en": "[ Add topic, reach or a note about the publication. ]"
       }
     },
     {
-      "id": "h6",
-      "year": "2023",
+      "id": "honor-06",
+      "year": "[ YYYY ]",
+      "type": "award",
+      "accent": "a6",
+      "title": {
+        "zh": "[ 荣誉 06 标题 ]",
+        "en": "[ HONOR 06 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 颁发机构 06 ]",
+        "en": "[ ISSUER 06 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
+      "note": {
+        "zh": "[ 说明这条荣誉的背景、评审范围或你的贡献。]",
+        "en": "[ Note the context, scope or your contribution. ]"
+      }
+    },
+    {
+      "id": "honor-07",
+      "year": "[ YYYY ]",
       "type": "milestone",
-      "color": "gamboge",
-      "title": { "zh": "入选独立开发者精选", "en": "Selected for Indie Makers Showcase" },
-      "org": { "zh": "独立开发者大会（示例）", "en": "Independent Makers Assembly (sample)" },
-      "project": { "zh": "墨盘 MOPAN", "en": "MOPAN" },
+      "accent": "a1",
+      "title": {
+        "zh": "[ 里程碑 07 标题 ]",
+        "en": "[ MILESTONE 07 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 机构 / 平台 07 ]",
+        "en": "[ ORGANIZATION 07 ]"
+      },
+      "project": {
+        "zh": "[ 关联作品 / 事项 ]",
+        "en": "[ RELATED WORK ]"
+      },
       "note": {
-        "zh": "作为“本地优先、尊重离线”的案例分享产品取舍。",
-        "en": "Shared product trade-offs as a case study in local-first, offline-respecting design."
+        "zh": "[ 说明这个里程碑的意义、数据或影响范围。]",
+        "en": "[ Explain why this milestone matters, with data if possible. ]"
       }
     },
     {
-      "id": "h7",
-      "year": "2022",
-      "type": "award",
-      "color": "vermilion",
-      "title": { "zh": "毕业设计 · 优秀奖", "en": "Graduation Project · Distinction" },
-      "org": { "zh": "南山美术学院（示例）", "en": "Nanshan Academy of Art (sample)" },
-      "project": { "zh": "《纸间》交互诗集", "en": "BETWEEN PAGES — interactive poetry" },
-      "note": {
-        "zh": "把折页、留白与呼吸感转译为触屏上的翻页节奏。",
-        "en": "Translated folded pages, margins and breath into a touch-screen reading rhythm."
-      }
-    },
-    {
-      "id": "h8",
-      "year": "2021",
+      "id": "honor-08",
+      "year": "[ YYYY ]",
       "type": "published",
-      "color": "jade",
-      "title": { "zh": "插画年鉴入选 · 《夜航》系列", "en": "Illustration Annual selection · NIGHT PASSAGE series" },
-      "org": { "zh": "新岸创意年鉴（示例）", "en": "New Shore Creative Annual (sample)" },
-      "project": { "zh": "夜航 NIGHT PASSAGE", "en": "NIGHT PASSAGE" },
+      "accent": "a2",
+      "title": {
+        "zh": "[ 发表 / 分享 08 标题 ]",
+        "en": "[ PUBLISHED 08 TITLE ]"
+      },
+      "org": {
+        "zh": "[ 刊物 / 平台 08 ]",
+        "en": "[ PUBLICATION 08 ]"
+      },
+      "project": {
+        "zh": "[ 文章 / 演讲主题 ]",
+        "en": "[ ARTICLE / TALK ]"
+      },
       "note": {
-        "zh": "以靛蓝与金线描绘夜间水路的四幅系列插画之一，现藏于本站典藏。",
-        "en": "One of four night-river illustrations in indigo and gold, now kept in this site’s archive."
+        "zh": "[ 补充发表内容、阅读量、主题或链接占位说明。]",
+        "en": "[ Add topic, reach or a note about the publication. ]"
       }
     }
   ]

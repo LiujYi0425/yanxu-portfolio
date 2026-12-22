@@ -56,11 +56,11 @@ function buildEmailText(value) {
 function buildEmailHtml(value) {
   const label = TOPIC_LABELS[value.topic] ?? value.topic;
   return `
-  <div style="font-family:Georgia,'Songti SC',serif;color:#1d1a16;background:#f2e9d9;padding:28px">
-    <p style="margin:0 0 16px;letter-spacing:.18em;font-size:11px;text-transform:uppercase">YANXU · Portfolio letter</p>
+  <div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#f4f6ff;background:#0a0e22;padding:28px;border-radius:16px">
+    <p style="margin:0 0 16px;letter-spacing:.18em;font-size:11px;text-transform:uppercase;color:#9aa3c6">PRISM · Portfolio letter</p>
     <h2 style="margin:0 0 20px;font-size:24px;font-weight:600">${escapeHtml(label)}</h2>
     <p style="margin:0 0 6px"><strong>From</strong> ${escapeHtml(value.name)} &lt;${escapeHtml(value.email)}&gt;</p>
-    <hr style="border:none;border-top:1px solid rgba(29,26,22,.2);margin:18px 0" />
+    <hr style="border:none;border-top:1px solid rgba(244,246,255,.2);margin:18px 0" />
     <p style="white-space:pre-wrap;line-height:1.8;margin:0">${escapeHtml(value.message)}</p>
   </div>`.trim();
 }
@@ -90,7 +90,7 @@ export async function processContact(payload, meta = {}) {
   const env = meta.env ?? process.env;
   const apiKey = env.RESEND_API_KEY;
   const to = env.CONTACT_TO_EMAIL;
-  const from = env.CONTACT_FROM_EMAIL || 'YANXU Portfolio <onboarding@resend.dev>';
+  const from = env.CONTACT_FROM_EMAIL || 'PRISM Portfolio <onboarding@resend.dev>';
 
   if (!apiKey || !to) {
     return { status: 503, body: { ok: false, code: 'MAIL_NOT_CONFIGURED' } };

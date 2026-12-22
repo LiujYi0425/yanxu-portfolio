@@ -1,26 +1,31 @@
 /* ==========================================================================
-   Print stylesheet — only the CV chapter is printed, ready to save as PDF.
+   Print stylesheet — outputs only the CV (Journey) as a clean A4 document
    ========================================================================== */
 
 @media print {
   @page {
     size: A4;
-    margin: 16mm 14mm;
+    margin: 15mm 14mm;
   }
 
   :root,
-  [data-theme='light'],
-  [data-theme='dark'] {
-    --paper: #ffffff;
-    --paper-2: #ffffff;
-    --paper-3: #ffffff;
-    --card: #ffffff;
+  [data-atmosphere] {
     --ink: #111111;
     --ink-2: #222222;
     --muted: #555555;
     --faint: #777777;
     --line: #cccccc;
     --line-strong: #999999;
+    --g1a: #111111;
+    --g1b: #111111;
+    --g2a: #111111;
+    --g2b: #111111;
+    --g3a: #111111;
+    --g3b: #111111;
+    --g4a: #111111;
+    --g4b: #111111;
+    --g5a: #111111;
+    --g5b: #111111;
   }
 
   html,
@@ -31,45 +36,60 @@
     line-height: 1.55;
   }
 
-  body::after,
-  .skip-link,
+  .atmosphere,
   .scroll-progress,
+  .skip-link,
   .site-header,
   .menu-dialog,
   .preloader,
   .toaster,
-  .marquee,
-  .site-footer,
+  .cookie-note,
+  .privacy-dialog,
+  .overview-dialog,
+  .work-dialog,
+  .asset-dialog,
+  .ticker,
   .hero,
-  #preface,
-  #works,
+  #work,
   #honors,
-  #archive,
+  #about,
+  #vault,
   #contact,
-  dialog,
-  .section-regmark,
-  .vitae-aside .btn-print,
-  .vitae-hint,
-  .vitae-demo,
-  .vitae-block-head span,
-  .toolkit-group-name i {
+  .site-footer,
+  .btn-print,
+  .journey__aside,
+  .section-heading .eyebrow,
+  .section-heading__aside,
+  .journey__subhead span,
+  .timeline__rail,
+  .timeline-card__node,
+  .journey__hint,
+  .journey__demo {
     display: none !important;
   }
 
+  .app,
   main,
-  .vitae,
-  .vitae .container {
+  .section,
+  .journey,
+  .journey .container,
+  .journey__grid,
+  .journey__main {
     display: block !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    position: static !important;
+    width: auto !important;
     max-width: none !important;
-    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
   }
 
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
+  .journey::before,
+  .glass::before,
+  .glass-strong::before {
+    display: none !important;
   }
 
   .print-header {
@@ -77,230 +97,172 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     margin-bottom: 14px;
     border-bottom: 2px solid #111111;
     font-size: 9.5pt;
+    color: #111111 !important;
   }
 
   .print-header strong {
     font-size: 16pt;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
   }
 
   .print-footer {
     display: block !important;
-    margin-top: 18px;
-    padding-top: 8px;
+    margin-top: 16px;
+    padding-top: 7px;
     border-top: 1px solid #cccccc;
     font-size: 8.5pt;
-    color: #666666;
+    color: #666666 !important;
   }
 
-  .section-header {
-    margin-bottom: 14px !important;
+  .section-heading {
+    display: block !important;
+    margin-bottom: 12px !important;
   }
 
-  .section-topline {
-    padding-bottom: 6px;
-    border-bottom: 1px solid #999999;
+  .section-heading__title {
+    margin-top: 4px;
+    font-size: 24pt;
+    color: #111111 !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section-heading__lead {
+    margin-top: 8px;
+    font-size: 10pt;
+    color: #333333 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .journey__summary {
+    display: block !important;
+    margin-bottom: 14px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    color: #111111 !important;
+  }
+
+  .mini-label {
+    color: #555555 !important;
     font-size: 8pt;
   }
 
-  .section-num {
-    color: #111111 !important;
-    font-size: 20pt;
-  }
-
-  .section-chapter,
-  .section-title {
-    color: #111111 !important;
-  }
-
-  .section-title {
-    font-size: 26pt;
-    margin-top: 6px;
-    display: block;
-  }
-
-  .section-title .section-latin {
-    color: #555555 !important;
-    font-size: 12pt;
-    margin-left: 12px;
-  }
-
-  .section-lead {
-    display: none;
-  }
-
-  .vitae-grid {
-    display: block !important;
-  }
-
-  .vitae-aside {
-    position: static !important;
-    margin-bottom: 16px;
-  }
-
-  .vitae-card {
-    display: block !important;
-    padding: 0 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    background: #ffffff !important;
-  }
-
-  .vitae-card::before,
-  .vitae-card-mark {
-    display: none !important;
-  }
-
-  .vitae-summary {
-    margin: 0 !important;
+  .journey__summary-text {
+    margin: 4px 0 0 !important;
     font-size: 10.5pt;
-    line-height: 1.6;
+    color: #222222 !important;
   }
 
-  .vitae-main {
+  .journey__subhead {
     display: block !important;
-  }
-
-  .vitae-block {
-    margin-bottom: 16px;
-  }
-
-  .vitae-block-head {
-    margin-bottom: 10px;
+    margin: 12px 0 8px !important;
     padding-bottom: 4px;
     border-bottom: 1px solid #999999;
   }
 
-  .vitae-block-head h3 {
+  .journey__subhead h3 {
     font-size: 13pt;
-  }
-
-  .timeline-wrap {
-    --timeline-progress: 0%;
-  }
-
-  .timeline-track {
-    display: none;
+    color: #111111 !important;
   }
 
   .timeline {
-    gap: 12px;
+    display: block !important;
+    padding-left: 0 !important;
+    margin-bottom: 12px !important;
   }
 
-  .timeline-item {
-    padding-left: 0;
+  .timeline-card,
+  .edu-card {
+    display: block !important;
+    margin-bottom: 10px !important;
+    padding: 9px 11px !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    color: #111111 !important;
+    transform: none !important;
+    opacity: 1 !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .timeline-node {
-    display: none;
-  }
-
-  .timeline-period {
-    margin: 0 0 3px;
-    font-size: 10pt;
+  .period {
+    display: inline-block;
+    padding: 1px 6px !important;
+    border: 1px solid #999999 !important;
+    border-radius: 2px !important;
+    background: #ffffff !important;
     color: #111111 !important;
+    font-size: 8.5pt;
   }
 
-  .timeline-card {
-    padding: 0 0 8px;
-    border: 0;
-    border-bottom: 1px solid #dddddd;
-    border-radius: 0;
-    box-shadow: none;
-    background: #ffffff;
-    transform: none !important;
+  .timeline-card__top {
+    display: block !important;
   }
 
-  .timeline-head h4 {
+  .timeline-card__top h4,
+  .edu-card h4 {
+    display: inline;
+    margin-left: 6px;
     font-size: 11.5pt;
     color: #111111 !important;
   }
 
-  .timeline-head p,
-  .timeline-desc,
-  .timeline-points li {
+  .timeline-card__org,
+  .edu-card__org {
+    margin-top: 4px;
+    color: #444444 !important;
+    font-size: 9.5pt;
+  }
+
+  .timeline-card__desc,
+  .timeline-card__points li,
+  .edu-card__note {
     color: #333333 !important;
     font-size: 9.8pt;
+    line-height: 1.55;
   }
 
-  .timeline-desc {
+  .timeline-card__desc {
+    margin-top: 5px;
+  }
+
+  .timeline-card__points {
     margin: 5px 0 6px;
+    gap: 2px;
   }
 
-  .timeline-points {
-    gap: 3px;
-    margin-bottom: 6px;
-  }
-
-  .timeline-points li::before {
-    background: #555555 !important;
-  }
-
-  .tag-row li,
-  .toolkit-chips li {
-    border: 1px solid #bbbbbb;
-    background: #ffffff !important;
-    color: #333333 !important;
-    padding: 2px 6px;
-  }
-
-  .vitae-two {
-    display: block !important;
-  }
-
-  .vitae-edu {
-    margin-bottom: 16px;
-  }
-
-  .edu-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .edu-item {
-    padding: 8px 10px;
-    border: 1px solid #cccccc;
-    background: #ffffff !important;
-    break-inside: avoid;
-  }
-
-  .toolkit-group {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-    padding-bottom: 8px;
-    break-inside: avoid;
-  }
-
-  .toolkit-group-name {
-    flex: none;
-    width: 92px;
-    color: #333333 !important;
-  }
-
-  .toolkit-chips {
+  .tag-row {
     gap: 4px;
   }
 
-  .edu-period {
+  .tag-row li {
+    padding: 1px 6px;
+    border: 1px solid #bbbbbb;
+    background: #ffffff !important;
     color: #333333 !important;
+    font-size: 8.5pt;
+  }
+
+  .edu-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   a {
     text-decoration: none;
     color: inherit;
-  }
-
-  a[href^='http']::after {
-    content: ' (' attr(href) ')';
-    font-size: 8pt;
-    color: #666666;
   }
 }

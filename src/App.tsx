@@ -1,114 +1,99 @@
 import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useScrollLock } from './lib/hooks';
+import { ATMOSPHERE_KEY, readAtmosphere } from './lib/atmospheres';
+import { worksData } from './lib/content';
+import type { Atmosphere } from './types';
+import { Background } from './components/Background';
 import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Marquee } from './components/Marquee';
-import { Preface } from './components/Preface';
 import { Works } from './components/Works';
 import { Honors } from './components/Honors';
-import { Vitae } from './components/Vitae';
-import { Archive } from './components/Archive';
+import { About } from './components/About';
+import { Journey } from './components/Journey';
+import { Vault } from './components/Vault';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { WorkDialog } from './components/WorkDialog';
+import { OverviewDialog } from './components/OverviewDialog';
+import { PrivacyDialog } from './components/PrivacyDialog';
+import { CookieNotice } from './components/CookieNotice';
 import { Toaster } from './components/Toaster';
 
-type Theme = 'light' | 'dark';
-const THEME_KEY = 'yanxu:theme';
-
-function readTheme(): Theme {
-  try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    /* ignore */
-  }
-  return 'light';
-}
+const THEME_COLORS: Record<Atmosphere, string> = {
+  aurora: '#070818',
+  solstice: '#12090b',
+  abyss: '#04101a',
+};
 
 function AppShell() {
   const { t } = useI18n();
-  const [theme, setTheme] = useState<Theme>(readTheme);
   const [booted, setBooted] = useState(false);
+  const [atmosphere, setAtmosphere] = useState<Atmosphere>(readAtmosphere);
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [activeWorkId, setActiveWorkId] = useState<string | null>(null);
 
   useScrollLock(!booted);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
+    root.dataset.atmosphere = atmosphere;
+    root.style.colorScheme = 'dark';
     try {
-      window.localStorage.setItem(THEME_KEY, theme);
+      window.localStorage.setItem(ATMOSPHERE_KEY, atmosphere);
     } catch {
       /* ignore */
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'light' ? '#F2E9D9' : '#16130F');
-  }, [theme]);
+      ?.setAttribute('content', THEME_COLORS[atmosphere]);
+  }, [atmosphere]);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
-
-  /* Reveal-on-scroll for [data-reveal], including nodes added later (e.g. filtered works). */
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pending = () =>
-      Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-inview)'));
-
-    if (!('IntersectionObserver' in window) || reduce) {
-      pending().forEach((el) => el.classList.add('is-inview'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-inview');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -7% 0px', threshold: 0.06 },
-    );
-
-    const observeAll = () => pending().forEach((el) => observer.observe(el));
-    observeAll();
-
-    const mutation = new MutationObserver(() => observeAll());
-    mutation.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      observer.disconnect();
-      mutation.disconnect();
-    };
-  }, []);
+  const openOverview = useCallback(() => setOverviewOpen(true), []);
+  const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
+  const activeWork = activeWorkId
+    ? worksData.items.find((work) => work.id === activeWorkId) ?? null
+    : null;
 
   return (
     <div className={`app ${booted ? 'is-booted' : ''}`}>
-      <a className="skip-link" href="#main">
+      <a className="skip-link glass-pill" href="#main">
         {t.skip}
       </a>
 
       {!booted && <Preloader onDone={() => setBooted(true)} />}
+      <Background atmosphere={atmosphere} />
 
-      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <Header atmosphere={atmosphere} onAtmosphere={setAtmosphere} onOpenOverview={openOverview} />
 
       <main id="main" tabIndex={-1}>
-        <Hero theme={theme} />
-        <Marquee />
-        <Preface />
-        <Works />
+        <Hero onOpenOverview={openOverview} onOpenWork={setActiveWorkId} />
+        <Works onOpenWork={setActiveWorkId} />
         <Honors />
-        <Vitae />
-        <Archive />
-        <Contact />
+        <About />
+        <Journey />
+        <Vault />
+        <Contact onOpenPrivacy={openPrivacy} />
       </main>
 
-      <Footer />
+      <Footer onOpenPrivacy={openPrivacy} />
+
+      <WorkDialog
+        work={activeWork}
+        works={worksData.items}
+        onClose={() => setActiveWorkId(null)}
+        onNavigate={setActiveWorkId}
+      />
+      <OverviewDialog
+        open={overviewOpen}
+        onClose={() => setOverviewOpen(false)}
+        onOpenWork={setActiveWorkId}
+      />
+      <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      <CookieNotice onOpenPrivacy={openPrivacy} />
       <Toaster />
     </div>
   );
@@ -117,7 +102,9 @@ function AppShell() {
 export default function App() {
   return (
     <I18nProvider>
-      <AppShell />
+      <MotionConfig reducedMotion="user">
+        <AppShell />
+      </MotionConfig>
     </I18nProvider>
   );
 }

@@ -1,21 +1,22 @@
-import { useState, type MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { site, useI18n } from '../lib/i18n';
-import { prefersReducedMotion } from '../lib/hooks';
+import { goToSection, goToTop } from '../lib/navigation';
 import { toast } from '../lib/toast';
-import { track } from '../lib/analytics';
-import { ArrowUp, ArrowUpRight } from './Icons';
-import { SealMark } from './Logo';
-import { PrivacyDialog } from './PrivacyDialog';
+import { ArrowUp, ArrowUpRight, ShieldIcon } from './Icons';
+import { PrismMark } from './Logo';
 
-export function Footer() {
+const CREDITS = [
+  { name: 'Paper Shaders · MeshGradient', license: 'Apache-2.0', url: 'https://github.com/paper-design/shaders' },
+  { name: 'Motion', license: 'MIT', url: 'https://github.com/motiondivision/motion' },
+  { name: 'Magic UI · BorderBeam (adapted)', license: 'MIT', url: 'https://github.com/magicuidesign/magicui' },
+  { name: 'Number Flow', license: 'MIT', url: 'https://github.com/barvian/number-flow' },
+  { name: 'canvas-confetti', license: 'ISC', url: 'https://github.com/catdad/canvas-confetti' },
+  { name: 'Noto Sans SC · Sora · DM Mono', license: 'SIL OFL 1.1', url: 'https://fonts.google.com' },
+];
+
+export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
   const { L, t, locale } = useI18n();
-  const [privacyOpen, setPrivacyOpen] = useState(false);
   const year = new Date().getFullYear();
-
-  const backToTop = () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    history.replaceState(null, '', '#cover');
-  };
 
   const handleSocial = (event: MouseEvent<HTMLAnchorElement>, placeholder?: boolean) => {
     if (placeholder) {
@@ -23,115 +24,106 @@ export function Footer() {
       toast(t.toast.placeholder, 'warn');
       return;
     }
-    track('social_click', { from: 'footer' });
+    event.preventDefault();
   };
 
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <span className="brand-lockup">
-              <SealMark size={46} />
-              <span className="brand-word">
-                <strong>{L(site.brand.name)}</strong>
-                <small>{site.brand.roman} · ATELIER</small>
+        <div className="footer__panel glass">
+          <div className="footer__grid">
+            <div className="footer__brand">
+              <span className="logo">
+                <PrismMark size={44} />
+                <span className="logo__text">
+                  <span className="logo__word">PRISM</span>
+                  <span className="logo__sub">PORTFOLIO TEMPLATE</span>
+                </span>
               </span>
-            </span>
-            <p className="footer-statement">{L(site.footer.statement)}</p>
-            <p className="footer-issue">
-              {L(site.brand.issue)} <span aria-hidden="true">·</span> {L(site.brand.location)}
-            </p>
+              <p className="footer__statement">{L(site.footer.statement)}</p>
+              <p className="footer__colophon">{L(site.footer.colophon)}</p>
+              <p className="footer__note">{t.footer.templateNote}</p>
+            </div>
+
+            <nav className="footer__col" aria-label={t.footer.nav}>
+              <h3>{t.footer.nav}</h3>
+              <ul>
+                {site.nav.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        goToSection(item.id);
+                      }}
+                    >
+                      {L({ zh: item.zh, en: item.en })}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="footer__col">
+              <h3>{t.footer.connect}</h3>
+              <ul>
+                <li>
+                  <a className="footer__email" href={`mailto:${site.contact.email}`}>
+                    {site.contact.email}
+                  </a>
+                </li>
+                {site.contact.socials.map((social) => (
+                  <li key={social.url}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(event) => handleSocial(event, social.placeholder)}
+                    >
+                      {L(social.label)}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="link-btn footer__privacy" onClick={onOpenPrivacy}>
+                <ShieldIcon size={14} />
+                <span>{t.footer.cookieSettings}</span>
+              </button>
+            </div>
+
+            <div className="footer__col footer__credits">
+              <h3>{t.footer.creditsTitle}</h3>
+              <p>{t.footer.creditsNote}</p>
+              <ul>
+                {CREDITS.map((credit) => (
+                  <li key={credit.name}>
+                    <a href={credit.url} target="_blank" rel="noopener noreferrer">
+                      <span>{credit.name}</span>
+                      <small>{credit.license}</small>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <nav className="footer-col" aria-label={t.footer.chapters}>
-            <h3>
-              {t.footer.chapters}
-              <em>INDEX</em>
-            </h3>
-            <ul className="footer-index">
-              {site.nav.map((item) => (
-                <li key={item.id} className={`c-${item.color}`}>
-                  <a href={`#${item.id}`}>
-                    <span className="footer-idx-num">{item.num}</span>
-                    <span>{L({ zh: item.zh, en: item.en })}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="footer-col footer-contact">
-            <h3>
-              {t.footer.elsewhere}
-              <em>ELSEWHERE</em>
-            </h3>
-            <ul>
-              <li>
-                <a href={`mailto:${site.contact.email}`} className="footer-email">
-                  {site.contact.email}
-                  <ArrowUpRight size={15} />
-                </a>
-              </li>
-              {site.contact.socials.map((social) => (
-                <li key={social.url}>
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => handleSocial(event, social.placeholder)}
-                  >
-                    {L(social.label)}
-                    <ArrowUpRight size={15} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="link-btn footer-privacy" onClick={() => setPrivacyOpen(true)}>
-              {t.footer.privacy}
+          <div className="footer__bottom">
+            <p>
+              © {year} PRISM · {L(site.brand.name)} · {t.footer.rights}
+            </p>
+            <p className="footer__lang">{locale === 'zh' ? '中文界面' : 'English UI'} · CSS Glassmorphism · WebGL Shader</p>
+            <button type="button" className="glass-pill footer__top" onClick={goToTop}>
+              <ArrowUp size={15} />
+              <span>{t.footer.backToTop}</span>
             </button>
           </div>
         </div>
 
-        <div className="footer-palette">
-          <div className="palette-head">
-            <span className="palette-title">
-              {t.footer.paletteTitle}
-              <em>{t.footer.paletteEn}</em>
-            </span>
-            <span className="palette-note">{L(site.footer.paletteNote)}</span>
-          </div>
-          <ul className="palette-row">
-            {site.footer.palette.map((color) => (
-              <li key={color.hex}>
-                <span className="palette-chip" style={{ background: color.hex }} aria-hidden="true" />
-                <span className="palette-name">{locale === 'zh' ? color.zh : color.en}</span>
-                <code>{color.hex}</code>
-              </li>
-            ))}
-          </ul>
+        <div className="footer__wordmark" aria-hidden="true">
+          PRISM
         </div>
-
-        <div className="footer-bottom">
-          <p>
-            © {year} {L(site.brand.name)} {site.brand.roman}. {t.footer.rights}
-          </p>
-          <p className="footer-colophon">{L(site.footer.colophon)}</p>
-          <p className="footer-fonts">{site.footer.fonts}</p>
-          <button type="button" className="to-top" onClick={backToTop} aria-label={t.footer.backToTop}>
-            <ArrowUp size={18} />
-            <span>{t.footer.backToTop}</span>
-          </button>
-        </div>
-        <p className="footer-demo">{t.footer.demo}</p>
       </div>
-
-      <div className="footer-wordmark" aria-hidden="true">
-        <span>YANXU</span>
-        <span>砚序</span>
-      </div>
-
-      <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </footer>
   );
 }

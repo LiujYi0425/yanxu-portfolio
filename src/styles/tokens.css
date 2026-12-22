@@ -1,327 +1,245 @@
 /* ==========================================================================
-   砚序 YANXU · Design tokens
-   Eastern editorial palette: rice paper, ink and six mineral pigments.
+   PRISM v2 · Design tokens
+   Luminous glass studio: deep cosmic ground, iridescent light, frosted glass.
+   Three switchable atmospheres (aurora / solstice / abyss) recolour the WebGL
+   mesh gradient, the six accent modules and every glow on the page.
    ========================================================================== */
 
 @font-face {
-  font-family: 'Noto Serif SC';
-  src: url('/fonts/noto-serif-sc-var.woff2') format('woff2');
-  font-weight: 200 900;
+  font-family: 'Noto Sans SC';
+  src: url('/fonts/noto-sans-sc-var.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --font-display: 'Bodoni Moda Variable', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Bodoni Moda Variable', serif;
-  --font-sans: 'Jost Variable', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Sora Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Sora Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Six mineral pigments (fills / decoration) */
-  --vermilion: #c8462c;
-  --azurite: #1f6069;
-  --gamboge: #c8912f;
-  --jade: #2f6b50;
-  --mauve: #975a74;
-  --indigo: #2c4a78;
+  /* Neutral glass palette (dark, luminous) */
+  --bg: #070818;
+  --ink: #f4f6ff;
+  --ink-2: #c6cbe6;
+  --muted: #98a1c4;
+  --faint: #9aa3c6;
+  --line: rgba(255, 255, 255, 0.13);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --glass-tint: 10, 14, 34;
+  --glass-alpha: 0.56;
+  --glass-strong-alpha: 0.76;
+  --glass: rgba(var(--glass-tint), var(--glass-alpha));
+  --glass-strong: rgba(var(--glass-tint), var(--glass-strong-alpha));
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-strong: rgba(255, 255, 255, 0.26);
+  --glass-highlight: rgba(255, 255, 255, 0.28);
+  --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.65);
+  --shadow-lift: 0 38px 90px -36px rgba(0, 0, 0, 0.8);
+  --blur: 22px;
 
-  /* Text-safe inks on paper (light theme defaults) */
-  --vermilion-ink: #9e301c;
-  --azurite-ink: #164f57;
-  --gamboge-ink: #74500f;
-  --jade-ink: #20523b;
-  --mauve-ink: #733d56;
-  --indigo-ink: #223b63;
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 26px;
+  --r-xl: 32px;
+  --r-pill: 999px;
 
-  /* Motion */
+  --gutter: clamp(18px, 4vw, 40px);
+  --max-w: 1280px;
+  --header-h: 72px;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --gutter: clamp(20px, 4.6vw, 68px);
-
-  /* Layout */
-  --header-h: 78px;
-  --max-w: 1480px;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --focus: #a99cff;
 }
 
-/* ---------- Light theme · 宣纸 Rice Paper ---------- */
+/* ---------- Atmosphere palettes ---------- */
 :root,
-[data-theme='light'] {
-  color-scheme: light;
-  --paper: #f2e9d9;
-  --paper-2: #e9dec9;
-  --paper-3: #faf5ea;
-  --paper-deep: #ddd0b8;
-  --ink: #1d1a16;
-  --ink-2: #3b352c;
-  --muted: #655b4c;
-  --faint: #695f50;
-  --ink-ink: #1d1a16;
-  --line: rgba(29, 26, 22, 0.16);
-  --line-strong: rgba(29, 26, 22, 0.34);
-  --card: #f8f2e6;
-  --card-glass: rgba(248, 242, 230, 0.76);
-  --header-glass: rgba(242, 233, 217, 0.93);
-  --shadow-soft: 0 24px 60px -28px rgba(42, 31, 14, 0.32);
-  --shadow-card: 0 30px 70px -34px rgba(42, 31, 14, 0.42);
-  --grain-opacity: 0.3;
-  --grain-blend: multiply;
-  --contact-bg: #1e3558;
-  --contact-fg: #f2e9d9;
-  --on-dark: #f0e7d5;
-  --on-dark-2: #c9bea8;
-  --on-dark-line: rgba(240, 231, 213, 0.16);
-  --focus: #1f6069;
+[data-atmosphere='aurora'] {
+  --g1a: #8b7bff;
+  --g1b: #3ed8ff;
+  --g2a: #3ed8ff;
+  --g2b: #6ef3c5;
+  --g3a: #ff7ac8;
+  --g3b: #ffb86b;
+  --g4a: #ffb86b;
+  --g4b: #ff6b8b;
+  --g5a: #6ef3c5;
+  --g5b: #5aa7ff;
+  --g6a: #6c6cff;
+  --g6b: #ff7ad9;
+  --bg-glow-1: rgba(139, 123, 255, 0.3);
+  --bg-glow-2: rgba(62, 216, 255, 0.22);
 }
 
-/* ---------- Dark theme · 夜墨 Night Ink ---------- */
-[data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #16130f;
-  --paper-2: #1d1914;
-  --paper-3: #221d17;
-  --paper-deep: #2c251c;
-  --ink: #f0e7d6;
-  --ink-2: #d6cbb7;
-  --muted: #a99d89;
-  --faint: #938875;
-  --ink-ink: #f0e7d6;
-  --line: rgba(240, 231, 214, 0.15);
-  --line-strong: rgba(240, 231, 214, 0.32);
-  --card: #1e1a14;
-  --card-glass: rgba(30, 26, 20, 0.74);
-  --header-glass: rgba(22, 19, 15, 0.92);
-  --shadow-soft: 0 26px 60px -24px rgba(0, 0, 0, 0.65);
-  --shadow-card: 0 34px 80px -30px rgba(0, 0, 0, 0.7);
-  --grain-opacity: 0.34;
-  --grain-blend: soft-light;
-  --contact-bg: #15243d;
-  --contact-fg: #f0e7d6;
-  --focus: #e8bd67;
-
-  --vermilion-ink: #f08c73;
-  --azurite-ink: #7cc7ce;
-  --gamboge-ink: #e8bd67;
-  --jade-ink: #8bcbac;
-  --mauve-ink: #dda3ba;
-  --indigo-ink: #a2b9e2;
+[data-atmosphere='solstice'] {
+  --g1a: #ffb347;
+  --g1b: #ff6f61;
+  --g2a: #ffd36e;
+  --g2b: #4fd1c5;
+  --g3a: #ff7e6b;
+  --g3b: #ffd36e;
+  --g4a: #f7a072;
+  --g4b: #e85d75;
+  --g5a: #f6c177;
+  --g5b: #7ed6a5;
+  --g6a: #d96c8a;
+  --g6b: #ffb347;
+  --bg-glow-1: rgba(255, 140, 70, 0.28);
+  --bg-glow-2: rgba(232, 93, 117, 0.22);
 }
 
-/* Permanent dark surfaces brighten their accent inks regardless of theme */
-.section--dark,
-.site-footer,
-.contact,
-.preloader {
-  --vermilion-ink: #f08c73;
-  --azurite-ink: #7cc7ce;
-  --gamboge-ink: #e8bd67;
-  --jade-ink: #8bcbac;
-  --mauve-ink: #dda3ba;
-  --indigo-ink: #a2b9e2;
+[data-atmosphere='abyss'] {
+  --g1a: #38f2c8;
+  --g1b: #3aa8ff;
+  --g2a: #3aa8ff;
+  --g2b: #8b7bff;
+  --g3a: #5ef2b8;
+  --g3b: #d6ff7a;
+  --g4a: #44d7e8;
+  --g4b: #6b8cff;
+  --g5a: #7af0d1;
+  --g5b: #2dbfa0;
+  --g6a: #6accff;
+  --g6b: #9d7bff;
+  --bg-glow-1: rgba(56, 242, 200, 0.26);
+  --bg-glow-2: rgba(58, 168, 255, 0.24);
 }
 
-[data-theme='dark'] .hero-line.is-accent,
-[data-theme='dark'] .plate-quote {
-  --vermilion: #e87055;
+/* ---------- Accent modules (6 per atmosphere) ---------- */
+.accent-a1 {
+  --ca: var(--g1a);
+  --cb: var(--g1b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+}
+.accent-a2 {
+  --ca: var(--g2a);
+  --cb: var(--g2b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+}
+.accent-a3 {
+  --ca: var(--g3a);
+  --cb: var(--g3b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+}
+.accent-a4 {
+  --ca: var(--g4a);
+  --cb: var(--g4b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+}
+.accent-a5 {
+  --ca: var(--g5a);
+  --cb: var(--g5b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+}
+.accent-a6 {
+  --ca: var(--g6a);
+  --cb: var(--g6b);
+  --cg: linear-gradient(135deg, var(--ca), var(--cb));
+  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
+  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
 }
 
-/* ---------- Colour-bearing scope classes ---------- */
-.c-ink {
-  --c: var(--ink);
-  --c-ink: var(--ink-ink);
-  --on-c: var(--paper);
+/* Atmosphere swatch dots (fixed colours per mode) */
+.atmo-option--aurora i {
+  background: linear-gradient(135deg, #8b7bff, #3ed8ff);
 }
-.c-vermilion {
-  --c: var(--vermilion);
-  --c-ink: var(--vermilion-ink);
-  --on-c: #fffaf0;
+.atmo-option--solstice i {
+  background: linear-gradient(135deg, #ffb347, #ff6f61);
 }
-.c-azurite {
-  --c: var(--azurite);
-  --c-ink: var(--azurite-ink);
-  --on-c: #f8f2e4;
-}
-.c-gamboge {
-  --c: var(--gamboge);
-  --c-ink: var(--gamboge-ink);
-  --on-c: #1d1a16;
-}
-.c-jade {
-  --c: var(--jade);
-  --c-ink: var(--jade-ink);
-  --on-c: #f6f1e3;
-}
-.c-mauve {
-  --c: var(--mauve);
-  --c-ink: var(--mauve-ink);
-  --on-c: #fff6ee;
-}
-.c-indigo {
-  --c: var(--indigo);
-  --c-ink: var(--indigo-ink);
-  --on-c: #f6f1e3;
+.atmo-option--abyss i {
+  background: linear-gradient(135deg, #38f2c8, #3aa8ff);
 }
 
 /* ---------- Keyframes ---------- */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes panelIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(26px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes dialogIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes menuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
-
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
   }
 }
-
-@keyframes marqueeMove {
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
-
-@keyframes floatChip {
+@keyframes floatY {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
   }
 }
-
-@keyframes drawStroke {
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.4deg);
+  }
+}
+@keyframes orbSpin {
   to {
-    stroke-dashoffset: 0;
+    transform: rotate(360deg);
   }
 }
-
-@keyframes sealBg {
+@keyframes modalIn {
   from {
     opacity: 0;
-    transform: scale(0.86);
-    transform-origin: center;
+    transform: translateY(20px) scale(0.975);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
-@keyframes sealPop {
-  0% {
-    opacity: 0;
-    transform: rotate(-14deg) scale(1.35);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(-3deg) scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(-4deg) scale(1);
-  }
-}
-
-@keyframes meterGrow {
+@keyframes riseIn {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translateY(24px);
   }
   to {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: none;
   }
 }
-
-@keyframes scrollLine {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
+@keyframes sheenSweep {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
   }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+  to {
+    transform: translateX(130%) skewX(-18deg);
   }
 }

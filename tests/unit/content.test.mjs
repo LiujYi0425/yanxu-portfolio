@@ -7,8 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const publicFile = (urlPath) => path.join(ROOT, 'public', urlPath.replace(/^\//, ''));
-const COLORS = ['vermilion', 'azurite', 'gamboge', 'jade', 'mauve', 'indigo', 'ink'];
-const CHROMATIC = COLORS.filter((c) => c !== 'ink');
+const ACCENTS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'];
 
 const site = read('src/content/site.json');
 const works = read('src/content/works.json');
@@ -20,158 +19,189 @@ const ui = read('src/content/ui.json');
 function assertLocalized(value, label) {
   assert.ok(value && typeof value === 'object', `${label} must be an object`);
   for (const locale of ['zh', 'en']) {
-    assert.ok(
-      typeof value[locale] === 'string' && value[locale].trim().length > 0,
-      `${label}.${locale} must be a non-empty string`,
-    );
+    assert.ok(typeof value[locale] === 'string' && value[locale].trim().length > 0, `${label}.${locale} must be non-empty`);
+  }
+}
+
+function assertPlaceholder(value, label) {
+  assertLocalized(value, label);
+  for (const locale of ['zh', 'en']) {
+    assert.ok(/[[\]【】]|YYYY|example/.test(value[locale]), `${label}.${locale} should be an obvious placeholder: ${value[locale]}`);
   }
 }
 
 function svgViewBox(relPath) {
   const file = publicFile(relPath);
   assert.ok(existsSync(file), `missing public asset: ${relPath}`);
-  const head = readFileSync(file, 'utf8').slice(0, 400);
+  const head = readFileSync(file, 'utf8').slice(0, 500);
   const match = head.match(/viewBox="([^"]+)"/);
   assert.ok(match, `${relPath} has no viewBox`);
   return match[1];
 }
 
-/**
- * SVG sources are checked for an exact viewBox; raster replacements (PNG/JPG/WebP)
- * are accepted as long as the file exists and is non-trivial — keep them at the
- * documented aspect ratio when replacing artwork.
- */
-function assertImageAspect(relPath, expectedViewBox) {
+function assertSvgArt(relPath, viewBox) {
   const file = publicFile(relPath);
   assert.ok(existsSync(file), `missing public asset: ${relPath}`);
-  assert.ok(statSync(file).size > 2000, `${relPath} looks empty`);
-  if (relPath.toLowerCase().endsWith('.svg')) {
-    assert.equal(svgViewBox(relPath), expectedViewBox, `${relPath} should use viewBox ${expectedViewBox}`);
-  }
+  assert.ok(statSync(file).size > 1000, `${relPath} looks empty`);
+  assert.equal(svgViewBox(relPath), viewBox, `${relPath} should use viewBox ${viewBox}`);
+  const body = readFileSync(file, 'utf8');
+  assert.ok(!/<image\b/i.test(body), `${relPath} should not embed raster/AI images`);
 }
 
-test('site: brand, navigation and six-pigment palette', () => {
-  assertLocalized(site.brand.name, 'brand.name');
-  assertLocalized(site.brand.role, 'brand.role');
-  assert.equal(site.nav.length, 7, 'expected seven chapters');
-  const ids = site.nav.map((item) => item.id);
-  assert.deepEqual(ids, ['cover', 'preface', 'works', 'honors', 'vitae', 'archive', 'contact']);
-  const navColors = new Set(site.nav.map((item) => item.color));
-  for (const color of CHROMATIC) assert.ok(navColors.has(color), `nav should use ${color}`);
-  assert.equal(site.hero.title.length, 2);
-  assert.equal(site.marquee.length, 6);
+test('site: PRISM template, seven visible chapters and placeholder copy', () => {
+  assert.equal(site.brand.mark, 'PRISM');
+  assertPlaceholder(site.brand.name, 'brand.name');
+  assertPlaceholder(site.hero.titleName, 'hero.titleName');
+  assertPlaceholder(site.hero.kicker, 'hero.kicker');
+  assertPlaceholder(site.hero.lead, 'hero.lead');
+  assert.deepEqual(site.nav.map((n) => n.id), ['home', 'work', 'honors', 'about', 'journey', 'vault', 'contact']);
+  for (const item of site.nav) {
+    assert.ok(item.zh.trim() && item.en.trim());
+  }
+  assert.equal(site.ticker.length, 6);
+  for (const item of site.ticker) assertPlaceholder(item, 'ticker item');
+  assert.equal(site.hero.floatingTags.length, 3);
+  assert.equal(site.hero.statusChip.zh, '[ 状态占位 ]');
+  assert.equal(site.about.skills.length, 6);
+  const skillIds = site.about.skills.map((skill) => skill.id);
+  assert.equal(new Set(skillIds).size, 6);
+  assert.deepEqual(site.about.skills.map((skill) => skill.accent), ACCENTS);
+  for (const skill of site.about.skills) {
+    assertPlaceholder(skill.title, `${skill.id}.title`);
+    assertPlaceholder(skill.desc, `${skill.id}.desc`);
+    assert.ok(skill.tags.length >= 2);
+  }
+  assert.equal(site.about.paragraphs.length, 2);
+  assertPlaceholder(site.about.paragraphs[0], 'about paragraph');
+  assertSvgArt(site.about.avatar, '0 0 700 700');
   assert.equal(site.contact.topics.length, 4);
+  assert.deepEqual(site.contact.topics.map((t) => t.id), ['work', 'project', 'hello', 'press']);
   assert.match(site.contact.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
-  assert.ok(site.footer.palette.length >= 6, 'palette needs at least six pigments');
-  assert.equal(new Set(site.footer.palette.map((c) => c.hex)).size, site.footer.palette.length);
-  for (const chip of site.footer.palette) assert.match(chip.hex, /^#[0-9a-fA-F]{6}$/);
-  assert.ok(site.hero.chips.length >= 3);
-  for (const stat of site.hero.stats) assertLocalized(stat.label, 'hero.stat.label');
+  assert.match(site.contact.email, /example\.com$/);
+  assert.ok(site.contact.socials.length >= 3);
+  for (const social of site.contact.socials) {
+    assert.equal(social.placeholder, true, 'demo social links must be flagged placeholder');
+    assert.match(social.url, /^https:\/\/example\.com\//);
+  }
+  assertPlaceholder(site.footer.statement, 'footer.statement');
 });
 
-test('works: bilingual cases, 4:3 covers and valid links', () => {
-  assert.ok(works.items.length >= 4, 'expected at least four case studies');
+test('works: six placeholder case studies with unique accents, effects and 4:3 art', () => {
+  assert.equal(works.items.length, 6);
+  assert.deepEqual(works.categories.map((c) => c.id), ['all', 'product', 'web', 'brand', 'motion']);
   const ids = works.items.map((item) => item.id);
-  assert.equal(new Set(ids).size, ids.length, 'work ids must be unique');
-  const categoryIds = works.categories.map((c) => c.id);
-  assert.equal(categoryIds[0], 'all');
-
+  assert.equal(new Set(ids).size, 6);
+  assert.deepEqual(
+    [...new Set(works.items.map((item) => item.accent))].sort(),
+    ACCENTS,
+    'six works should showcase each accent module',
+  );
+  assert.deepEqual(
+    [...new Set(works.items.map((item) => item.effect))].sort(),
+    ['flow', 'lens', 'magnet', 'prism', 'sheen', 'tilt'],
+    'each work card should carry its own interaction effect',
+  );
   for (const work of works.items) {
-    assert.ok(COLORS.includes(work.color), `${work.id}: invalid colour`);
-    assert.ok(categoryIds.includes(work.category), `${work.id}: unknown category`);
+    assert.ok(works.categories.some((category) => category.id === work.category && category.id !== 'all'));
     assert.ok(['wide', 'narrow'].includes(work.span));
     assert.match(work.index, /^\d{2}$/);
-    assert.match(work.year, /^\d{4}$/);
-    for (const key of ['title', 'subtitle', 'summary', 'coverAlt', 'role', 'timeline', 'challenge', 'approach', 'outcome']) {
-      assertLocalized(work[key], `${work.id}.${key}`);
+    for (const key of ['title', 'subtitle', 'summary', 'coverAlt', 'role', 'challenge', 'approach', 'outcome']) {
+      assertPlaceholder(work[key], `${work.id}.${key}`);
     }
-    assert.ok(Array.isArray(work.tags) && work.tags.length >= 3, `${work.id}: tags`);
-    assert.ok(work.metrics.length >= 2, `${work.id}: metrics`);
+    assert.equal(work.timeline.zh, '[ 起止时间 · 周期 ]');
+    assert.equal(work.year, '[ YYYY ]');
+    assert.ok(work.tags.length >= 3);
+    assert.equal(work.metrics.length, 2);
     for (const metric of work.metrics) {
-      assert.ok(metric.value.trim().length > 0);
-      assertLocalized(metric.label, `${work.id}.metric.label`);
+      assert.equal(metric.value, '[ 数据 ]');
+      assertPlaceholder(metric.label, `${work.id}.metric.label`);
     }
-    assertImageAspect(work.cover, '0 0 1200 900');
+    assertSvgArt(work.cover, '0 0 1200 900');
+    assert.ok(work.links.length >= 1);
     for (const link of work.links) {
-      assertLocalized(link.label, `${work.id}.link.label`);
-      assert.match(link.url, /^https:\/\//, `${work.id}: links must be https`);
-      assert.equal(link.placeholder, true, 'demo links must be flagged placeholder');
+      assert.match(link.url, /^https:\/\/example\.com\//);
+      assert.equal(link.placeholder, true);
     }
   }
-  if (works.items.length > 1) {
-    assert.ok(works.items.some((w) => w.span === 'wide'));
-    assert.ok(works.items.some((w) => w.span === 'narrow'));
-  }
+  assert.ok(works.items.some((w) => w.span === 'wide'));
+  assert.ok(works.items.some((w) => w.span === 'narrow'));
 });
 
-test('achievements: featured honor and bilingual ledger entries', () => {
-  assertLocalized(achievements.featured.title, 'featured.title');
-  assertLocalized(achievements.featured.desc, 'featured.desc');
-  assert.ok(achievements.featured.tags.length >= 2);
-  assert.ok(achievements.items.length >= 1, 'expected at least one honor');
+test('achievements: featured honor plus eight fully-visible ledger placeholders', () => {
+  assert.equal(achievements.featured.accent, 'a1');
+  assertPlaceholder(achievements.featured.badge, 'featured.badge');
+  assertPlaceholder(achievements.featured.title, 'featured.title');
+  assertPlaceholder(achievements.featured.desc, 'featured.desc');
+  assert.equal(achievements.featured.year, '[ YYYY ]');
+  assert.equal(achievements.items.length, 8);
   const ids = new Set();
+  const counts = { award: 0, milestone: 0, published: 0 };
   for (const item of achievements.items) {
-    assert.ok(!ids.has(item.id), `duplicate honor id ${item.id}`);
+    assert.ok(!ids.has(item.id));
     ids.add(item.id);
-    assert.match(item.year, /^\d{4}$/);
-    assert.ok(['award', 'milestone', 'published'].includes(item.type));
-    assert.ok(COLORS.includes(item.color));
-    for (const key of ['title', 'org', 'project', 'note']) assertLocalized(item[key], `${item.id}.${key}`);
+    assert.ok(ACCENTS.includes(item.accent));
+    counts[item.type] += 1;
+    assert.equal(item.year, '[ YYYY ]');
+    for (const key of ['title', 'org', 'project', 'note']) assertPlaceholder(item[key], `${item.id}.${key}`);
   }
+  assert.deepEqual(counts, { award: 4, milestone: 2, published: 2 });
+  for (const item of achievements.items) assertPlaceholder(item.note, `${item.id}.note`);
 });
 
-test('resume: bilingual experience, education and toolkit', () => {
-  assertLocalized(resume.summary, 'resume.summary');
-  assert.ok(resume.experiences.length >= 4);
+test('resume: placeholder experience, education and toolkit that print as a CV', () => {
+  assertPlaceholder(resume.summary, 'resume.summary');
+  assert.equal(resume.experiences.length, 4);
+  assert.deepEqual(resume.experiences.map((exp) => exp.accent), ['a1', 'a2', 'a3', 'a4']);
   for (const exp of resume.experiences) {
-    assert.ok(COLORS.includes(exp.color));
-    for (const key of ['role', 'org', 'location', 'desc']) assertLocalized(exp[key], `exp.${key}`);
+    assert.equal(exp.period, '[ 起止时间 ]');
+    for (const key of ['role', 'org', 'location', 'desc']) assertPlaceholder(exp[key], `exp.${key}`);
     assert.ok(exp.points.length >= 2);
-    exp.points.forEach((point, i) => assertLocalized(point, `exp.point.${i}`));
+    exp.points.forEach((point, i) => assertPlaceholder(point, `exp.point.${i}`));
     assert.ok(exp.tags.length >= 2);
   }
-  assert.ok(resume.education.length >= 2);
+  assert.equal(resume.education.length, 2);
   for (const edu of resume.education) {
-    for (const key of ['title', 'org', 'note']) assertLocalized(edu[key], `edu.${key}`);
+    for (const key of ['title', 'org', 'note']) assertPlaceholder(edu[key], `edu.${key}`);
   }
-  assert.ok(resume.toolkit.length >= 3);
+  assert.equal(resume.toolkit.length, 4);
   for (const group of resume.toolkit) {
-    assertLocalized(group.group, 'toolkit.group');
+    assertPlaceholder(group.group, 'toolkit.group');
     assert.ok(group.items.length >= 3);
   }
 });
 
-test('archive: categories, files, media and aspect ratios', () => {
+test('archive: three visible asset categories with correct aspect ratios and local files', () => {
   assert.equal(assets.categories.length, 3);
   assert.deepEqual(assets.categories.map((c) => c.id), ['images', 'motion', 'ip']);
-  const expectedRatio = { images: '4 / 5', motion: '16 / 9', ip: '1 / 1' };
-  const expectedViewBox = { images: '0 0 800 1000', motion: '0 0 1280 720', ip: '0 0 800 800' };
+  const expected = {
+    images: { count: 4, ratio: '4 / 5', viewBox: '0 0 800 1000', kind: 'image' },
+    motion: { count: 2, ratio: '16 / 9', viewBox: '0 0 1280 720', kind: 'video' },
+    ip: { count: 2, ratio: '1 / 1', viewBox: '0 0 800 800', kind: 'ip' },
+  };
   const allIds = new Set();
-
   for (const category of assets.categories) {
-    assert.ok(category.items.length >= 1, `${category.id} needs at least one asset`);
-    assert.equal(category.ratio, expectedRatio[category.id]);
-    assert.ok(COLORS.includes(category.color));
+    const spec = expected[category.id];
+    assert.equal(category.items.length, spec.count, `${category.id} placeholder count`);
+    assert.equal(category.ratio, spec.ratio);
+    assert.ok(ACCENTS.includes(category.accent));
     assertLocalized(category.title, `${category.id}.title`);
-    assertLocalized(category.subtitle, `${category.id}.subtitle`);
-
+    assertPlaceholder(category.subtitle, `${category.id}.subtitle`);
     for (const item of category.items) {
-      assert.ok(!allIds.has(item.id), `duplicate asset id ${item.id}`);
+      assert.ok(!allIds.has(item.id));
       allIds.add(item.id);
-      assertLocalized(item.title, `${item.id}.title`);
-      assertLocalized(item.note, `${item.id}.note`);
-      assertLocalized(item.medium, `${item.id}.medium`);
+      assert.equal(item.kind, spec.kind);
+      assertPlaceholder(item.title, `${item.id}.title`);
+      assertPlaceholder(item.alt, `${item.id}.alt`);
+      assertPlaceholder(item.note, `${item.id}.note`);
+      assert.equal(item.year, '[ YYYY ]');
       assert.ok(item.tags.length >= 2);
-
-      if (category.id === 'motion') {
-        assert.equal(item.kind, 'video');
-        assertImageAspect(item.poster, expectedViewBox.motion);
-        assert.ok(existsSync(publicFile(item.src)), `${item.id}: missing video file`);
+      if (item.kind === 'video') {
+        assertSvgArt(item.poster, spec.viewBox);
+        assert.ok(existsSync(publicFile(item.src)), `${item.id}: missing video`);
         assert.ok(statSync(publicFile(item.src)).size > 20_000, `${item.id}: video too small`);
         assert.match(item.duration, /^\d{2}:\d{2}$/);
       } else {
-        assert.equal(item.kind, category.id === 'images' ? 'image' : 'ip');
-        assertImageAspect(item.src, expectedViewBox[category.id]);
+        assertSvgArt(item.src, spec.viewBox);
         if (item.kind === 'ip') {
           assert.equal(item.palette.length, 4);
           for (const hex of item.palette) assert.match(hex, /^#[0-9a-fA-F]{6}$/);
@@ -208,30 +238,34 @@ test('ui dictionary: zh/en key parity and non-empty strings', () => {
   }
   assert.equal(ui.zh.privacy.body.length, 4);
   assert.equal(ui.en.privacy.body.length, 4);
+  assert.ok(ui.zh.cookie.text.includes('Cookie'));
 });
 
-test('public assets: icons, og cover, manifest, sitemap, font', () => {
+test('public assets: PRISM icons, OG, manifest, sitemap and Sans subset', () => {
   assert.ok(existsSync(publicFile('/favicon.svg')));
   assert.ok(statSync(publicFile('/og-cover.png')).size > 10_000);
+  assertSvgArt('/og-cover.svg', '0 0 1200 630');
   for (const icon of ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']) {
     assert.ok(existsSync(publicFile(icon)), `missing ${icon}`);
   }
   const manifest = read('public/site.webmanifest');
-  assert.equal(manifest.short_name, '砚序');
+  assert.equal(manifest.short_name, 'PRISM');
   assert.ok(manifest.icons.length >= 2);
-  assert.match(readFileSync(publicFile('/robots.txt'), 'utf8'), /Sitemap:/);
-  assert.match(readFileSync(publicFile('/sitemap.xml'), 'utf8'), /<urlset/);
-  assert.ok(statSync(publicFile('/fonts/noto-serif-sc-var.woff2')).size > 100_000);
-  assertImageAspect('/art/preface-plate.svg', '0 0 900 1200');
+  assert.match(readFileSync(publicFile('/robots.txt'), 'utf8'), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
+  assert.match(readFileSync(publicFile('/sitemap.xml'), 'utf8'), /<loc>https:\/\/example\.com\/<\/loc>/);
+  assert.ok(statSync(publicFile('/fonts/noto-sans-sc-var.woff2')).size > 100_000);
+  assert.ok(!existsSync(publicFile('/fonts/noto-serif-sc-var.woff2')), 'old serif subset should be removed');
 });
 
-test('content only references local assets (no CDN image dependencies)', () => {
+test('all artwork is original local SVG and content references stay local', () => {
   const refs = [
     ...works.items.map((w) => w.cover),
     ...assets.categories.flatMap((c) => c.items.flatMap((i) => [i.src, i.poster].filter(Boolean))),
-    site.preface.plate.src,
+    site.about.avatar,
   ];
   for (const ref of refs) {
     assert.ok(ref.startsWith('/'), `${ref} should be a root-relative local asset`);
+    assert.ok(!/^https?:/i.test(ref));
+    assert.ok(existsSync(publicFile(ref)), `missing ${ref}`);
   }
 });

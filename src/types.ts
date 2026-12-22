@@ -1,57 +1,41 @@
 import uiJson from './content/ui.json';
 
 export type Locale = 'zh' | 'en';
+export type Atmosphere = 'aurora' | 'solstice' | 'abyss';
+export type AccentKey = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
+export type WorkEffect = 'tilt' | 'sheen' | 'magnet' | 'prism' | 'flow' | 'lens';
 
 export interface Localized {
   zh: string;
   en: string;
 }
 
-export type ColorKey =
-  | 'ink'
-  | 'vermilion'
-  | 'azurite'
-  | 'gamboge'
-  | 'jade'
-  | 'mauve'
-  | 'indigo';
-
 /* ---------- site.json ---------- */
 
 export interface NavItem {
   id: string;
-  num: string;
-  color: ColorKey;
   zh: string;
   en: string;
 }
 
-export interface Stat {
-  value: string;
-  unit: Localized;
-  label: Localized;
-}
-
-export interface PracticeItem {
-  key: string;
-  glyph: string;
-  color: ColorKey;
-  name: Localized;
+export interface Skill {
+  id: string;
+  index: string;
+  accent: AccentKey;
   title: Localized;
+  kicker: Localized;
   desc: Localized;
-  level: number;
-  tools: string[];
+  tags: string[];
 }
 
 export interface SiteData {
   brand: {
+    mark: string;
     name: Localized;
-    roman: string;
     role: Localized;
-    issue: Localized;
+    status: Localized;
     location: Localized;
     timezone: string;
-    coordinates: string;
   };
   seo: {
     title: Localized;
@@ -60,36 +44,33 @@ export interface SiteData {
   nav: NavItem[];
   hero: {
     kicker: Localized;
-    title: Array<{ zh: string; en: string; accent: boolean }>;
+    titleName: Localized;
+    titleTagline: Localized;
     lead: Localized;
-    availability: Localized;
-    moonCaption: Localized;
-    chips: Array<{ zh: string; en: string; hex: string }>;
-    stats: Stat[];
+    primaryCta: Localized;
+    overviewCta: Localized;
+    deckHint: Localized;
+    statusChip: Localized;
+    floatingTags: Localized[];
   };
-  marquee: Localized[];
-  preface: {
-    headline: Localized;
+  ticker: Localized[];
+  about: {
+    eyebrow: Localized;
+    title: Localized;
     lead: Localized;
-    body: Localized[];
-    plate: {
-      src: string;
-      alt: Localized;
-      caption: Localized;
-      quote: Localized;
-    };
-    practice: {
-      title: Localized;
-      intro: Localized;
-      items: PracticeItem[];
-      expandingLabel: Localized;
-      expanding: Localized[];
-    };
+    paragraphs: Localized[];
+    avatar: string;
+    avatarAlt: Localized;
+    quote: Localized;
+    facts: Array<{ value: string; label: Localized }>;
+    expandingLabel: Localized;
+    expanding: Localized[];
+    skills: Skill[];
   };
   contact: {
-    kicker: Localized;
+    eyebrow: Localized;
     title: Localized;
-    body: Localized;
+    lead: Localized;
     email: string;
     responseTime: Localized;
     topics: Array<{ id: string; zh: string; en: string }>;
@@ -97,10 +78,7 @@ export interface SiteData {
   };
   footer: {
     statement: Localized;
-    paletteNote: Localized;
-    palette: Array<{ zh: string; en: string; hex: string }>;
     colophon: Localized;
-    fonts: string;
   };
 }
 
@@ -121,7 +99,8 @@ export interface WorkMetric {
 export interface Work {
   id: string;
   index: string;
-  color: ColorKey;
+  accent: AccentKey;
+  effect: WorkEffect;
   category: string;
   year: string;
   span: 'wide' | 'narrow';
@@ -141,7 +120,8 @@ export interface Work {
 }
 
 export interface WorksData {
-  categories: Array<{ id: string; zh: string; en: string; color: ColorKey }>;
+  intro: Localized;
+  categories: Array<{ id: string; zh: string; en: string }>;
   items: Work[];
 }
 
@@ -153,7 +133,7 @@ export interface HonorItem {
   id: string;
   year: string;
   type: HonorType;
-  color: ColorKey;
+  accent: AccentKey;
   title: Localized;
   org: Localized;
   project: Localized;
@@ -161,10 +141,11 @@ export interface HonorItem {
 }
 
 export interface AchievementsData {
+  intro: Localized;
   featured: {
     year: string;
-    color: ColorKey;
-    seal: string;
+    accent: AccentKey;
+    badge: Localized;
     title: Localized;
     org: Localized;
     desc: Localized;
@@ -177,7 +158,7 @@ export interface AchievementsData {
 
 export interface ResumeExperience {
   period: string;
-  color: ColorKey;
+  accent: AccentKey;
   role: Localized;
   org: Localized;
   location: Localized;
@@ -188,17 +169,18 @@ export interface ResumeExperience {
 
 export interface ResumeEducation {
   period: string;
-  color: ColorKey;
+  accent: AccentKey;
   title: Localized;
   org: Localized;
   note: Localized;
 }
 
 export interface ResumeData {
+  intro: Localized;
   summary: Localized;
   experiences: ResumeExperience[];
   education: ResumeEducation[];
-  toolkit: Array<{ group: Localized; color: ColorKey; items: string[] }>;
+  toolkit: Array<{ group: Localized; accent: AccentKey; items: string[] }>;
 }
 
 /* ---------- assets.json ---------- */
@@ -209,7 +191,7 @@ export interface ArchiveAsset {
   id: string;
   kind: AssetKind;
   title: Localized;
-  alt?: Localized;
+  alt: Localized;
   src: string;
   poster?: string;
   year: string;
@@ -223,8 +205,8 @@ export interface ArchiveAsset {
 
 export interface AssetCategory {
   id: string;
-  glyph: string;
-  color: ColorKey;
+  index: string;
+  accent: AccentKey;
   title: Localized;
   subtitle: Localized;
   ratio: string;

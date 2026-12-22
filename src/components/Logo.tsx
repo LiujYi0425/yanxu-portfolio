@@ -1,26 +1,21 @@
 import { useI18n } from '../lib/i18n';
 
-interface SealProps {
-  size?: number;
-  className?: string;
-}
-
-/** The studio seal: an inkstone-square holding a monogram “Y” and a sun dot. */
-export function SealMark({ size = 40, className }: SealProps) {
+export function PrismMark({ size = 38, className = '' }: { size?: number; className?: string }) {
   return (
     <svg
-      className={`seal-mark ${className ?? ''}`}
+      className={`prism-mark ${className}`}
       width={size}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox="0 0 56 56"
       aria-hidden="true"
       focusable="false"
     >
-      <rect className="seal-bg" x="2" y="2" width="60" height="60" rx="14" />
-      <rect className="seal-frame" x="8" y="8" width="48" height="48" rx="9" />
-      <path className="seal-y" d="M21 19.5 32 33l11-13.5" />
-      <path className="seal-y seal-y2" d="M32 33v13" />
-      <circle className="seal-dot" cx="45.5" cy="44.5" r="4.2" />
+      <rect className="prism-mark__tile" x="2" y="2" width="52" height="52" rx="17" />
+      <path className="prism-mark__orbit" d="M28 8.5c10.8 0 19.5 8.7 19.5 19.5S38.8 47.5 28 47.5 8.5 38.8 8.5 28 17.2 8.5 28 8.5Z" />
+      <path className="prism-mark__prism" d="M28 14.5 41 28 28 41.5 15 28Z" />
+      <path className="prism-mark__beam" d="M28 14.5 28 28 41 28" />
+      <circle className="prism-mark__core" cx="28" cy="28" r="3.6" />
+      <circle className="prism-mark__spark" cx="43" cy="14" r="2.2" />
     </svg>
   );
 }
@@ -28,12 +23,12 @@ export function SealMark({ size = 40, className }: SealProps) {
 export function Logo({ compact = false }: { compact?: boolean }) {
   const { L } = useI18n();
   return (
-    <span className="brand-lockup">
-      <SealMark size={compact ? 34 : 42} />
+    <span className="logo" aria-label={`${L({ zh: 'PRISM', en: 'PRISM' })} — ${L({ zh: '个人作品集', en: 'Portfolio' })}`}>
+      <PrismMark size={compact ? 32 : 38} />
       {!compact && (
-        <span className="brand-word">
-          <strong>{L({ zh: '砚序', en: 'YANXU' })}</strong>
-          <small>YANXU · ATELIER</small>
+        <span className="logo__text">
+          <span className="logo__word">PRISM</span>
+          <span className="logo__sub">PORTFOLIO</span>
         </span>
       )}
     </span>
