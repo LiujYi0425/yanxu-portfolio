@@ -35,7 +35,7 @@ function readInitialLocale(): Locale {
   } catch {
     /* storage can be unavailable in private mode */
   }
-  return 'zh';
+  return 'en';
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

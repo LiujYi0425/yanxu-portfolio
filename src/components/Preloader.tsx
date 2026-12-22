@@ -1,13 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../lib/i18n';
 import { usePrefersReducedMotion } from '../lib/hooks';
 import { ArrowRight } from './Icons';
 import { PrismMark } from './Logo';
 
-/**
- * v2 intro: a glass lens iris. A prism orb and ring load, then the whole glass sheet closes
- * into its centre like a camera aperture, revealing the lit page underneath.
- */
+/** Light intro: a paper sheet blooms with pastel pigment, then parts to reveal the page. */
 export function Preloader({ onDone }: { onDone: () => void }) {
   const { t } = useI18n();
   const reduced = usePrefersReducedMotion();
@@ -32,7 +29,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     }
     window.setTimeout(
       () => onDoneRef.current(),
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 620,
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520,
     );
   }, []);
 
@@ -47,7 +44,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     } catch {
       /* ignore */
     }
-    const duration = visited ? 500 : 1500;
+    const duration = visited ? 450 : 1250;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -67,53 +64,33 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       aria-live="polite"
       aria-label={`${t.loader.loading} ${count}%`}
     >
-      <div className="preloader__scene">
-        <div className="preloader__aurora" aria-hidden="true">
-          <span style={{ '--o': 0 } as CSSProperties} />
-          <span style={{ '--o': 1 } as CSSProperties} />
-          <span style={{ '--o': 2 } as CSSProperties} />
+      <div className="preloader__paper" aria-hidden="true" />
+      <div className="preloader__bloom" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="preloader__inner">
+        <div className="preloader__mark">
+          <PrismMark size={76} />
         </div>
-
-        <div className="preloader__top">
-          <span className="preloader__brand">PRISM · 2026</span>
-          <button type="button" className="preloader__skip glass-pill" onClick={finish}>
-            <span>{t.loader.skip}</span>
-            <ArrowRight size={14} />
-          </button>
+        <span className="preloader__word">PRISM</span>
+        <p className="preloader__note">{t.loader.note}</p>
+        <div className="preloader__bar" aria-hidden="true">
+          <span style={{ transform: `scaleX(${count / 100})` }} />
         </div>
-
-        <div className="preloader__center">
-          <div className="preloader__lens">
-            <span className="preloader__ring preloader__ring--a" aria-hidden="true" />
-            <span className="preloader__ring preloader__ring--b" aria-hidden="true" />
-            <span className="preloader__orb" aria-hidden="true" />
-            <div className="preloader__mark">
-              <PrismMark size={92} />
-            </div>
-          </div>
-          <div className="preloader__word">
-            <span>PRISM</span>
-            <small>FLUID LIGHT · GLASS PORTFOLIO</small>
-          </div>
-          <p className="preloader__note">{t.loader.note}</p>
-        </div>
-
-        <div className="preloader__bottom">
-          <div className="preloader__bar" aria-hidden="true">
-            <span style={{ transform: `scaleX(${count / 100})` }} />
-          </div>
-          <div className="preloader__meta">
-            <span className="preloader__state">
-              <i className="pulse-dot" aria-hidden="true" />
-              {count >= 100 ? t.loader.ready : t.loader.loading}
-            </span>
-            <span className="preloader__count" aria-hidden="true">
-              {String(count).padStart(3, '0')}
-              <small>%</small>
-            </span>
-          </div>
+        <div className="preloader__meta">
+          <span>
+            <i className="pulse-dot" aria-hidden="true" />
+            {count >= 100 ? t.loader.ready : t.loader.loading}
+          </span>
+          <span>{String(count).padStart(3, '0')}%</span>
         </div>
       </div>
+      <button type="button" className="preloader__skip glass-pill" onClick={finish}>
+        <span>{t.loader.skip}</span>
+        <ArrowRight size={14} />
+      </button>
     </div>
   );
 }

@@ -1,10 +1,4 @@
-/* ==========================================================================
-   PRISM v2 · Design tokens
-   Luminous glass studio: deep cosmic ground, iridescent light, frosted glass.
-   Three switchable atmospheres (aurora / solstice / abyss) recolour the WebGL
-   mesh gradient, the six accent modules and every glow on the page.
-   ========================================================================== */
-
+/* PRISM v3 tokens · light matte pastel moods (oat / porcelain / clay) */
 @font-face {
   font-family: 'Noto Sans SC';
   src: url('/fonts/noto-sans-sc-var.woff2') format('woff2');
@@ -12,234 +6,233 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Noto Serif SC Accent';
+  src: url('/fonts/noto-serif-sc-accents.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --font-display: 'Sora Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-body: 'Sora Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif SC Accent', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-zh-accent: 'Noto Serif SC Accent', 'Noto Sans SC', 'Songti SC', serif;
 
-  /* Neutral glass palette (dark, luminous) */
-  --bg: #070818;
-  --ink: #f4f6ff;
-  --ink-2: #c6cbe6;
-  --muted: #98a1c4;
-  --faint: #9aa3c6;
-  --line: rgba(255, 255, 255, 0.13);
-  --line-strong: rgba(255, 255, 255, 0.26);
-  --glass-tint: 10, 14, 34;
-  --glass-alpha: 0.56;
-  --glass-strong-alpha: 0.76;
-  --glass: rgba(var(--glass-tint), var(--glass-alpha));
-  --glass-strong: rgba(var(--glass-tint), var(--glass-strong-alpha));
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-border-strong: rgba(255, 255, 255, 0.26);
-  --glass-highlight: rgba(255, 255, 255, 0.28);
-  --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.65);
-  --shadow-lift: 0 38px 90px -36px rgba(0, 0, 0, 0.8);
-  --blur: 22px;
+  --line: rgba(44, 41, 37, 0.11);
+  --line-strong: rgba(44, 41, 37, 0.22);
+  --glass: rgba(var(--tint), var(--glass-alpha));
+  --glass-strong: rgba(var(--tint), var(--glass-strong-alpha));
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(44, 41, 37, 0.1);
+  --glass-alpha: 0.62;
+  --glass-strong-alpha: 0.8;
+  --shadow-soft: 0 18px 44px -24px rgba(58, 46, 34, 0.28), 0 2px 6px rgba(58, 46, 34, 0.05);
+  --shadow-lift: 0 30px 64px -28px rgba(58, 46, 34, 0.34), 0 4px 12px rgba(58, 46, 34, 0.07);
+  --blur: 20px;
 
   --r-xs: 10px;
   --r-sm: 14px;
   --r-md: 20px;
   --r-lg: 26px;
-  --r-xl: 32px;
+  --r-xl: 34px;
   --r-pill: 999px;
 
   --gutter: clamp(18px, 4vw, 40px);
   --max-w: 1280px;
-  --header-h: 72px;
+  --header-h: 76px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --focus: #a99cff;
 }
 
-/* ---------- Atmosphere palettes ---------- */
 :root,
-[data-atmosphere='aurora'] {
-  --g1a: #8b7bff;
-  --g1b: #3ed8ff;
-  --g2a: #3ed8ff;
-  --g2b: #6ef3c5;
-  --g3a: #ff7ac8;
-  --g3b: #ffb86b;
-  --g4a: #ffb86b;
-  --g4b: #ff6b8b;
-  --g5a: #6ef3c5;
-  --g5b: #5aa7ff;
-  --g6a: #6c6cff;
-  --g6b: #ff7ad9;
-  --bg-glow-1: rgba(139, 123, 255, 0.3);
-  --bg-glow-2: rgba(62, 216, 255, 0.22);
+[data-mood='oat'] {
+  --bg: #F3EEE5;
+  --bg-2: #ECE5D8;
+  --paper: #FBF8F2;
+  --tint: 255,252,246;
+  --ink: #2C2925;
+  --ink-2: #4A443C;
+  --muted: #665D52;
+  --faint: #685E52;
+  --focus: #3D6280;
+  --a1: #8FA98C;
+  --a1b: #B6CDB1;
+  --a1s: #E4EDE0;
+  --a1i: #34533A;
+  --a2: #D9956F;
+  --a2b: #EFC1A3;
+  --a2s: #F7E4D6;
+  --a2i: #7A3F22;
+  --a3: #E3C77A;
+  --a3b: #F3E2B2;
+  --a3s: #F8EFD8;
+  --a3i: #6B5214;
+  --a4: #9BB7C9;
+  --a4b: #C5D9E5;
+  --a4s: #E5EEF4;
+  --a4i: #2F546D;
+  --a5: #B9A7C9;
+  --a5b: #D8CCE4;
+  --a5s: #EEE8F3;
+  --a5i: #533F6B;
+  --a6: #D9A3A6;
+  --a6b: #EDCDCE;
+  --a6s: #F7E8E7;
+  --a6i: #7A3F43;
+  --a7: #84B8A8;
+  --a7b: #B7D8CD;
+  --a7s: #E1EFEA;
+  --a7i: #2A574B;
 }
 
-[data-atmosphere='solstice'] {
-  --g1a: #ffb347;
-  --g1b: #ff6f61;
-  --g2a: #ffd36e;
-  --g2b: #4fd1c5;
-  --g3a: #ff7e6b;
-  --g3b: #ffd36e;
-  --g4a: #f7a072;
-  --g4b: #e85d75;
-  --g5a: #f6c177;
-  --g5b: #7ed6a5;
-  --g6a: #d96c8a;
-  --g6b: #ffb347;
-  --bg-glow-1: rgba(255, 140, 70, 0.28);
-  --bg-glow-2: rgba(232, 93, 117, 0.22);
+[data-mood='porcelain'] {
+  --bg: #F5F6F2;
+  --bg-2: #E9EDE7;
+  --paper: #FCFCF9;
+  --tint: 253,254,251;
+  --ink: #24292C;
+  --ink-2: #3F474C;
+  --muted: #5B666C;
+  --faint: #5D686E;
+  --focus: #3D6A82;
+  --a1: #9DC5DA;
+  --a1b: #C8E0EB;
+  --a1s: #E3F0F6;
+  --a1i: #2B5972;
+  --a2: #9CCBB7;
+  --a2b: #C5E2D5;
+  --a2s: #E2F0E9;
+  --a2i: #2A614F;
+  --a3: #E6D48F;
+  --a3b: #F4E8BB;
+  --a3s: #F7F0D9;
+  --a3i: #665118;
+  --a4: #B7B3DB;
+  --a4b: #D6D3EC;
+  --a4s: #EBE9F6;
+  --a4i: #443F80;
+  --a5: #E4B4BF;
+  --a5b: #F1D3DA;
+  --a5s: #F9E8EC;
+  --a5i: #804555;
+  --a6: #94C7C2;
+  --a6b: #BEE0DC;
+  --a6s: #E0F1EF;
+  --a6i: #28615C;
+  --a7: #E5AA8F;
+  --a7b: #F2CDBB;
+  --a7s: #F9E5DA;
+  --a7i: #864628;
 }
 
-[data-atmosphere='abyss'] {
-  --g1a: #38f2c8;
-  --g1b: #3aa8ff;
-  --g2a: #3aa8ff;
-  --g2b: #8b7bff;
-  --g3a: #5ef2b8;
-  --g3b: #d6ff7a;
-  --g4a: #44d7e8;
-  --g4b: #6b8cff;
-  --g5a: #7af0d1;
-  --g5b: #2dbfa0;
-  --g6a: #6accff;
-  --g6b: #9d7bff;
-  --bg-glow-1: rgba(56, 242, 200, 0.26);
-  --bg-glow-2: rgba(58, 168, 255, 0.24);
+[data-mood='clay'] {
+  --bg: #F4EDE3;
+  --bg-2: #ECE1D2;
+  --paper: #FCF8F1;
+  --tint: 255,250,243;
+  --ink: #2B2520;
+  --ink-2: #483E35;
+  --muted: #63594D;
+  --faint: #665C50;
+  --focus: #3E5A78;
+  --a1: #A8AD7C;
+  --a1b: #CBCFA8;
+  --a1s: #E9EBD9;
+  --a1i: #4A5124;
+  --a2: #D69A78;
+  --a2b: #EBC4AE;
+  --a2s: #F5E2D5;
+  --a2i: #784126;
+  --a3: #DDBB6C;
+  --a3b: #EFDCA9;
+  --a3s: #F7EDD3;
+  --a3i: #685018;
+  --a4: #93A6BC;
+  --a4b: #BFCDDA;
+  --a4s: #E2E9F0;
+  --a4i: #354C63;
+  --a5: #D6A5A0;
+  --a5b: #EBC9C6;
+  --a5s: #F6E5E3;
+  --a5i: #77423E;
+  --a6: #B79B82;
+  --a6b: #D6C2AF;
+  --a6s: #EEE3D9;
+  --a6i: #563F2D;
+  --a7: #8FBAA5;
+  --a7b: #BFDBCE;
+  --a7s: #E2EFE8;
+  --a7i: #2A5845;
 }
 
-/* ---------- Accent modules (6 per atmosphere) ---------- */
 .accent-a1 {
-  --ca: var(--g1a);
-  --cb: var(--g1b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a1);
+  --cb: var(--a1b);
+  --csoft: var(--a1s);
+  --cink: var(--a1i);
+  --cg: linear-gradient(135deg, var(--a1), var(--a1b));
 }
 .accent-a2 {
-  --ca: var(--g2a);
-  --cb: var(--g2b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a2);
+  --cb: var(--a2b);
+  --csoft: var(--a2s);
+  --cink: var(--a2i);
+  --cg: linear-gradient(135deg, var(--a2), var(--a2b));
 }
 .accent-a3 {
-  --ca: var(--g3a);
-  --cb: var(--g3b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a3);
+  --cb: var(--a3b);
+  --csoft: var(--a3s);
+  --cink: var(--a3i);
+  --cg: linear-gradient(135deg, var(--a3), var(--a3b));
 }
 .accent-a4 {
-  --ca: var(--g4a);
-  --cb: var(--g4b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a4);
+  --cb: var(--a4b);
+  --csoft: var(--a4s);
+  --cink: var(--a4i);
+  --cg: linear-gradient(135deg, var(--a4), var(--a4b));
 }
 .accent-a5 {
-  --ca: var(--g5a);
-  --cb: var(--g5b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a5);
+  --cb: var(--a5b);
+  --csoft: var(--a5s);
+  --cink: var(--a5i);
+  --cg: linear-gradient(135deg, var(--a5), var(--a5b));
 }
 .accent-a6 {
-  --ca: var(--g6a);
-  --cb: var(--g6b);
-  --cg: linear-gradient(135deg, var(--ca), var(--cb));
-  --cglow: color-mix(in oklab, var(--ca) 55%, transparent);
-  --csoft: color-mix(in oklab, var(--ca) 16%, transparent);
+  --ca: var(--a6);
+  --cb: var(--a6b);
+  --csoft: var(--a6s);
+  --cink: var(--a6i);
+  --cg: linear-gradient(135deg, var(--a6), var(--a6b));
+}
+.accent-a7 {
+  --ca: var(--a7);
+  --cb: var(--a7b);
+  --csoft: var(--a7s);
+  --cink: var(--a7i);
+  --cg: linear-gradient(135deg, var(--a7), var(--a7b));
 }
 
-/* Atmosphere swatch dots (fixed colours per mode) */
-.atmo-option--aurora i {
-  background: linear-gradient(135deg, #8b7bff, #3ed8ff);
-}
-.atmo-option--solstice i {
-  background: linear-gradient(135deg, #ffb347, #ff6f61);
-}
-.atmo-option--abyss i {
-  background: linear-gradient(135deg, #38f2c8, #3aa8ff);
-}
+/* mood swatches */
+.mood-dot--oat i { background: linear-gradient(135deg, #8FA98C 0 50%, #D9956F 50% 100%); }
+.mood-dot--porcelain i { background: linear-gradient(135deg, #9DC5DA 0 50%, #E6D48F 50% 100%); }
+.mood-dot--clay i { background: linear-gradient(135deg, #A8AD7C 0 50%, #D69B78 50% 100%); }
 
-/* ---------- Keyframes ---------- */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.7);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-@keyframes gradientShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0) rotate(1.4deg);
-  }
-}
-@keyframes orbSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes riseIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes sheenSweep {
-  from {
-    transform: translateX(-130%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(130%) skewX(-18deg);
-  }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulseDot { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.55); opacity: .45; } }
+@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes floatSlow { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-9px,0) rotate(1.4deg); } }
+@keyframes rippleOut { 0% { width: 8px; height: 8px; opacity: .5; } 100% { width: 320px; height: 320px; opacity: 0; } }
+@keyframes rippleOutSoft { 0% { width: 8px; height: 8px; opacity: .32; } 100% { width: 220px; height: 220px; opacity: 0; } }
+@keyframes bloomPulse { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.08); opacity: .8; } }
+@keyframes flowBorder { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drawerIn { from { transform: translateX(36px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

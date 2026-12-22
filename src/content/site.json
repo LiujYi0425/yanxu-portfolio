@@ -92,8 +92,8 @@
       "en": "Open overview"
     },
     "deckHint": {
-      "zh": "悬停倾转 · 点击查看案例",
-      "en": "Hover to tilt · click to open"
+      "zh": "悬停暂停 · 点击查看案例",
+      "en": "Hover to pause · click to open"
     },
     "statusChip": {
       "zh": "[ 状态占位 ]",

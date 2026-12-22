@@ -6,12 +6,13 @@ import { ArrowUp, ArrowUpRight, ShieldIcon } from './Icons';
 import { PrismMark } from './Logo';
 
 const CREDITS = [
-  { name: 'Paper Shaders · MeshGradient', license: 'Apache-2.0', url: 'https://github.com/paper-design/shaders' },
+  { name: 'Paper Shaders · GrainGradient', license: 'Apache-2.0', url: 'https://github.com/paper-design/shaders' },
   { name: 'Motion', license: 'MIT', url: 'https://github.com/motiondivision/motion' },
-  { name: 'Magic UI · BorderBeam (adapted)', license: 'MIT', url: 'https://github.com/magicuidesign/magicui' },
+  { name: 'Magic UI · ripple / beam ideas (adapted)', license: 'MIT', url: 'https://github.com/magicuidesign/magicui' },
+  { name: 'Lenis smooth scroll', license: 'MIT', url: 'https://github.com/darkroomengineering/lenis' },
   { name: 'Number Flow', license: 'MIT', url: 'https://github.com/barvian/number-flow' },
   { name: 'canvas-confetti', license: 'ISC', url: 'https://github.com/catdad/canvas-confetti' },
-  { name: 'Noto Sans SC · Sora · DM Mono', license: 'SIL OFL 1.1', url: 'https://fonts.google.com' },
+  { name: 'Instrument Serif · Manrope · DM Mono · Noto', license: 'SIL OFL 1.1', url: 'https://fonts.google.com' },
 ];
 
 export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
@@ -22,22 +23,20 @@ export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
     if (placeholder) {
       event.preventDefault();
       toast(t.toast.placeholder, 'warn');
-      return;
     }
-    event.preventDefault();
   };
 
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer__panel glass">
+        <div className="footer-panel glass">
           <div className="footer__grid">
             <div className="footer__brand">
               <span className="logo">
                 <PrismMark size={44} />
                 <span className="logo__text">
                   <span className="logo__word">PRISM</span>
-                  <span className="logo__sub">PORTFOLIO TEMPLATE</span>
+                  <span className="logo__sub">PORTFOLIO <i lang="zh-Hans">{t.accents.footer}</i></span>
                 </span>
               </span>
               <p className="footer__statement">{L(site.footer.statement)}</p>
@@ -68,9 +67,7 @@ export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
               <h3>{t.footer.connect}</h3>
               <ul>
                 <li>
-                  <a className="footer__email" href={`mailto:${site.contact.email}`}>
-                    {site.contact.email}
-                  </a>
+                  <a className="footer__email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
                 </li>
                 {site.contact.socials.map((social) => (
                   <li key={social.url}>
@@ -109,20 +106,15 @@ export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
           </div>
 
           <div className="footer__bottom">
-            <p>
-              © {year} PRISM · {L(site.brand.name)} · {t.footer.rights}
-            </p>
-            <p className="footer__lang">{locale === 'zh' ? '中文界面' : 'English UI'} · CSS Glassmorphism · WebGL Shader</p>
+            <p>© {year} PRISM · {L(site.brand.name)} · {t.footer.rights}</p>
+            <p className="footer__lang">{locale === 'zh' ? '中文界面' : 'English UI'} · Matte paper · CSS glass</p>
             <button type="button" className="glass-pill footer__top" onClick={goToTop}>
               <ArrowUp size={15} />
               <span>{t.footer.backToTop}</span>
             </button>
           </div>
         </div>
-
-        <div className="footer__wordmark" aria-hidden="true">
-          PRISM
-        </div>
+        <div className="footer__wordmark" aria-hidden="true">PRISM</div>
       </div>
     </footer>
   );

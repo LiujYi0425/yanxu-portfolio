@@ -31,8 +31,10 @@ export function useScrollLock(locked: boolean): void {
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = 'hidden';
+    window.__prismLenis?.stop?.();
     return () => {
       root.style.overflow = previous;
+      window.__prismLenis?.start?.();
     };
   }, [locked]);
 }

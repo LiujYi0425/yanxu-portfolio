@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, type PointerEvent } from 'react';
 import { motion } from 'motion/react';
 import { assetsData } from '../lib/content';
 import { useI18n } from '../lib/i18n';
 import { assetUrl } from '../lib/asset';
 import { track } from '../lib/analytics';
-import { ArrowUpRight, PlayIcon } from './Icons';
+import { applyPointer, resetPointer } from '../lib/pointer';
+import { ArrowRight, PlayIcon } from './Icons';
 import { SectionHeading } from './SectionHeading';
 import { AssetDialog } from './AssetDialog';
 
@@ -23,12 +24,16 @@ export function Vault() {
     ? assetsData.categories.find((category) => category.id === preview.categoryId) ?? null
     : null;
 
+  const pointer = (event: PointerEvent<HTMLElement>) => applyPointer(event.currentTarget, event, 8);
+  const leave = (event: PointerEvent<HTMLElement>) => resetPointer(event.currentTarget);
+
   return (
     <section id="vault" className="section vault" aria-labelledby="vault-title">
       <div className="container">
         <SectionHeading
           id="vault"
           eyebrow={t.vault.eyebrow}
+          zh={t.accents.vault}
           title={t.vault.title}
           lead={L(assetsData.intro)}
           aside={
@@ -43,22 +48,18 @@ export function Vault() {
             <motion.section
               key={category.id}
               className={`vault-group accent-${category.accent}`}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.65, ease: EASE }}
+              viewport={{ once: true, margin: '-55px' }}
+              transition={{ duration: 0.6, ease: EASE }}
               aria-labelledby={`vault-cat-${category.id}`}
             >
               <header className="vault-group__head">
-                <span className="vault-group__index" aria-hidden="true">
-                  {category.index}
-                </span>
+                <span className="vault-group__index" aria-hidden="true">{category.index}</span>
                 <div className="vault-group__text">
                   <h3 id={`vault-cat-${category.id}`}>
                     {L(category.title)}
-                    <span className="count-pill glass-pill">
-                      {String(category.items.length).padStart(2, '0')} {t.vault.items}
-                    </span>
+                    <span className="count-pill glass-pill">{String(category.items.length).padStart(2, '0')} {t.vault.items}</span>
                   </h3>
                   <p>{L(category.subtitle)}</p>
                 </div>
@@ -70,10 +71,10 @@ export function Vault() {
                   <motion.li
                     key={asset.id}
                     className="asset-item"
-                    initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                    initial={{ opacity: 0, y: 22, scale: 0.97 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.55, ease: EASE, delay: index * 0.06 }}
+                    viewport={{ once: true, margin: '-35px' }}
+                    transition={{ duration: 0.5, ease: EASE, delay: index * 0.055 }}
                   >
                     <button
                       type="button"
@@ -82,6 +83,8 @@ export function Vault() {
                         track('asset_open', { id: asset.id, kind: asset.kind });
                         setPreview({ categoryId: category.id, assetId: asset.id });
                       }}
+                      onPointerMove={pointer}
+                      onPointerLeave={leave}
                       aria-label={`${t.vault.openAsset}: ${L(asset.title)}`}
                     >
                       <span className="asset-card__frame" style={{ aspectRatio: category.ratio }}>
@@ -95,28 +98,22 @@ export function Vault() {
                         <span className="asset-card__type pill pill--glass">{L(category.title)}</span>
                         {asset.kind === 'video' && (
                           <>
-                            <span className="asset-card__play" aria-hidden="true">
-                              <PlayIcon size={24} />
-                            </span>
+                            <span className="asset-card__play" aria-hidden="true"><PlayIcon size={22} /></span>
                             {asset.duration && <span className="asset-card__duration">{asset.duration}</span>}
                           </>
                         )}
                         {asset.palette && (
                           <span className="asset-card__palette" aria-hidden="true">
-                            {asset.palette.map((hex) => (
-                              <i key={hex} style={{ background: hex }} />
-                            ))}
+                            {asset.palette.map((hex) => <i key={hex} style={{ background: hex }} />)}
                           </span>
                         )}
                       </span>
                       <span className="asset-card__body">
                         <strong>{L(asset.title)}</strong>
-                        <small>
-                          {L(asset.medium)} <i aria-hidden="true">·</i> {asset.year}
-                        </small>
+                        <small>{L(asset.medium)} <i aria-hidden="true">·</i> {asset.year}</small>
                         <span className="asset-card__open" aria-hidden="true">
                           {t.vault.openAsset}
-                          <ArrowUpRight size={13} />
+                          <ArrowRight size={13} />
                         </span>
                       </span>
                     </button>

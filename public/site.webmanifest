@@ -1,16 +1,30 @@
 {
-  "name": "PRISM — 个人作品集模板",
+  "name": "PRISM — Light Portfolio Template",
   "short_name": "PRISM",
-  "description": "流动光域与玻璃拟态驱动的个人作品集模板：全部作品、荣誉、能力、履历与资产默认可见。",
-  "lang": "zh-CN",
+  "description": "A light, matte-frosted portfolio template with pastel paper, seven colour modules and every section visible by default.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#070818",
-  "theme_color": "#070818",
+  "background_color": "#F3EEE5",
+  "theme_color": "#F3EEE5",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

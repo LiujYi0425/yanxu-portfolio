@@ -4,8 +4,7 @@ import { motion, type MotionStyle, type Transition } from 'motion/react';
 /**
  * BorderBeam — adapted from Magic UI (MIT License, Copyright (c) Magic UI).
  * Source: https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/border-beam.tsx
- * Changes for this project: Tailwind utility classes replaced with `.border-beam` CSS,
- * colours driven by the active atmosphere tokens, and reduced-motion handled in CSS.
+ * v3: shifted to a matte pastel flow border (no neon), CSS-only colours from mood tokens.
  */
 interface BorderBeamProps {
   size?: number;
