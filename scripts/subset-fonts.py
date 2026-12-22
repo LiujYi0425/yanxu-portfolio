@@ -1,11 +1,11 @@
-"""Subset Noto Sans SC (zh mode) and a small Noto Serif SC accent subset (v3).
+"""Subset Noto CJK fonts for PRISM v4 (Astro static site).
 
-Usage:
-    python scripts/subset-fonts.py
+Outputs to src/assets/fonts/:
+  - noto-sans-sc-var.woff2      full Chinese UI + placeholders (CJK/punctuation only)
+  - noto-serif-sc-accents.woff2 small decorative accent glyphs (CJK/punctuation only)
 
-Expects scripts/fonts-src/NotoSansSC-VF.otf and scripts/fonts-src/NotoSerifSC-VF.otf
-(download instructions in docs/内容维护指南.md §8). Glyphs outside the subsets fall back
-to the system PingFang SC / Microsoft YaHei stack.
+Latin text uses Instrument Serif / Manrope / DM Mono; these fonts are only used
+for CJK via CSS unicode-range. Run: python scripts/subset-fonts.py
 """
 from __future__ import annotations
 
@@ -18,40 +18,44 @@ from fontTools import subset
 ROOT = Path(__file__).resolve().parent.parent
 SRC_SANS = ROOT / "scripts" / "fonts-src" / "NotoSansSC-VF.otf"
 SRC_SERIF = ROOT / "scripts" / "fonts-src" / "NotoSerifSC-VF.otf"
-OUT_SANS = ROOT / "public" / "fonts" / "noto-sans-sc-var.woff2"
-OUT_ACCENT = ROOT / "public" / "fonts" / "noto-serif-sc-accents.woff2"
+OUT_DIR = ROOT / "src" / "assets" / "fonts"
+OUT_SANS = OUT_DIR / "noto-sans-sc-var.woff2"
+OUT_ACCENT = OUT_DIR / "noto-serif-sc-accents.woff2"
 
-BASE_PUNCTUATION = "，。、；：？！“”‘’（）《》〈〉【】〔〕—…·～＋→←↑↓※§✦✧◉×÷±≈≤≥°′″「」『』"
+CJK_PUNCT = "，。、；：？！“”‘’（）《》〈〉【】〔〕—…·～「」『』"
+FULLWIDTH_RANGES = [(0x3000, 0x303F), (0xFF00, 0xFFEF)]
 
 
-def collect_chars() -> tuple[str, int]:
-    chars: set[str] = {chr(c) for c in range(0x20, 0x7F)}
-    chars.update(BASE_PUNCTUATION)
-    chars.update(chr(c) for c in range(0x3000, 0x3040))
-    chars.update(chr(c) for c in range(0xFF01, 0xFF5F))
-    patterns = ["index.html", "src/**/*.ts", "src/**/*.tsx", "src/**/*.json", "shared/**/*.js"]
+def is_cjk(ch: str) -> bool:
+    code = ord(ch)
+    if 0x3400 <= code <= 0x9FFF or 0xF900 <= code <= 0xFAFF:
+        return True
+    return any(lo <= code <= hi for lo, hi in FULLWIDTH_RANGES) or ch in CJK_PUNCT
+
+
+def collect_cjk_text(patterns: list[str]) -> tuple[str, int]:
+    chars: set[str] = {ch for ch in CJK_PUNCT}
     scanned = 0
     for pattern in patterns:
         for path in ROOT.glob(pattern):
-            if not path.is_file():
+            if not path.is_file() or "node_modules" in path.parts:
                 continue
             scanned += 1
-            text = path.read_text(encoding="utf-8")
-            chars.update(ch for ch in text if ch >= " " and ch not in "\x7f")
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            chars.update(ch for ch in text if is_cjk(ch))
     return "".join(sorted(chars)), scanned
 
 
 def collect_accent_chars() -> str:
-    """Chinese glyphs used only as decorative accents (UI dictionary accents + seal glyphs)."""
     ui = json.loads((ROOT / "src" / "content" / "ui.json").read_text(encoding="utf-8"))
     zh = ui["zh"]
-    chars: set[str] = set("中邮达")
-    for value in zh["accents"].values():
-        chars.update(value)
+    chars: set[str] = set(CJK_PUNCT) | set("中邮达")
+    for value in zh.get("accents", {}).values():
+        if isinstance(value, str):
+            chars.update(v for v in value if is_cjk(v))
+    mood = zh.get("mood", {})
     for key in ("oatZh", "porcelainZh", "clayZh"):
-        chars.update(zh["mood"].get(key, ""))
-    chars.update(BASE_PUNCTUATION)
-    chars.update(chr(c) for c in range(0x20, 0x7F))
+        chars.update(v for v in str(mood.get(key, "")) if is_cjk(v))
     return "".join(sorted(chars))
 
 
@@ -75,14 +79,16 @@ def main() -> int:
     missing = [str(p) for p in (SRC_SANS, SRC_SERIF) if not p.exists()]
     if missing:
         print("Missing source font(s): " + ", ".join(missing), file=sys.stderr)
-        print("Download them into scripts/fonts-src/ first (see docs).", file=sys.stderr)
+        print("Download Noto Sans/Serif SC VF into scripts/fonts-src/ first (see docs).", file=sys.stderr)
         return 1
-    text, scanned = collect_chars()
+    text, scanned = collect_cjk_text(
+        ["src/content/*.json", "src/**/*.astro", "src/**/*.tsx", "src/**/*.ts", "src/**/*.json", "shared/**/*.js"]
+    )
     make_subset(SRC_SANS, OUT_SANS, text)
-    print(f"Sans subset: {len(text)} chars from {scanned} files -> {OUT_SANS.relative_to(ROOT)} ({OUT_SANS.stat().st_size / 1024:.1f} KB)")
+    print(f"Sans subset: {len(text)} CJK chars from {scanned} files -> {OUT_SANS.relative_to(ROOT)} ({OUT_SANS.stat().st_size / 1024:.1f} KB)")
     accents = collect_accent_chars()
     make_subset(SRC_SERIF, OUT_ACCENT, accents)
-    print(f"Accent subset: {len(accents)} chars -> {OUT_ACCENT.relative_to(ROOT)} ({OUT_ACCENT.stat().st_size / 1024:.1f} KB)")
+    print(f"Accent subset: {len(accents)} CJK chars -> {OUT_ACCENT.relative_to(ROOT)} ({OUT_ACCENT.stat().st_size / 1024:.1f} KB)")
     return 0
 
 

@@ -1,0 +1,224 @@
+---
+import type { Locale } from '../types';
+import { aboutData, getUi, siteData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import RecognitionTable from '../components/RecognitionTable.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const contactPath = localizedPath(locale, '/contact/');
+const archivePath = localizedPath(locale, '/archive/');
+const worksPath = localizedPath(locale, '/work/');
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/about/"
+  title={`${aboutData.eyebrow[locale]} — ${siteData.brand.mark}`}
+  description={aboutData.lead[locale]}
+>
+  <div class="container">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero__media">
+        <img
+          src={withBase(siteData.profile.avatar)}
+          alt={siteData.profile.avatarAlt[locale]}
+          width="700"
+          height="700"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="about-hero__body">
+        <p class="eyebrow">
+          <i class="eyebrow__dot" aria-hidden="true"></i>
+          {aboutData.eyebrow[locale]}
+          <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.about}</span>
+        </p>
+        <h1 id="about-title">{aboutData.title[locale]}</h1>
+        <p class="about-hero__role">{siteData.profile.role[locale]}</p>
+        <p class="about-hero__lead">{aboutData.lead[locale]}</p>
+        <div class="about-hero__actions">
+          <a class="btn btn--primary" href={contactPath}>
+            {t.about.contactCta}
+            <Icon name="arrow-right" size={15} />
+          </a>
+          <a class="btn btn--glass" href={withBase(siteData.contact.cvUrl)} download>
+            <Icon name="download" size={15} />
+            {t.about.downloadCv}
+          </a>
+        </div>
+        <p class="about-hero__cvnote">{aboutData.cvNote[locale]}</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="story" aria-labelledby="story-title">
+      <div class="about-section__label">
+        <span class="mini-label">01 — {aboutData.eyebrow[locale]}</span>
+        <h2 id="story-title">{t.about.storyLabel}</h2>
+        <p>{t.about.peopleLabel}</p>
+      </div>
+      <div class="about-section__content">
+        {aboutData.story.map((paragraph) => <p>{paragraph[locale]}</p>)}
+        <p class="people-line">{aboutData.peopleLine[locale]}</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="principles" aria-labelledby="principles-title">
+      <div class="about-section__label">
+        <span class="mini-label">02 — {t.home.principlesTitle}</span>
+        <h2 id="principles-title">{t.about.principlesTitle}</h2>
+        <p>{t.about.principlesLead}</p>
+      </div>
+      <div class="about-section__content">
+        <div class="principles-grid">
+          {aboutData.principles.map((principle) => (
+            <article class="principle-card">
+              <h3>{principle.title[locale]}</h3>
+              <p>{principle.desc[locale]}</p>
+              <a class="link-arrow" href={localizedPath(locale, principle.evidence.href)}>
+                {principle.evidence.label[locale]}
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="about-section__label">
+        <span class="mini-label">03 — {t.accents.cap}</span>
+        <h2 id="capabilities-title">{t.about.capabilitiesTitle}</h2>
+        <p>{t.about.capabilitiesLead}</p>
+      </div>
+      <div class="about-section__content">
+        <div class="capability-grid">
+          {aboutData.capabilities.map((group) => (
+            <article class="capability-col">
+              <h3>{group.title[locale]}</h3>
+              <p>{group.summary[locale]}</p>
+              <ul>
+                {group.items.map((item) => (
+                  <li class="capability-item">
+                    <strong>{item.name[locale]}</strong>
+                    <small>{t.about.levelLabel}: {item.level[locale]}</small>
+                    <span>{item.evidence[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="experience" aria-labelledby="experience-title">
+      <div class="about-section__label">
+        <span class="mini-label">04 — {t.accents.cv}</span>
+        <h2 id="experience-title">{t.about.experienceTitle}</h2>
+        <p>{t.about.experienceLead}</p>
+      </div>
+      <div class="about-section__content">
+        <div class="experience-list">
+          {aboutData.experience.map((role) => (
+            <article class="exp-card">
+              <p class="exp-period">{role.period}</p>
+              <h3>{role.role[locale]}</h3>
+              <p class="exp-org">{role.org[locale]} · {role.location[locale]}</p>
+              <p class="exp-desc">{role.desc[locale]}</p>
+              <ul class="exp-points">
+                {role.points.map((point) => <li>{point[locale]}</li>)}
+              </ul>
+              <ul class="tag-row">
+                {role.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="education" aria-labelledby="education-title">
+      <div class="about-section__label">
+        <span class="mini-label">05 — {t.about.educationTitle}</span>
+        <h2 id="education-title">{t.about.educationTitle}</h2>
+      </div>
+      <div class="about-section__content">
+        <div class="edu-list">
+          {aboutData.education.map((item) => (
+            <article class="edu-item">
+              <span class="exp-period">{item.period}</span>
+              <h3>{item.title[locale]}</h3>
+              <p>{item.org[locale]}</p>
+              <p class="edu-note">{item.note[locale]}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="recognition" aria-labelledby="recognition-title">
+      <div class="about-section__label">
+        <span class="mini-label">06 — {t.accents.honor}</span>
+        <h2 id="recognition-title">{t.about.recognitionTitle}</h2>
+        <p>{t.about.recognitionLead}</p>
+      </div>
+      <div class="about-section__content">
+        <RecognitionTable locale={locale} />
+      </div>
+    </section>
+
+    <section class="about-section" id="now" aria-labelledby="now-title">
+      <div class="about-section__label">
+        <span class="mini-label">07 — {t.about.nowTitle}</span>
+        <h2 id="now-title">{aboutData.now.title[locale]}</h2>
+      </div>
+      <div class="about-section__content">
+        <div class="now-grid">
+          {aboutData.now.items.map((item) => <p class="now-item">{item[locale]}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="beyond" aria-labelledby="beyond-title">
+      <div class="about-section__label">
+        <span class="mini-label">08 — {t.about.offClockTitle}</span>
+        <h2 id="beyond-title">{t.about.offClockTitle}</h2>
+      </div>
+      <div class="about-section__content">
+        <p class="about-offclock">{aboutData.offClock[locale]}</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="section container" aria-labelledby="about-cta-title">
+    <div class="contact-cta">
+      <div class="contact-cta__copy">
+        <p class="eyebrow">
+          <i class="eyebrow__dot" aria-hidden="true"></i>
+          {siteData.contact.eyebrow[locale]}
+          <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+        </p>
+        <h2 id="about-cta-title">{siteData.contact.title[locale]}</h2>
+        <p>{siteData.contact.lead[locale]}</p>
+      </div>
+      <div class="contact-cta__actions">
+        <a class="btn btn--primary btn--lg" href={contactPath}>
+          {t.home.contactCta}
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
+      </div>
+    </div>
+    <p class="no-js-hint" style="margin-top: 18px">
+      <a class="link-arrow" href={worksPath}>{t.work.eyebrow} <Icon name="arrow-right" size={14} /></a>
+      <span aria-hidden="true"> · </span>
+      <a class="link-arrow" href={archivePath}>{t.archive.eyebrow} <Icon name="arrow-right" size={14} /></a>
+    </p>
+  </section>
+</BaseLayout>

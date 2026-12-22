@@ -1,0 +1,70 @@
+---
+import type { Locale } from '../types';
+import { getUi, orderedWorks, siteData, worksData } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const works = orderedWorks();
+const categories = worksData.categories;
+const countFor = (id: string) => (id === 'all' ? works.length : works.filter((work) => work.category === id).length);
+const title = `${t.work.eyebrow} — ${siteData.brand.mark}`;
+---
+
+<BaseLayout locale={locale} logicalPath="/work/" title={title} description={worksData.intro[locale]}>
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {t.work.eyebrow} · {String(works.length).padStart(2, '0')}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.work}</span>
+      </p>
+      <h1 class="page-head__title">{t.work.title}</h1>
+      <p class="page-head__lead">{worksData.intro[locale]}</p>
+    </header>
+
+    <div data-work-index>
+      <noscript><style>.work-toolbar { display: none; }</style></noscript>
+      <div class="work-toolbar">
+        <div class="filter-group" role="group" aria-label={t.work.filterLabel}>
+          {categories.map((category) => (
+            <button
+              type="button"
+              class:list={['filter-chip', category.id === 'all' && 'is-active']}
+              data-filter={category.id}
+              aria-pressed={category.id === 'all' ? 'true' : 'false'}
+            >
+              {locale === 'zh' ? category.zh : category.en}
+              <span class="filter-chip__count">{String(countFor(category.id)).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
+        <p class="toolbar-count" aria-live="polite">
+          {t.work.showing}{' '}
+          <span
+            data-work-count
+            data-template={`{n} / {total} ${t.work.countUnit}`}
+          >{`${String(works.length).padStart(2, '0')} / ${String(works.length).padStart(2, '0')} ${t.work.countUnit}`}</span>
+        </p>
+      </div>
+
+      <div class="work-grid">
+        {works.map((work) => <ProjectCard work={work} locale={locale} />)}
+      </div>
+    </div>
+
+    <p class="no-js-hint" style="margin-top: 32px">
+      <a class="link-arrow" href={localizedPath(locale, '/archive/')}>
+        {t.home.archiveAll}
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </p>
+  </div>
+  <script>
+    import '../scripts/work-filter';
+  </script>
+</BaseLayout>

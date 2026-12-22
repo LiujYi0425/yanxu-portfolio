@@ -1,0 +1,37 @@
+---
+import type { ArchiveCategory, ArchiveAsset, Locale } from '../types';
+import { getUi } from '../lib/content';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+interface Props { item: ArchiveAsset; category: ArchiveCategory; locale: Locale; }
+const { item, category, locale } = Astro.props;
+const t = getUi(locale);
+const poster = item.kind === 'video' ? item.poster ?? item.src : item.src;
+---
+<button
+  type="button"
+  class="archive-tile"
+  data-asset-id={item.id}
+  data-asset-kind={item.kind}
+>
+  <span class="visually-hidden">{t.archive.openAsset}: </span>
+  <span class="archive-tile__frame" style={`aspect-ratio:${category.ratio}`}>
+    <img src={withBase(poster)} alt={item.alt[locale]} width={item.width} height={item.height} loading="lazy" decoding="async" />
+    <span class="pill archive-tile__type">{category.title[locale]}</span>
+    {item.kind === 'video' && (
+      <>
+        <span class="archive-tile__play" aria-hidden="true"><Icon name="play" size={20} /></span>
+        {item.duration && <span class="archive-tile__duration">{item.duration}</span>}
+      </>
+    )}
+    {item.palette && (
+      <span class="archive-tile__palette" aria-hidden="true">
+        {item.palette.map((hex) => <i style={`background:${hex}`}></i>)}
+      </span>
+    )}
+  </span>
+  <span class="archive-tile__body">
+    <strong>{item.title[locale]}</strong>
+    <small>{item.medium[locale]} · {item.year}</small>
+  </span>
+</button>

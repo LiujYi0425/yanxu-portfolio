@@ -1,5 +1,5 @@
 /**
- * Clean visual QA screenshots for v3 (separate contexts so no toast/test residue).
+ * Clean visual QA screenshots for PRISM v4 (separate contexts, no test residue).
  * Requires: npm run preview. Output: artifacts/e2e/shoot-*.png
  */
 import { chromium } from 'playwright-core';
@@ -11,133 +11,175 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'artifacts', 'e2e');
 mkdirSync(OUT, { recursive: true });
 const BASE = process.env.E2E_URL ?? 'http://localhost:4173/';
-const candidates = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].filter(Boolean);
-const exe = candidates.find((c) => existsSync(c));
-if (!exe) throw new Error('No Chrome/Edge found');
+const join = (logical) => new URL(logical.replace(/^\//, ''), BASE).toString();
+const candidates = [
+  process.env.CHROME_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+].filter(Boolean);
+const exe = candidates.find((candidate) => existsSync(candidate));
+if (!exe) throw new Error('No Chrome/Edge found; set CHROME_PATH');
 
-const browser = await chromium.launch({ executablePath: exe, headless: true, args: ['--enable-webgl', '--ignore-gpu-blocklist'] });
-const scrollTo = async (page, id, offset = 70) => {
+const browser = await chromium.launch({ executablePath: exe, headless: true });
+const settle = (page, ms = 450) => page.waitForTimeout(ms);
+const shot = (page, name, options = {}) => page.screenshot({ path: path.join(OUT, name), ...options });
+const go = async (page, logical) => {
+  await page.goto(join(logical), { waitUntil: 'networkidle' });
+  await settle(page);
+};
+const top = async (page) => {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await settle(page, 250);
+};
+const scrollThrough = async (page) => {
+  await page.evaluate(async () => {
+    const step = Math.max(320, Math.round(window.innerHeight * 0.8));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((resolve) => setTimeout(resolve, 70));
+    }
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  });
+  await page.waitForLoadState('networkidle').catch(() => {});
+};
+const full = async (page, name) => {
+  await scrollThrough(page);
+  await top(page);
+  await shot(page, name, { fullPage: true });
+};
+const at = async (page, selector, name, offset = 78) => {
   await page.evaluate(([target, off]) => {
-    const el = document.getElementById(target);
+    const el = document.querySelector(target);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'instant' });
-  }, [id, offset]);
-  await page.waitForTimeout(800);
+  }, [selector, offset]);
+  await settle(page, 420);
+  await shot(page, name);
 };
-const boot = async (page) => {
-  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.app.is-booted', { timeout: 20000 });
-  await page.waitForTimeout(900);
-};
-const skipCookie = async (page) => {
-  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.55));
-  await page.waitForTimeout(900);
-  const accept = page.locator('.cookie-note .btn-primary');
-  if (await accept.count()) {
-    await accept.click();
-    await page.waitForTimeout(500);
+
+try {
+  /* Desktop */
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const dp = await desktop.newPage();
+  await go(dp, '/');
+  await shot(dp, 'shoot-home-hero.png');
+  await full(dp, 'shoot-home-full.png');
+  await at(dp, '#selected-title', 'shoot-home-selected.png');
+  await at(dp, '#capabilities-title', 'shoot-home-capabilities.png');
+  await at(dp, '#about-title', 'shoot-home-about.png');
+  await at(dp, '#recognition-preview-title', 'shoot-home-teasers.png');
+  await at(dp, '#contact-cta-title', 'shoot-home-contact.png');
+
+  await go(dp, '/work/');
+  await full(dp, 'shoot-work-full.png');
+  await dp.locator('[data-filter="brand"]').click();
+  await settle(dp);
+  await top(dp);
+  await shot(dp, 'shoot-work-filter-brand.png');
+
+  await go(dp, '/work/project-01/');
+  await full(dp, 'shoot-case-full.png');
+  await go(dp, '/work/project-04/');
+  await full(dp, 'shoot-case-compact-full.png');
+
+  await go(dp, '/archive/');
+  await full(dp, 'shoot-archive-full.png');
+  await top(dp);
+  await dp.locator('.archive-tile').first().click();
+  await dp.waitForSelector('#archive-dialog[open]');
+  await settle(dp, 650);
+  await shot(dp, 'shoot-archive-lightbox.png');
+  await dp.keyboard.press('Escape');
+  await dp.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
+  await dp.locator('.archive-tile[data-asset-kind="video"]').first().click();
+  await dp.waitForSelector('#archive-dialog[open]');
+  await settle(dp, 900);
+  await shot(dp, 'shoot-archive-video.png');
+  await dp.keyboard.press('Escape');
+
+  await go(dp, '/about/');
+  await full(dp, 'shoot-about-full.png');
+  await at(dp, '#story', 'shoot-about-story.png');
+  await at(dp, '#capabilities', 'shoot-about-capabilities.png');
+  await at(dp, '#recognition', 'shoot-about-recognition.png');
+
+  await go(dp, '/contact/');
+  await dp.waitForSelector('.contact-form');
+  await settle(dp, 700);
+  await full(dp, 'shoot-contact-full.png');
+  await dp.locator('.contact-form button[type="submit"]').click();
+  await settle(dp, 400);
+  await top(dp);
+  await shot(dp, 'shoot-contact-errors.png', { fullPage: true });
+
+  await go(dp, '/privacy/');
+  await full(dp, 'shoot-privacy.png');
+
+  await dp.goto(new URL('404.html', BASE).toString(), { waitUntil: 'networkidle' });
+  await settle(dp);
+  await shot(dp, 'shoot-404.png');
+
+  await go(dp, '/zh/');
+  await full(dp, 'shoot-zh-home-full.png');
+  await go(dp, '/zh/work/project-01/');
+  await full(dp, 'shoot-zh-case-full.png');
+
+  await go(dp, '/');
+  for (const mood of ['porcelain', 'clay']) {
+    await dp.evaluate((value) => document.querySelector(`[data-mood-option="${value}"]`)?.click(), mood);
+    await top(dp);
+    await settle(dp, 500);
+    await shot(dp, `shoot-mood-${mood}.png`);
   }
-};
+  await desktop.close();
 
-/* Desktop */
-const dctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const dp = await dctx.newPage();
-await boot(dp);
-await dp.screenshot({ path: path.join(OUT, 'shoot-hero.png') });
-await skipCookie(dp);
-for (const id of ['work', 'honors', 'about', 'journey', 'vault', 'contact']) {
-  await scrollTo(dp, id);
-  if (id === 'work') await dp.mouse.move(1200, 120);
-  await dp.screenshot({ path: path.join(OUT, `shoot-${id}.png`) });
+  /* Mobile */
+  const mobile = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const mp = await mobile.newPage();
+  await go(mp, '/');
+  await shot(mp, 'shoot-mobile-home.png');
+  await scrollThrough(mp);
+  await top(mp);
+  await shot(mp, 'shoot-mobile-home-full.png', { fullPage: true });
+  await mp.locator('[data-menu-open]').click();
+  await mp.waitForSelector('#mobile-menu[open]');
+  await settle(mp, 450);
+  await shot(mp, 'shoot-mobile-menu.png');
+  await mp.keyboard.press('Escape');
+  await mp.waitForFunction(() => !document.querySelector('#mobile-menu[open]'));
+
+  await go(mp, '/work/');
+  await full(mp, 'shoot-mobile-work-full.png');
+  await go(mp, '/work/project-01/');
+  await shot(mp, 'shoot-mobile-case.png');
+  await go(mp, '/archive/');
+  await full(mp, 'shoot-mobile-archive-full.png');
+  await mp.locator('.archive-tile').first().click();
+  await mp.waitForSelector('#archive-dialog[open]');
+  await settle(mp, 650);
+  await shot(mp, 'shoot-mobile-lightbox.png');
+  await mp.locator('[data-lightbox-close]').click();
+  await go(mp, '/about/');
+  await full(mp, 'shoot-mobile-about-full.png');
+  await go(mp, '/contact/');
+  await mp.waitForSelector('.contact-form');
+  await settle(mp, 650);
+  await full(mp, 'shoot-mobile-contact-full.png');
+  await mp.locator('.contact-form button[type="submit"]').click();
+  await settle(mp, 400);
+  await top(mp);
+  await shot(mp, 'shoot-mobile-contact-errors.png', { fullPage: true });
+  await mobile.close();
+
+  console.log(`QA screenshots written to ${OUT}`);
+} finally {
+  await browser.close();
 }
-// Overview
-await dp.evaluate(() => window.scrollTo(0, 0));
-await dp.waitForTimeout(400);
-await dp.locator('.overview-btn').click();
-await dp.waitForSelector('dialog.overview-dialog[open]');
-await dp.waitForTimeout(650);
-await dp.screenshot({ path: path.join(OUT, 'shoot-overview.png') });
-await dp.locator('.overview__close').click();
-await dp.waitForFunction(() => !document.querySelector('dialog.overview-dialog[open]'));
-// Work drawer
-await scrollTo(dp, 'work');
-await dp.locator('.work-card__open').first().click();
-await dp.waitForSelector('dialog.work-dialog[open]');
-await dp.waitForTimeout(650);
-await dp.screenshot({ path: path.join(OUT, 'shoot-work-drawer.png') });
-await dp.keyboard.press('Escape');
-await dp.waitForFunction(() => !document.querySelector('dialog.work-dialog[open]'));
-// Asset drawer
-await scrollTo(dp, 'vault');
-await dp.locator('.asset-card').nth(4).click();
-await dp.waitForSelector('dialog.asset-dialog[open]');
-await dp.waitForTimeout(1000);
-await dp.screenshot({ path: path.join(OUT, 'shoot-asset-drawer.png') });
-await dp.keyboard.press('Escape');
-await dp.waitForFunction(() => !document.querySelector('dialog.asset-dialog[open]'));
-// Moods
-await dp.evaluate(() => window.scrollTo(0, 0));
-await dp.waitForTimeout(400);
-await dp.locator('.site-header .mood-dot--porcelain').click();
-await dp.waitForTimeout(800);
-await dp.screenshot({ path: path.join(OUT, 'shoot-mood-porcelain.png') });
-await dp.locator('.site-header .mood-dot--clay').click();
-await dp.waitForTimeout(800);
-await dp.screenshot({ path: path.join(OUT, 'shoot-mood-clay.png') });
-await dp.locator('.site-header .mood-dot--oat').click();
-await dp.mouse.move(1380, 880);
-await dp.waitForTimeout(600);
-await dp.screenshot({ path: path.join(OUT, 'shoot-hero-oat.png') });
-await dctx.close();
-
-/* Cookie & form in fresh pages */
-const c2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const p2 = await c2.newPage();
-await boot(p2);
-await scrollTo(p2, 'work');
-await p2.waitForTimeout(800);
-await p2.locator('.cookie-note .btn-glass').click();
-await p2.waitForTimeout(650);
-await p2.screenshot({ path: path.join(OUT, 'shoot-cookie.png') });
-const p3 = await c2.newPage();
-await p3.goto(BASE, { waitUntil: 'domcontentloaded' });
-await p3.waitForSelector('.app.is-booted', { timeout: 20000 });
-await p3.waitForTimeout(500);
-await scrollTo(p3, 'contact');
-await p3.locator('.contact-form button[type="submit"]').click();
-await p3.waitForTimeout(500);
-await p3.screenshot({ path: path.join(OUT, 'shoot-contact-errors.png') });
-await c2.close();
-
-/* Mobile */
-const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-const mp = await mctx.newPage();
-await boot(mp);
-await mp.screenshot({ path: path.join(OUT, 'shoot-mobile-hero.png') });
-await skipCookie(mp);
-await mp.evaluate(() => window.scrollTo(0, 0));
-await mp.waitForTimeout(300);
-await mp.locator('.menu-btn').click();
-await mp.waitForSelector('dialog.mobile-menu[open]');
-await mp.waitForTimeout(550);
-await mp.screenshot({ path: path.join(OUT, 'shoot-mobile-menu.png') });
-await mp.keyboard.press('Escape');
-await mp.waitForFunction(() => !document.querySelector('dialog.mobile-menu[open]'));
-await scrollTo(mp, 'work', 80);
-await mp.waitForTimeout(400);
-await mp.screenshot({ path: path.join(OUT, 'shoot-mobile-work.png') });
-await mp.locator('.work-card__open').first().click();
-await mp.waitForSelector('dialog.work-dialog[open]');
-await mp.waitForTimeout(650);
-await mp.screenshot({ path: path.join(OUT, 'shoot-mobile-work-drawer.png') });
-await mp.locator('dialog.work-dialog .drawer-close').click();
-await mp.waitForFunction(() => !document.querySelector('dialog.work-dialog[open]'));
-await mp.evaluate(() => window.scrollTo(0, 0));
-await mp.waitForTimeout(300);
-await mp.locator('.overview-btn').click();
-await mp.waitForSelector('dialog.overview-dialog[open]');
-await mp.waitForTimeout(650);
-await mp.screenshot({ path: path.join(OUT, 'shoot-mobile-overview.png') });
-await mctx.close();
-
-await browser.close();
-console.log('clean QA screenshots written: shoot-* in artifacts/e2e');

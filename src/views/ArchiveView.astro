@@ -1,0 +1,163 @@
+---
+import type { Locale } from '../types';
+import { archiveData, getUi, siteData } from '../lib/content';
+import { withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchiveTile from '../components/ArchiveTile.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const total = archiveData.categories.reduce((sum, category) => sum + category.items.length, 0);
+const pad = (value: number) => String(value).padStart(2, '0');
+
+const payload = archiveData.categories.flatMap((category) =>
+  category.items.map((item) => ({
+    id: item.id,
+    kind: item.kind,
+    title: item.title[locale],
+    alt: item.alt[locale],
+    src: withBase(item.src),
+    poster: item.poster ? withBase(item.poster) : null,
+    width: item.width,
+    height: item.height,
+    year: item.year,
+    medium: item.medium[locale],
+    size: item.size,
+    duration: item.duration ?? null,
+    palette: item.palette ?? null,
+    note: item.note[locale],
+    tags: item.tags,
+    categoryTitle: category.title[locale],
+  })),
+);
+const dialogLabels = {
+  prev: t.archive.prevAsset,
+  next: t.archive.nextAsset,
+  image: t.archive.imageOf,
+  video: t.archive.videoOf,
+  ip: t.archive.ipOf,
+  videoTip: t.archive.videoTip,
+  unsupported: t.archive.videoUnsupported,
+  medium: t.archive.medium,
+  year: t.archive.year,
+  size: t.archive.size,
+  duration: t.archive.duration,
+  palette: t.archive.palette,
+  note: t.archive.note,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath="/archive/"
+  title={`${t.archive.eyebrow} — ${siteData.brand.mark}`}
+  description={t.archive.lead}
+>
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {t.archive.eyebrow} · {pad(total)}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.archive}</span>
+      </p>
+      <h1 class="page-head__title">{t.archive.title}</h1>
+      <p class="page-head__lead">{archiveData.intro[locale]}</p>
+    </header>
+
+    <div data-archive>
+      <noscript><style>.work-toolbar { display: none; }</style></noscript>
+      <div class="work-toolbar">
+        <div class="filter-group" role="group" aria-label={t.archive.filterLabel}>
+          <button type="button" class="filter-chip is-active" data-type-filter="all" aria-pressed="true">
+            {t.archive.all}
+            <span class="filter-chip__count">{pad(total)}</span>
+          </button>
+          {archiveData.categories.map((category) => (
+            <button type="button" class="filter-chip" data-type-filter={category.id} aria-pressed="false">
+              {category.title[locale]}
+              <span class="filter-chip__count">{pad(category.items.length)}</span>
+            </button>
+          ))}
+        </div>
+        <p class="toolbar-count" aria-live="polite">
+          <span
+            data-archive-count
+            data-template={`{n} / {total} ${t.archive.itemsUnit}`}
+          >{`${pad(total)} / ${pad(total)} ${t.archive.itemsUnit}`}</span>
+        </p>
+      </div>
+
+      <div class="archive-groups">
+        {archiveData.categories.map((category) => (
+          <section class="archive-group" data-kind={category.id} aria-labelledby={`archive-${category.id}`}>
+            <div class="archive-group__head">
+              <h2 id={`archive-${category.id}`}>{category.title[locale]}</h2>
+              <span class="archive-group__count">{pad(category.items.length)} {t.archive.itemsUnit}</span>
+              <p>{category.subtitle[locale]}</p>
+            </div>
+            <div class={`archive-grid archive-grid--${category.id}`}>
+              {category.items.map((item) => (
+                <ArchiveTile item={item} category={category} locale={locale} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    id="archive-dialog"
+    class="archive-dialog"
+    aria-labelledby="lightbox-title"
+    data-labels={JSON.stringify(dialogLabels)}
+  >
+    <div class="lightbox-panel glass-strong">
+      <button type="button" class="icon-btn lightbox-close" data-lightbox-close aria-label={t.archive.closeAsset}>
+        <Icon name="close" size={18} />
+      </button>
+      <div class="lightbox-stage">
+        <div class="lightbox-media" data-lightbox-media></div>
+        <div class="lightbox-arrows">
+          <button type="button" class="icon-btn" data-lightbox-prev aria-label={t.archive.prevAsset}>
+            <Icon name="arrow-left" size={17} />
+          </button>
+          <button type="button" class="icon-btn" data-lightbox-next aria-label={t.archive.nextAsset}>
+            <Icon name="arrow-right" size={17} />
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-details">
+        <span class="mini-label" data-lightbox-kind></span>
+        <h2 id="lightbox-title" data-lightbox-title></h2>
+        <dl class="lightbox-meta" data-lightbox-meta></dl>
+        <div class="lightbox-palette" data-lightbox-palette hidden>
+          <p class="mini-label">{t.archive.palette}</p>
+          <ul></ul>
+        </div>
+        <div class="lightbox-note">
+          <p class="mini-label">{t.archive.note}</p>
+          <p data-lightbox-note></p>
+        </div>
+        <p class="lightbox-tip" data-lightbox-tip hidden></p>
+        <ul class="tag-row lightbox-tags" data-lightbox-tags aria-label={t.archive.tags}></ul>
+        <div class="lightbox-pager">
+          <button type="button" data-lightbox-prev>
+            <Icon name="arrow-left" size={14} /> {t.archive.prevAsset}
+          </button>
+          <span data-lightbox-pager-count></span>
+          <button type="button" data-lightbox-next>
+            {t.archive.nextAsset} <Icon name="arrow-right" size={14} />
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="archive-data" type="application/json" set:html={JSON.stringify(payload)} />
+  <script>
+    import '../scripts/archive';
+  </script>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../types';
+import { getUi } from '../lib/content';
+
+interface Props { locale: Locale; compact?: boolean; footer?: boolean; }
+const { locale, compact = false, footer = false } = Astro.props;
+const t = getUi(locale);
+const markSize = compact ? 32 : footer ? 42 : 38;
+---
+<span class:list={['logo', compact && 'logo--compact', footer && 'logo--footer']}>
+  <svg class="prism-mark" width={markSize} height={markSize} viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+    <rect class="prism-mark__tile" x="2" y="2" width="52" height="52" rx="17" />
+    <path class="prism-mark__orbit" d="M28 8.5c10.8 0 19.5 8.7 19.5 19.5S38.8 47.5 28 47.5 8.5 38.8 8.5 28 17.2 8.5 28 8.5Z" />
+    <path class="prism-mark__prism" d="M28 14.5 41 28 28 41.5 15 28Z" />
+    <path class="prism-mark__beam" d="M28 14.5 28 28 41 28" />
+    <circle class="prism-mark__core" cx="28" cy="28" r="3.6" />
+    <circle class="prism-mark__spark" cx="43" cy="14" r="2.2" />
+  </svg>
+  {!compact && (
+    <span class="logo__text">
+      <span class="logo__word">PRISM</span>
+      <span class="logo__sub">PORTFOLIO <i lang="zh-Hans">{t.accents.folio}</i></span>
+    </span>
+  )}
+</span>

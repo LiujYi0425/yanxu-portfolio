@@ -1,0 +1,271 @@
+---
+import type { Locale } from '../types';
+import { getUi, orderedWorks, pick, siteData, workBySlug, worksData } from '../lib/content';
+import { absoluteUrl, localizedPath, withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; slug: string; }
+const { locale, slug } = Astro.props;
+const work = workBySlug(slug);
+if (!work) throw new Error(`Unknown work slug: ${slug}`);
+const t = getUi(locale);
+const all = orderedWorks();
+const index = all.findIndex((item) => item.slug === slug);
+const prev = index > 0 ? all[index - 1] : undefined;
+const next = index >= 0 && index < all.length - 1 ? all[index + 1] : undefined;
+const workPath = localizedPath(locale, '/work/');
+const homePath = localizedPath(locale, '/');
+const category = worksData.categories.find((item) => item.id === work.category);
+const categoryLabel = category ? (locale === 'zh' ? category.zh : category.en) : work.category;
+const tierLabel = work.tier === 'flagship' ? t.case.flagshipLabel : t.case.compactLabel;
+const ogImageUrl = new URL(withBase(work.seo.ogImage), Astro.site ?? new URL('https://example.com')).toString();
+const primaryMetric = work.metrics[0];
+const hasPlaceholderLinks = work.links.some((link) => link.placeholder);
+const toc = [
+  { id: 'problem', label: t.case.tocProblem },
+  { id: 'constraints', label: t.case.tocConstraints },
+  { id: 'decisions', label: t.case.tocDecisions },
+  { id: 'outcome', label: t.case.tocOutcome },
+  { id: 'reflection', label: t.case.tocReflection },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: work.title[locale],
+    headline: work.headline[locale],
+    description: pick(work.seo.description, locale),
+    url: absoluteUrl(Astro.site, `/work/${work.slug}/`, locale),
+    image: ogImageUrl,
+    inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+    creator: { '@type': 'Person', name: siteData.profile.name[locale], url: absoluteUrl(Astro.site, '/', locale) },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: absoluteUrl(Astro.site, '/', locale) },
+      { '@type': 'ListItem', position: 2, name: t.nav.work, item: absoluteUrl(Astro.site, '/work/', locale) },
+      { '@type': 'ListItem', position: 3, name: work.title[locale], item: absoluteUrl(Astro.site, `/work/${work.slug}/`, locale) },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  logicalPath={`/work/${work.slug}/`}
+  title={pick(work.seo.title, locale)}
+  description={pick(work.seo.description, locale)}
+  ogImage={work.seo.ogImage}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="case-page container" data-category={work.category}>
+    <nav class="breadcrumbs" aria-label={t.case.breadcrumbLabel}>
+      <a href={homePath}>{t.nav.home}</a>
+      <span aria-hidden="true">/</span>
+      <a href={workPath}>{t.case.backToWork}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{work.title[locale]}</span>
+    </nav>
+
+    <header class="case-head">
+      <div class="case-kicker">
+        <span class="pill pill--tone">{categoryLabel}</span>
+        <span class="pill">{tierLabel}</span>
+        <span class="count">{work.year}</span>
+        <span class="count" aria-hidden="true">·</span>
+        <span class="count">{t.case.readingTime}</span>
+      </div>
+      <h1 class="case-title">{work.title[locale]}</h1>
+      <p class="case-headline">{work.headline[locale]}</p>
+      <p class="case-summary">{work.summary[locale]}</p>
+
+      <div class="case-metrics" aria-label={t.case.metricsLabel}>
+        {work.metrics.map((metric) => (
+          <div class="case-metric">
+            <strong>{metric.value}</strong>
+            <span>{metric.label[locale]}</span>
+            {metric.note && <small>{metric.note[locale]}</small>}
+          </div>
+        ))}
+      </div>
+
+      <dl class="case-meta">
+        <div>
+          <dt>{t.case.metaRole}</dt>
+          <dd>{work.role[locale]}</dd>
+        </div>
+        {work.team && (
+          <div>
+            <dt>{t.case.metaTeam}</dt>
+            <dd>{work.team[locale]}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{t.case.metaTimeline}</dt>
+          <dd>{work.timeline[locale]}</dd>
+        </div>
+        <div>
+          <dt>{t.case.metaStack}</dt>
+          <dd>
+            <ul>
+              {work.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      <ul class="case-links" aria-label={t.case.metaLinks}>
+        {work.links.map((link) => (
+          <li>
+            <a
+              class="btn btn--glass btn--sm"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-placeholder-link={link.placeholder ? 'true' : undefined}
+              data-placeholder-message={link.placeholder ? t.common.placeholderLink : undefined}
+            >
+              <Icon name={link.kind === 'press' ? 'globe' : 'arrow-up-right'} size={14} />
+              {link.label[locale]}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {hasPlaceholderLinks && <p class="no-js-hint">{t.case.placeholderNote}</p>}
+    </header>
+
+    <figure class="case-hero">
+      <img
+        src={withBase(work.cover.src)}
+        alt={work.cover.alt[locale]}
+        width={work.cover.width}
+        height={work.cover.height}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="case-layout">
+      <article class="case-article">
+        <section class="tldr" aria-labelledby="tldr-title">
+          <p class="mini-label" id="tldr-title">{t.case.tldrLabel} · {t.case.tldrTitle}</p>
+          <ul>
+            <li>{work.headline[locale]}</li>
+            <li>{work.summary[locale]}</li>
+            {primaryMetric && <li>{primaryMetric.value} — {primaryMetric.label[locale]}</li>}
+          </ul>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">{t.case.problemTitle}</h2>
+          <p>{work.sections.problem[locale]}</p>
+        </section>
+
+        <section class="case-section" id="constraints" aria-labelledby="constraints-title">
+          <h2 id="constraints-title">{t.case.constraintsTitle}</h2>
+          <p>{work.sections.constraints[locale]}</p>
+        </section>
+
+        <section class="case-section" id="decisions" aria-labelledby="decisions-title">
+          <h2 id="decisions-title">{t.case.decisionsTitle}</h2>
+          <div class="decision-list">
+            {work.sections.decisions.map((decision, i) => (
+              <article class="decision-card">
+                <p class="decision-card__label">{t.case.decisionLabel} {String(i + 1).padStart(2, '0')}</p>
+                <h3>{decision.title[locale]}</h3>
+                <dl>
+                  <div class="decision-row">
+                    <dt>{t.case.tensionLabel}</dt>
+                    <dd>{decision.tension[locale]}</dd>
+                  </div>
+                  <div class="decision-row">
+                    <dt>{t.case.decisionLabel}</dt>
+                    <dd>{decision.decision[locale]}</dd>
+                  </div>
+                  <div class="decision-row">
+                    <dt>{t.case.whyLabel}</dt>
+                    <dd>{decision.why[locale]}</dd>
+                  </div>
+                  <div class="decision-row">
+                    <dt>{t.case.evidenceLabel}</dt>
+                    <dd>{decision.evidence[locale]}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="case-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">{t.case.outcomeTitle}</h2>
+          <div class="case-outcome">
+            <p>{work.sections.outcome[locale]}</p>
+            <p class="case-outcome__note">
+              <strong>{t.case.outcomeNoteLabel}</strong>
+              {work.sections.outcomeNote[locale]}
+            </p>
+          </div>
+        </section>
+
+        {work.gallery.length > 0 && (
+          <section class="case-section" id="gallery" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">{t.case.galleryTitle}</h2>
+            <div class="case-gallery">
+              {work.gallery.map((item) => (
+                <figure>
+                  <img src={withBase(item.src)} alt={item.alt[locale]} loading="lazy" decoding="async" />
+                  {item.caption && <figcaption>{item.caption[locale]}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section class="case-section" id="reflection" aria-labelledby="reflection-title">
+          <h2 id="reflection-title">{t.case.reflectionTitle}</h2>
+          <p>{work.sections.reflection[locale]}</p>
+        </section>
+      </article>
+
+      <nav class="case-toc" aria-label={t.case.tocLabel}>
+        <h2>{t.case.tocLabel}</h2>
+        <ul>
+          {toc.map((item) => (
+            <li><a href={`#${item.id}`}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <nav class="case-nav" aria-label={`${t.case.prevCase} / ${t.case.nextCase}`}>
+      {prev ? (
+        <a class="case-nav__link" href={localizedPath(locale, `/work/${prev.slug}/`)} rel="prev">
+          <small><Icon name="arrow-left" size={13} /> {t.case.prevCase}</small>
+          <strong>{prev.title[locale]}</strong>
+        </a>
+      ) : (
+        <a class="case-nav__link" href={workPath}>
+          <small>{t.case.noPrev}</small>
+          <strong>{t.case.backToWork}</strong>
+        </a>
+      )}
+      {next ? (
+        <a class="case-nav__link case-nav__link--next" href={localizedPath(locale, `/work/${next.slug}/`)} rel="next">
+          <small>{t.case.nextCase} <Icon name="arrow-right" size={13} /></small>
+          <strong>{next.title[locale]}</strong>
+        </a>
+      ) : (
+        <a class="case-nav__link case-nav__link--next" href={workPath}>
+          <small>{t.case.noNext}</small>
+          <strong>{t.case.backToWork}</strong>
+        </a>
+      )}
+    </nav>
+
+  </div>
+</BaseLayout>

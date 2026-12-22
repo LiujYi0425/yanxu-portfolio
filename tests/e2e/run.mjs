@@ -1,9 +1,11 @@
 /**
- * PRISM v3 end-to-end regression (real Chrome via playwright-core).
- * Run: npm run preview (another terminal) then npm run test:e2e
+ * PRISM v4 end-to-end regression (real Chrome via playwright-core + axe-core).
+ * Run: npm run preview (another terminal), then npm run test:e2e
+ * Env: E2E_URL (default http://localhost:4173/), CHROME_PATH
  */
 import { chromium } from 'playwright-core';
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'artifacts', 'e2e');
 mkdirSync(OUT, { recursive: true });
 const BASE = process.env.E2E_URL ?? 'http://localhost:4173/';
+const url = (logical = '') => new URL(String(logical).replace(/^\//, ''), BASE).toString();
 
 function findChrome() {
   const candidates = [
@@ -22,7 +25,7 @@ function findChrome() {
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',
   ].filter(Boolean);
-  const found = candidates.find((c) => existsSync(c));
+  const found = candidates.find((candidate) => existsSync(candidate));
   if (!found) throw new Error('No Chrome/Edge found; set CHROME_PATH');
   return found;
 }
@@ -40,468 +43,577 @@ function check(ok, label, detail) {
     console.log(`FAIL  ${label}${detail !== undefined ? ` — ${typeof detail === 'string' ? detail : JSON.stringify(detail)}` : ''}`);
   }
 }
-const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) });
+
+const consoleErrors = [];
+const pageErrors = [];
+const ignoreConsole = (text) =>
+  /Not allowed to launch|external protocol|mailto|net::ERR_ABORTED|Failed to load resource: the server responded with a status of (?:400|404|429|503)/i.test(text);
+function attach(page, tag) {
+  page.setDefaultTimeout(9000);
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !ignoreConsole(message.text())) consoleErrors.push(`[${tag}] ${message.text()}`);
+  });
+  page.on('pageerror', (error) => pageErrors.push(`[${tag}] ${error.message}`));
+}
+const settle = (page, ms = 350) => page.waitForTimeout(ms);
+const go = async (page, logical) => {
+  await page.goto(logical.startsWith('http') ? logical : url(logical), { waitUntil: 'networkidle' });
+  await settle(page, 250);
+};
+const freshGo = async (page, logical) => {
+  await page.goto('about:blank');
+  await go(page, logical);
+};
+const scrollThrough = async (page) => {
+  await page.evaluate(async () => {
+    const step = Math.max(320, Math.round(window.innerHeight * 0.8));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((resolve) => setTimeout(resolve, 55));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForLoadState('networkidle').catch(() => {});
+};
+const allImagesLoaded = async (page) => {
+  await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 8000 }).catch(() => {});
+  return page.evaluate(() => [...document.images].map((img) => ({ src: img.getAttribute('src'), ok: img.complete && img.naturalWidth > 0 })));
+};
+const noHorizontalOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+const waitForIsland = (page) => page.waitForFunction(() => {
+  const form = document.querySelector('.contact-form');
+  return form && Object.keys(form).some((key) => key.startsWith('__reactProps'));
+}, null, { timeout: 10000 });
 
 const browser = await chromium.launch({
   executablePath: findChrome(),
   headless: true,
-  args: ['--enable-webgl', '--ignore-gpu-blocklist'],
+  args: ['--autoplay-policy=user-gesture-required'],
 });
 
-const consoleMessages = [];
-const pageErrors = [];
-const ignoreConsole = (text) =>
-  /Failed to load resource: the server responded with a status of 503|mailto|ERR_ABORTED|Not allowed to launch|external protocol/i.test(text);
+async function group(name, fn) {
+  try {
+    await fn();
+  } catch (error) {
+    failed += 1;
+    const message = error.message.split('\n')[0].slice(0, 180);
+    failures.push(`${name}: crashed — ${message}`);
+    console.log(`FAIL  ${name} crashed — ${message}`);
+  }
+}
 
 try {
-  /* ======================================================================
-     DESKTOP 1440×900
-     ====================================================================== */
+  /* =====================================================================
+     A. DESKTOP — static pages, no hydration outside contact
+     ===================================================================== */
   const desktop = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
     permissions: ['clipboard-read', 'clipboard-write'],
   });
   const page = await desktop.newPage();
-  page.on('console', (m) => {
-    if (m.type() === 'error' && !ignoreConsole(m.text())) consoleMessages.push(`[desktop] ${m.text()}`);
+  attach(page, 'desktop');
+
+  await group('home', async () => {
+    await go(page, '/');
+    check((await page.getAttribute('html', 'lang')) === 'en', 'home: English is the default language');
+    check((await page.title()).includes('[ YOUR NAME ]'), 'home: title is the English placeholder');
+    check((await page.locator('h1').count()) === 1 && (await page.locator('h1').innerText()).includes('[ YOUR NAME ]'), 'home: exactly one H1 with placeholder name');
+    check((await page.locator('.site-nav .nav-link').count()) === 3, 'home: three primary navigation chapters');
+    check((await page.locator('.site-nav .nav-link').allInnerTexts()).join('|') === 'Work|Archive|About', 'home: nav labels are Work / Archive / About');
+    check((await page.locator('.proof__item').count()) === 4, 'home: four proof stats are visible');
+    check((await page.locator('.featured-row').count()) === 3, 'home: three flagship case studies on the home page');
+    check((await page.locator('.cap-teaser').count()) === 3, 'home: three capability teasers visible');
+    check((await page.locator('.principle-list li').count()) === 4, 'home: four working principles visible in About teaser');
+    check((await page.locator('.recog-mini li').count()) === 4, 'home: four recognition preview rows visible');
+    check((await page.locator('.archive-mini-grid a').count()) === 3, 'home: three archive preview tiles visible');
+    check((await page.locator('.contact-cta').count()) === 1, 'home: closing contact CTA is present');
+    check((await page.locator('details').count()) === 0, 'home: no <details> accordions hide content');
+    check((await page.locator('astro-island').count()) === 0, 'home: no React island mounted on the home page');
+    const hiddenMain = await page.locator('main [hidden]').count();
+    check(hiddenMain === 0, 'home: nothing hidden inside main before interaction', { hiddenMain });
+    const heroStyle = await page.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      const header = getComputedStyle(document.querySelector('.site-header'));
+      return {
+        bg: body.backgroundColor,
+        bgImage: body.backgroundImage,
+        headerPosition: header.position,
+        headerBackdrop: header.backdropFilter || header.webkitBackdropFilter,
+        bodyColor: getComputedStyle(document.querySelector('.hero__lead')).color,
+      };
+    });
+    check(heroStyle.bg === 'rgb(243, 238, 229)', 'home: default Oat light paper background is active', heroStyle.bg);
+    check(heroStyle.bgImage.includes('grain-160') && heroStyle.bgImage.includes('radial-gradient'), 'home: paper grain tile and pastel radial washes are applied', heroStyle.bgImage.slice(0, 90));
+    check(heroStyle.headerPosition === 'sticky' && /blur\(18px\)/.test(heroStyle.headerBackdrop), 'home: header is sticky frosted paper', heroStyle.headerBackdrop);
+    check(heroStyle.bodyColor === 'rgb(74, 68, 60)', 'home: lead copy keeps secondary ink colour', heroStyle.bodyColor);
+    check(await noHorizontalOverflow(page), 'home: no horizontal overflow at 1440px');
+
+    const firstCardHref = await page.locator('.featured-media').first().getAttribute('href');
+    check(firstCardHref === '/work/project-01/', 'home: first flagship links to /work/project-01/', firstCardHref);
+
+    await scrollThrough(page);
+    const images = await allImagesLoaded(page);
+    check(images.length >= 7 && images.every((image) => image.ok), 'home: every lazy cover and avatar image loads', images.filter((image) => !image.ok).map((image) => image.src));
+    const jsonLd = await page.evaluate(() => {
+      const node = document.querySelector('script[type="application/ld+json"]');
+      try { return JSON.parse(node?.textContent ?? '[]'); } catch { return null; }
+    });
+    check(Array.isArray(jsonLd) && jsonLd.length >= 2, 'home: Person and WebSite JSON-LD are valid');
   });
-  page.on('pageerror', (e) => pageErrors.push(`[desktop] ${e.message}`));
 
-  let apiMode = 'success';
-  await page.route('**/api/contact', async (route) => {
-    if (apiMode === 'success') {
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, delivered: true }) });
-    } else {
-      await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'MAIL_NOT_CONFIGURED' }) });
-    }
+  await group('work-index', async () => {
+    await go(page, '/work/');
+    check((await page.locator('h1').innerText()) === 'Case studies, not thumbnails.', 'work: H1 matches editorial title');
+    check((await page.locator('.work-card').count()) === 6, 'work: six project cards render');
+    check((await page.locator('.filter-chip').count()) === 5, 'work: five category filter chips (All + 4 categories)');
+    check((await page.locator('.filter-chip[aria-pressed="true"]').count()) === 1, 'work: exactly one filter chip is pressed initially');
+    await scrollThrough(page);
+    const images = await allImagesLoaded(page);
+    check(images.length === 6 && images.every((image) => image.ok), 'work: all six covers load');
+    await page.locator('[data-filter="product"]').click();
+    await settle(page);
+    const productCards = await page.locator('.work-card:visible').count();
+    check(productCards === 2, 'work: Product & UI filter shows 2 projects', productCards);
+    check(new URL(page.url()).searchParams.get('category') === 'product', 'work: filter writes ?category=product');
+    const countText = (await page.locator('[data-work-count]').innerText()).replace(/\s+/g, ' ').toLowerCase();
+    check(countText.includes('02 / 06 projects'), 'work: live count reflects 02 / 06 projects', countText);
+    await page.locator('[data-filter="brand"]').click();
+    await settle(page);
+    const brandVisible = await page.locator('.work-card:visible').count();
+    const brandSlug = await page.locator('.work-card:visible').first().getAttribute('data-slug');
+    check(brandVisible === 1 && brandSlug === 'project-03', 'work: Brand filter isolates project-03', { brandVisible, brandSlug });
+    check((await page.locator('.filter-chip[aria-pressed="true"]').innerText()).replace(/\s+/g, ' ').startsWith('Brand & Visual'), 'work: active chip reflects Brand & Visual');
+    await go(page, '/work/?category=brand');
+    const reloadedVisible = await page.locator('.work-card:visible').count();
+    const reloadedPill = await page.locator('[data-filter="brand"]').getAttribute('aria-pressed');
+    check(reloadedVisible === 1 && reloadedPill === 'true', 'work: ?category=brand restores the filtered view on reload', { reloadedVisible, reloadedPill });
+    await page.locator('[data-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 6 && !new URL(page.url()).searchParams.has('category'), 'work: All restores six cards and clears the query');
   });
 
-  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.app.is-booted', { timeout: 20000 });
-  await page.waitForTimeout(700);
+  await group('case-pages', async () => {
+    await go(page, '/work/project-01/');
+    check((await page.locator('h1').innerText()) === '[ Project 01 name ]', 'case: H1 is the project title');
+    check((await page.title()).includes('Case study'), 'case: title includes Case study');
+    check((await page.locator('.breadcrumbs a').count()) === 2, 'case: breadcrumbs expose Home and Work links');
+    check((await page.locator('.case-metric').count()) === 3, 'case: three outcome metrics render');
+    check((await page.locator('.case-meta > div').count()) === 4, 'case: meta lists role, team, timeline and stack');
+    check((await page.locator('.case-meta ul li').count()) === 3, 'case: stack shows three items');
+    const metaLabels = (await page.locator('.case-meta dt').allInnerTexts()).map((text) => text.trim().toLowerCase()).join('|');
+    check((await page.locator('.case-meta').count()) === 1 && metaLabels === 'role|team|timeline|stack', 'case: meta labels are Role / Team / Timeline / Stack', metaLabels);
+    check((await page.locator('.decision-card').count()) === 3, 'case: flagship has three decision cards');
+    check((await page.locator('.decision-row').count()) === 12, 'case: each decision names tension, decision, why and evidence');
+    check((await page.locator('.tldr li').count()) === 3, 'case: TL;DR has three scannable bullets');
+    check((await page.locator('.case-toc a').count()) === 5, 'case: table of contents has five anchors');
+    const tocTargets = await page.locator('.case-toc a').evaluateAll((links) => links.map((link) => ({ hash: link.getAttribute('href'), exists: Boolean(document.querySelector(link.getAttribute('href'))) })));
+    check(tocTargets.length === 5 && tocTargets.every((target) => target.exists), 'case: every TOC anchor resolves to a section', tocTargets);
+    const tldrHeading = await page.locator('#tldr-title').count();
+    check(tldrHeading === 1, 'case: TL;DR label is present');
+    check((await page.locator('.case-nav__link').count()) === 2, 'case: previous/next navigation renders two cards');
+    const navHrefs = await page.locator('.case-nav__link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    check(navHrefs[0] === '/work/' && navHrefs[1] === '/work/project-02/', 'case: first case falls back to All work and links next to project-02', navHrefs);
+    const placeholderLinks = await page.locator('.case-links a[data-placeholder-link="true"]').count();
+    check(placeholderLinks === 2, 'case: two demo links flagged as placeholders');
+    const beforeClick = page.url();
+    await page.locator('.case-links a').first().click();
+    await page.waitForSelector('.site-status.is-visible');
+    const toastText = await page.locator('.site-status').innerText();
+    check(toastText.includes('Placeholder link') && page.url() === beforeClick, 'case: placeholder link shows status and does not navigate', toastText.slice(0, 60));
+    await page.waitForFunction(() => !document.querySelector('.site-status.is-visible'), null, { timeout: 5000 });
+    const ld = await page.evaluate(() => {
+      try { return JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? '[]'); } catch { return null; }
+    });
+    check(Array.isArray(ld) && ld.some((item) => item['@type'] === 'CreativeWork') && ld.some((item) => item['@type'] === 'BreadcrumbList'), 'case: CreativeWork + BreadcrumbList JSON-LD are valid');
+    await scrollThrough(page);
+    const images = await allImagesLoaded(page);
+    check(images.length === 1 && images[0].ok, 'case: hero cover image loads');
+    await page.locator('.case-toc a[href="#outcome"]').click();
+    await page.waitForFunction(() => location.hash === '#outcome');
+    await settle(page, 450);
+    const outcomeTop = await page.locator('#outcome').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    check(outcomeTop >= 80 && outcomeTop <= 130, 'case: TOC anchor jumps to Outcome below sticky header', outcomeTop);
 
-  check(await page.locator('.preloader').count() === 0, 'desktop: paper-bloom intro finished and unmounted');
-  check((await page.evaluate(() => document.documentElement.lang)) === 'en', 'desktop: English is the default template language');
-  check((await page.locator('.hero__name').innerText()).includes('[ YOUR NAME ]'), 'desktop: English hero placeholder visible');
-  const heroGlyphs = await page.locator('.hero .glyph-tag').allInnerTexts();
-  const glyphTotal = await page.locator('.glyph-tag').count();
-  check(heroGlyphs.includes('光') && glyphTotal <= 12, 'desktop: small Chinese accents accompany English UI', { hero: heroGlyphs, total: glyphTotal });
-  check(await page.locator('.nav-links .nav-link').count() === 6, 'desktop: six chapter links plus home logo');
-  check(await page.locator('.site-header .mood-dot').count() === 3, 'desktop: three light moods available');
-  check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat', 'desktop: default mood is Oat Garden');
-  const sky = await page.evaluate(() => {
-    const el = document.querySelector('.sky');
-    return { webgl: el?.getAttribute('data-webgl'), canvases: document.querySelectorAll('.sky canvas').length, bg: getComputedStyle(document.body).backgroundColor };
+    await go(page, '/work/project-04/');
+    check((await page.locator('.decision-card').count()) === 1, 'case: compact case has exactly one decision card');
+    check((await page.locator('.case-metric').count()) === 3, 'case: compact case still shows three metrics');
+    const compactNav = await page.locator('.case-nav__link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    check(compactNav[0] === '/work/project-03/' && compactNav[1] === '/work/project-05/', 'case: compact case prev/next link project-03 and project-05', compactNav);
+    await go(page, '/work/project-06/');
+    const lastNav = await page.locator('.case-nav__link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    check(lastNav[0] === '/work/project-05/' && lastNav[1] === '/work/', 'case: last case falls back to All work for next', lastNav);
   });
-  check(sky.webgl === 'true' && sky.canvases >= 1, 'desktop: WebGL GrainGradient background mounted', sky);
-  check(sky.bg === 'rgb(243, 238, 229)', 'desktop: light oat background is active', sky.bg);
 
-  const counts = await page.evaluate(() => ({
-    works: document.querySelectorAll('.work-card').length,
-    honors: document.querySelectorAll('.honor-card').length,
-    featured: document.querySelectorAll('.honor-featured').length,
-    skills: document.querySelectorAll('.skill-card').length,
-    timeline: document.querySelectorAll('.timeline-item').length,
-    edu: document.querySelectorAll('.edu-card').length,
-    assets: document.querySelectorAll('.asset-card').length,
-    details: document.querySelectorAll('details').length,
-    ticker: document.querySelectorAll('.ticker__group').length,
-    stats: document.querySelectorAll('.stat-card').length,
-  }));
-  check(counts.works === 6 && counts.honors === 8 && counts.featured === 1 && counts.skills === 6 && counts.timeline === 4 && counts.edu === 2 && counts.assets === 8, 'desktop: all content rendered without hidden accordions', counts);
-  check(counts.details === 0, 'desktop: no <details> drill-down hides honors or work');
-  const counterFlows = await page.locator('.stat-card__value number-flow-react').evaluateAll((els) => els.map((el) => Boolean(el.shadowRoot)));
-  check(counts.stats === 4 && counterFlows.length === 4 && counterFlows.every(Boolean), 'desktop: four live content counters render', counterFlows);
-  check(await page.locator('.deck-card').count() === 3, 'desktop: hero paper deck stacks three works');
-  check(await page.locator('.hero__tag').count() === 3, 'desktop: floating pastel tags render');
-  check((await page.locator('.hero__hint').innerText()).toLowerCase().includes('pause'), 'desktop: deck hint matches hover-to-pause interaction');
-  const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth);
-  check(noOverflow, 'desktop: no horizontal overflow at hero');
+  await group('archive', async () => {
+    await go(page, '/archive/');
+    check((await page.locator('h1').innerText()) === 'Images, motion and characters.', 'archive: H1 renders');
+    check((await page.locator('.archive-group').count()) === 3, 'archive: three visible groups');
+    check((await page.locator('.archive-group[hidden]').count()) === 0, 'archive: all groups visible by default');
+    check((await page.locator('.archive-tile').count()) === 8, 'archive: eight asset tiles');
+    check((await page.locator('.archive-tile[data-asset-kind="video"]').count()) === 2, 'archive: two motion tiles');
+    check((await page.locator('.archive-tile[data-asset-kind="ip"]').count()) === 2, 'archive: two IP character tiles');
+    await scrollThrough(page);
+    const images = await allImagesLoaded(page);
+    check(images.length === 8 && images.every((image) => image.ok), 'archive: all eight poster/image tiles load');
+    const initialCount = (await page.locator('[data-archive-count]').innerText()).replace(/\s+/g, ' ').toLowerCase();
+    check(initialCount === '08 / 08 items', 'archive: live count starts at 08 / 08 items', initialCount);
 
-  // Surface / material checks
-  const glass = await page.evaluate(() => {
-    const cs = (sel) => {
-      const el = document.querySelector(sel);
+    await page.locator('[data-type-filter="motion"]').click();
+    await settle(page);
+    check((await page.locator('.archive-group:visible').count()) === 1 && (await page.locator('.archive-group:visible').getAttribute('data-kind')) === 'motion', 'archive: Motion filter leaves only the motion group');
+    check((await page.locator('[data-archive-count]').innerText()).replace(/\s+/g, ' ').toLowerCase() === '02 / 08 items', 'archive: filtered count updates to 02 / 08 items');
+    check(new URL(page.url()).searchParams.get('type') === 'motion', 'archive: filter writes ?type=motion');
+    await go(page, '/archive/?type=motion');
+    check((await page.locator('.archive-group:visible').count()) === 1 && (await page.locator('[data-type-filter="motion"]').getAttribute('aria-pressed')) === 'true', 'archive: ?type=motion restores filter on reload');
+    await page.locator('[data-type-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.archive-group:visible').count()) === 3, 'archive: All restores all three groups');
+
+    await page.locator('.archive-tile[data-asset-id="image-01"]').click();
+    await page.waitForSelector('#archive-dialog[open]');
+    await settle(page);
+    check((await page.locator('#lightbox-title').innerText()) === '[ IMAGE 01 TITLE ]', 'archive: lightbox opens image-01 with its title');
+    check((await page.locator('[data-lightbox-media] img').count()) === 1, 'archive: lightbox renders an image element');
+    check((await page.locator('.lightbox-meta > div').count()) === 3, 'archive: image metadata lists medium, year and size');
+    check((await page.locator('.lightbox-palette').isHidden()), 'archive: palette block is hidden for non-IP assets');
+    check(new URL(page.url()).hash === '#image-01', 'archive: lightbox syncs #image-01 in the URL');
+    check((await page.evaluate(() => document.documentElement.style.overflow)) === 'hidden', 'archive: lightbox locks background scroll');
+    check(await page.locator('[data-lightbox-close]').evaluate((el) => el === document.activeElement || Boolean(el.closest('dialog')?.contains(document.activeElement))), 'archive: focus enters the open dialog');
+    await page.keyboard.press('ArrowRight');
+    await settle(page, 450);
+    check((await page.locator('#lightbox-title').innerText()) === '[ IMAGE 02 TITLE ]' && new URL(page.url()).hash === '#image-02', 'archive: ArrowRight steps to image-02 and updates hash');
+    await page.locator('.lightbox-arrows [data-lightbox-prev]').click();
+    await settle(page, 450);
+    check((await page.locator('#lightbox-title').innerText()) === '[ IMAGE 01 TITLE ]', 'archive: previous button steps back to image-01');
+    await page.locator('[data-lightbox-close]').click();
+    await page.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
+    await settle(page);
+    check(new URL(page.url()).hash === '' && (await page.evaluate(() => document.documentElement.style.overflow)) === '', 'archive: closing lightbox clears hash and unlocks scroll');
+    const focusReturned = await page.evaluate(() => document.activeElement?.getAttribute('data-asset-id'));
+    check(focusReturned === 'image-01', 'archive: focus returns to the activating tile', focusReturned);
+
+    await freshGo(page, '/archive/#video-01');
+    await page.waitForSelector('#archive-dialog[open]');
+    await settle(page, 500);
+    const video = await page.evaluate(() => {
+      const el = document.querySelector('#archive-dialog video');
       if (!el) return null;
-      const s = getComputedStyle(el);
-      return { backdrop: s.backdropFilter || s.webkitBackdropFilter, bg: s.backgroundColor, radius: s.borderTopLeftRadius };
-    };
-    return { nav: cs('.nav-shell'), work: cs('.work-card'), honor: cs('.honor-featured'), skill: cs('.skill-card'), stat: cs('.stat-card'), world: getComputedStyle(document.body, '::after') };
+      return { controls: el.controls, preload: el.preload, playsInline: el.playsInline, paused: el.paused, src: el.getAttribute('src'), poster: el.getAttribute('poster') };
+    });
+    check(Boolean(video) && video.controls === true && video.preload === 'metadata' && video.paused === true, 'archive: deep link opens video-01 without autoplay', video);
+    check(Boolean(video) && /video-loop-01\.mp4$/.test(video.src) && /video-poster-01\.svg$/.test(video.poster), 'archive: video has local MP4 source and SVG poster');
+    check((await page.locator('.lightbox-meta > div').count()) === 4 && (await page.locator('[data-lightbox-tip]').isVisible()), 'archive: video metadata adds duration and playback tip');
+    const mediaReady = await page.waitForFunction(() => {
+      const player = document.querySelector('#archive-dialog video');
+      return player && player.readyState >= 1 && Number.isFinite(player.duration) && player.duration > 5;
+    }, null, { timeout: 7000 }).then(() => true).catch(() => false);
+    check(mediaReady, 'archive: demo MP4 decodes metadata with a >5s duration');
+    await page.locator('[data-lightbox-close]').click();
+    await page.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
+
+    await freshGo(page, '/archive/#ip-01');
+    await page.waitForSelector('#archive-dialog[open]');
+    await settle(page);
+    check((await page.locator('.lightbox-palette').isVisible()) && (await page.locator('.lightbox-palette li').count()) === 4, 'archive: deep link to IP asset shows a four-swatch palette');
+    check((await page.locator('[data-lightbox-kind]').innerText()).trim().toLowerCase() === 'ip characters', 'archive: IP lightbox labels category without duplicate kind');
+    const swatches = await page.locator('.lightbox-palette code').allInnerTexts();
+    check(swatches.every((hex) => /^#[0-9a-f]{6}$/i.test(hex)), 'archive: palette swatches expose valid hex codes', swatches);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
   });
-  check(/blur\((20|24)px\)/.test(glass.nav.backdrop) && /blur\((20|24)px\)/.test(glass.work.backdrop) && /blur\((20|24)px\)/.test(glass.honor.backdrop) && /blur\((20|24)px\)/.test(glass.skill.backdrop) && /blur\((20|24)px\)/.test(glass.stat.backdrop), 'desktop: nav, work, honor, skill and stat cards all use frosted glass', glass.nav.backdrop);
-  check(glass.world.backgroundImage.includes('data:image/svg+xml') && glass.world.mixBlendMode === 'multiply', 'desktop: global matte paper grain overlay is active', glass.world.mixBlendMode);
-  const bodyText = await page.evaluate(() => getComputedStyle(document.querySelector('.work-card__summary')).color);
-  check(bodyText === 'rgb(74, 68, 60)', 'desktop: body copy stays deep ink on light paper', bodyText);
 
-  await shot(page, 'd-hero.png');
-
-  // Cookie notice appears after scroll, glass + drawer + persistence
-  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.62));
-  await page.waitForTimeout(1000);
-  check(await page.locator('.cookie-note').count() === 1, 'desktop: cookie notice appears after leaving the first screen');
-  const cookieInfo = await page.evaluate(() => {
-    const el = document.querySelector('.cookie-note');
-    const s = el ? getComputedStyle(el) : null;
-    return { backdrop: s?.backdropFilter, text: el?.textContent ?? '', expanded: el?.classList.contains('is-expanded') };
+  await group('about', async () => {
+    await go(page, '/about/');
+    check((await page.locator('h1').innerText()).startsWith('[ About me'), 'about: H1 uses the placeholder headline');
+    const ids = ['story', 'principles', 'capabilities', 'experience', 'education', 'recognition', 'now', 'beyond'];
+    const sectionIds = await page.locator('.about-section').evaluateAll((sections) => sections.map((section) => section.id));
+    check(sectionIds.join('|') === ids.join('|'), 'about: eight anchored sections in order', sectionIds);
+    check((await page.locator('.principle-card').count()) === 4, 'about: four principles render');
+    check((await page.locator('.capability-col').count()) === 3, 'about: three capability groups render');
+    check((await page.locator('.capability-item').count()) === 11, 'about: eleven capability rows render');
+    check((await page.locator('.exp-card').count()) === 4, 'about: four experience cards render');
+    check((await page.locator('.edu-item').count()) === 2, 'about: two education entries render');
+    check((await page.locator('.recognition-table tbody tr').count()) === 9, 'about: all nine recognition rows visible');
+    check((await page.locator('.now-item').count()) === 4, 'about: four Now items render');
+    const headers = (await page.locator('.recognition-table th').allInnerTexts()).map((text) => text.trim().toLowerCase());
+    check(headers.includes('type') && headers.includes('context / note'), 'about: recognition table headers are Type and Context / note', headers);
+    check((await page.locator('main details').count()) === 0, 'about: no hidden accordions');
+    const firstPrincipleLink = await page.locator('.principle-card a').first().getAttribute('href');
+    check(firstPrincipleLink === '/work/project-01/', 'about: principle evidence links to a case study', firstPrincipleLink);
+    check((await page.locator('.about-hero__actions a[download]').getAttribute('href')) === '/cv/placeholder-cv.pdf', 'about: CV download points to the placeholder PDF');
+    await scrollThrough(page);
+    const images = await allImagesLoaded(page);
+    check(images.length === 1 && images[0].ok, 'about: portrait/avatar loads');
+    await page.emulateMedia({ media: 'print' });
+    await settle(page);
+    const printStyles = await page.evaluate(() => {
+      const display = (selector) => getComputedStyle(document.querySelector(selector)).display;
+      return {
+        header: display('.site-header'),
+        footer: display('.site-footer'),
+        cta: display('.contact-cta'),
+        capabilities: display('#capabilities'),
+        body: getComputedStyle(document.body).backgroundColor,
+      };
+    });
+    check(printStyles.header === 'none' && printStyles.footer === 'none' && printStyles.cta === 'none', 'about: print styles hide chrome and contact CTA', printStyles);
+    check(printStyles.capabilities !== 'none' && printStyles.body === 'rgb(255, 255, 255)', 'about: print styles keep content and force white paper', printStyles);
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   });
-  check(/blur\(24px\)/.test(cookieInfo.backdrop), 'desktop: cookie notice uses frosted glass', cookieInfo.backdrop);
-  check(cookieInfo.text.includes('Cookie') || cookieInfo.text.includes('localStorage'), 'desktop: cookie copy explains local storage and no tracking');
-  await shot(page, 'd-cookie.png');
-  await page.locator('.cookie-note .btn-glass').click();
-  await page.waitForTimeout(500);
-  check((await page.locator('.cookie-note').getAttribute('class')).includes('is-expanded') && (await page.locator('.cookie-note__drawer li').count()) === 3, 'desktop: Customize expands pastel preferences drawer with 3 rows');
-  await shot(page, 'd-cookie-expanded.png');
-  await page.locator('.cookie-note .btn-primary').click();
-  await page.waitForFunction(() => !document.querySelector('.cookie-note'), null, { timeout: 3000 });
-  check((await page.evaluate(() => localStorage.getItem('prism:cookie-choice'))) === 'accepted', 'desktop: accepting cookie notice persists prism:cookie-choice');
 
-  // ---------- Works & six effect grammars ----------
-  await page.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(500);
-  check(await page.locator('.filter-chip').count() === 5, 'desktop: five category filters');
-  const effects = await page.locator('.work-card').evaluateAll((els) => els.map((el) => el.getAttribute('data-effect')));
-  check(effects.join(',') === 'bloom,focus,ripple,spring,slide,flow', 'desktop: six work cards carry bloom/focus/ripple/spring/slide/flow', effects);
+  await group('contact-form', async () => {
+    await go(page, '/contact/');
+    await waitForIsland(page);
+    const formAttrs = await page.locator('.contact-form').evaluate((form) => ({ action: form.getAttribute('action'), method: form.getAttribute('method'), enctype: form.getAttribute('enctype') }));
+    check(formAttrs.action === 'mailto:your.name@example.com' && formAttrs.method === 'post' && formAttrs.enctype === 'text/plain', 'contact: form carries a no-JS mailto fallback', formAttrs);
+    check((await page.locator('.contact-form .topic-chip').count()) === 4, 'contact: four topic choices render');
+    check((await page.locator('.contact-form [name="website"]').count()) === 1, 'contact: honeypot field exists');
+    await page.locator('.contact-form button[type="submit"]').click();
+    await settle(page);
+    const errorCount = await page.locator('.contact-form .field-error').count();
+    const summary = await page.locator('.form-summary').innerText().catch(() => '');
+    const activeId = await page.evaluate(() => document.activeElement?.id);
+    check(errorCount === 4 && summary.includes('fields still need attention') && activeId === 'contact-name', 'contact: empty submit shows 4 inline errors, summary and focuses name', { errorCount, activeId });
+    check((await page.locator('#contact-name').getAttribute('aria-invalid')) === 'true' && (await page.locator('#contact-name').getAttribute('aria-describedby')) === 'contact-name-error', 'contact: invalid name is wired with aria-invalid and aria-describedby');
 
-  await page.locator('.filter-chip').nth(1).click();
-  await page.waitForTimeout(800);
-  check((await page.locator('.works-cell').count()) === 2, 'desktop: Product & UI filter narrows to 2 works');
-  await page.locator('.filter-chip').nth(2).click();
-  await page.waitForTimeout(800);
-  const webTexts = await page.locator('.works-cell').allInnerTexts();
-  check(webTexts.length === 2 && webTexts.every((t) => /02|05/.test(t)), 'desktop: Web & Apps filter shows 2 works', webTexts.map((t) => t.slice(0, 24)));
-  await page.locator('.filter-chip').nth(3).click();
-  await page.waitForTimeout(400);
-  check((await page.locator('.works-cell').count()) === 1 && (await page.locator('.works-grid--solo').count()) === 1, 'desktop: single Brand result uses solo editorial layout');
-  await shot(page, 'd-works-solo.png');
-  await page.locator('.filter-chip').nth(4).click();
-  await page.waitForTimeout(800);
-  check((await page.locator('.works-cell').count()) === 1 && (await page.locator('.works-cell').innerText()).includes('04'), 'desktop: Motion & Lab filter shows 1 work');
-  await page.locator('.filter-chip').nth(0).click();
-  await page.waitForFunction(() => document.querySelectorAll('.works-cell').length === 6, null, { timeout: 4000 });
-  check((await page.locator('.filter-count').innerText()).includes('06'), 'desktop: clearing filter restores six works and count');
-  await page.waitForTimeout(650);
-  await shot(page, 'd-works.png');
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, delivered: true }) }));
+    await page.fill('#contact-name', 'Ada Lovelace');
+    await page.fill('#contact-email', 'ada@example.org');
+    await page.locator('.topic-chip', { hasText: 'Project brief' }).click();
+    await page.fill('#contact-message', 'I would like to discuss a product redesign for our team next quarter.');
+    await page.locator('.consent-label').click();
+    check((await page.locator('.field-error').count()) === 0, 'contact: live validation clears errors as fields become valid');
+    await page.locator('.contact-form button[type="submit"]').click();
+    await page.waitForSelector('.form-result', { timeout: 8000 });
+    const successTitle = await page.locator('.form-result h2').innerText();
+    check(successTitle === 'Message received.' && (await page.locator('.result-email').innerText()) === 'your.name@example.com', 'contact: successful API response renders the received state', successTitle);
+    await page.locator('.form-result button').click();
+    await page.waitForSelector('.contact-form');
+    check((await page.locator('#contact-name').inputValue()) === '', 'contact: Send another message resets the form');
+    await waitForIsland(page);
+    await page.unroute('**/api/contact');
 
-  const bloom = page.locator('.work-card[data-effect="bloom"]');
-  await bloom.scrollIntoViewIfNeeded();
-  await bloom.hover();
-  await page.waitForTimeout(550);
-  const bloomState = await bloom.evaluate((el) => ({ glow: getComputedStyle(el.querySelector('.work-card__bloom')).opacity, transform: getComputedStyle(el).transform }));
-  check(Number(bloomState.glow) > 0.8, 'desktop: bloom card expands pastel halo on hover', bloomState.glow);
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'MAIL_NOT_CONFIGURED' }) }));
+    await page.fill('#contact-name', 'Ada Lovelace');
+    await page.fill('#contact-email', 'ada@example.org');
+    await page.fill('#contact-message', 'Fallback path: this message should become a ready email draft.');
+    await page.locator('.consent-label').click();
+    await page.locator('.contact-form button[type="submit"]').click();
+    await page.waitForSelector('.form-result', { timeout: 8000 });
+    const fallbackTitle = await page.locator('.form-result h2').innerText();
+    const fallbackHref = await page.locator('.form-result a.btn').getAttribute('href');
+    check(fallbackTitle === 'Your email draft is ready.' && fallbackHref.startsWith('mailto:your.name@example.com?subject='), 'contact: 503 falls back to a prefilled mailto draft', { fallbackTitle, fallbackHref: fallbackHref?.slice(0, 52) });
+    check(fallbackHref.includes('Fallback%20path') && page.url().includes('/contact/'), 'contact: fallback draft contains the message and stays on the page');
+    await page.unroute('**/api/contact');
 
-  const focusCard = page.locator('.work-card[data-effect="focus"]');
-  const box = await focusCard.boundingBox();
-  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4);
-  await page.waitForTimeout(550);
-  const focusState = await page.evaluate(() => {
-    const card = document.querySelector('.work-card[data-effect="focus"]');
-    const other = document.querySelector('.work-card:not([data-effect="focus"])');
-    return { mx: card?.style.getPropertyValue('--mx'), washOpacity: getComputedStyle(card.querySelector('.work-card__wash')).opacity, otherOpacity: Number(getComputedStyle(other).opacity) };
+    await page.reload({ waitUntil: 'networkidle' });
+    await waitForIsland(page);
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'RATE_LIMITED' }) }));
+    await page.fill('#contact-name', 'Ada Lovelace');
+    await page.fill('#contact-email', 'ada@example.org');
+    await page.fill('#contact-message', 'Rate limited path: this message should surface the server error.');
+    await page.locator('.consent-label').click();
+    await page.locator('.contact-form button[type="submit"]').click();
+    await page.waitForSelector('.form-alert', { timeout: 8000 });
+    const alertText = await page.locator('.form-alert').innerText();
+    check(alertText.includes('The message could not be sent.'), 'contact: RATE_LIMITED shows the error alert', alertText.replace(/\s+/g, ' ').slice(0, 80));
+    await page.unroute('**/api/contact');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await waitForIsland(page);
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'VALIDATION', errors: { name: 'name_required' } }) }));
+    await page.fill('#contact-name', 'Ada Lovelace');
+    await page.fill('#contact-email', 'ada@example.org');
+    await page.fill('#contact-message', 'Server validation path: this message should show the returned field error.');
+    await page.locator('.consent-label').click();
+    await page.locator('.contact-form button[type="submit"]').click();
+    await page.waitForSelector('#contact-name-error', { timeout: 8000 });
+    const serverError = await page.locator('#contact-name-error').innerText();
+    check(serverError === 'Please enter your name.' && (await page.evaluate(() => document.activeElement?.id)) === 'contact-name', 'contact: 400 field errors map back to the input', serverError);
+    await page.unroute('**/api/contact');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await waitForIsland(page);
+    await page.locator('.contact-email-card [data-copy-email]').click();
+    await settle(page);
+    const statusText = await page.locator('.site-status').innerText();
+    const copied = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
+    check((statusText === 'Email copied' || statusText.includes('Could not copy')) && (copied === 'your.name@example.com' || statusText.includes('Could not copy')), 'contact: copy-email writes the address or reports a fallback', statusText);
+    const beforeSocial = page.url();
+    await page.locator('.social-list a').first().click();
+    await settle(page);
+    const socialToast = await page.locator('.site-status').innerText();
+    check(page.url() === beforeSocial && socialToast.includes('Placeholder link'), 'contact: placeholder social link is intercepted with an explanation', socialToast.slice(0, 60));
   });
-  check(Boolean(focusState.mx) && Number(focusState.washOpacity) > 0.8, 'desktop: focus card tracks pointer spotlight', focusState.washOpacity);
-  check(focusState.otherOpacity < 0.85, 'desktop: focus card softly dims sibling cards', focusState.otherOpacity);
-  await page.mouse.move(10, 10);
-  await page.waitForTimeout(450);
 
-  const rippleCard = page.locator('.work-card[data-effect="ripple"]');
-  await rippleCard.scrollIntoViewIfNeeded();
-  const rbox = await rippleCard.boundingBox();
-  await rippleCard.dispatchEvent('pointerdown', { pointerType: 'mouse', clientX: rbox.x + rbox.width * 0.55, clientY: rbox.y + rbox.height * 0.3, bubbles: true });
-  await page.waitForTimeout(120);
-  check(await page.locator('.work-card[data-effect="ripple"] .ripple-burst').count() === 1, 'desktop: ripple card spawns concentric water rings on press');
-  await page.waitForTimeout(1050);
+  /* =====================================================================
+     B. PALETTE PERSISTENCE, REDUCED MOTION, LEGACY HASHES, LOCALES, 404
+     ===================================================================== */
+  await group('palette-preferences', async () => {
+    await go(page, '/');
+    await page.locator('.footer-preferences [data-mood-option="porcelain"]').click();
+    await settle(page, 200);
+    let state = await page.evaluate(() => ({
+      mood: document.documentElement.dataset.mood,
+      bg: getComputedStyle(document.body).backgroundColor,
+      meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+      stored: localStorage.getItem('prism:mood'),
+      pressed: document.querySelector('.footer-preferences [data-mood-option="porcelain"]')?.getAttribute('aria-pressed'),
+      otherPressed: document.querySelector('.footer-preferences [data-mood-option="oat"]')?.getAttribute('aria-pressed'),
+    }));
+    check(state.mood === 'porcelain' && state.bg === 'rgb(245, 246, 242)' && state.meta === '#F5F6F2', 'palette: Porcelain switches paper background and theme-color', state);
+    check(state.stored === 'porcelain' && state.pressed === 'true' && state.otherPressed === 'false', 'palette: selection persists locally and updates aria-pressed');
+    await page.reload({ waitUntil: 'networkidle' });
+    state = await page.evaluate(() => ({ mood: document.documentElement.dataset.mood, bg: getComputedStyle(document.body).backgroundColor }));
+    check(state.mood === 'porcelain' && state.bg === 'rgb(245, 246, 242)', 'palette: Porcelain survives reload', state);
+    await page.locator('.footer-preferences [data-mood-option="clay"]').click();
+    await settle(page, 200);
+    state = await page.evaluate(() => ({
+      mood: document.documentElement.dataset.mood,
+      bg: getComputedStyle(document.body).backgroundColor,
+      meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+      stored: localStorage.getItem('prism:mood'),
+    }));
+    check(state.mood === 'clay' && state.bg === 'rgb(244, 237, 227)' && state.meta === '#F4EDE3' && state.stored === 'clay', 'palette: Rice & Clay switches and persists', state);
+    await page.locator('.footer-preferences [data-mood-option="oat"]').click();
+    await settle(page, 200);
+    check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat' && (await page.evaluate(() => localStorage.getItem('prism:mood'))) === 'oat', 'palette: Oat Garden restores the default');
 
-  const springCard = page.locator('.work-card[data-effect="spring"]');
-  await springCard.scrollIntoViewIfNeeded();
-  const sbox = await springCard.boundingBox();
-  await page.mouse.move(sbox.x + sbox.width * 0.25, sbox.y + sbox.height * 0.25);
-  await page.mouse.move(sbox.x + sbox.width * 0.72, sbox.y + sbox.height * 0.72, { steps: 4 });
-  await page.waitForTimeout(650);
-  const springState = await springCard.evaluate((el) => ({ tx: el.style.getPropertyValue('--tx'), ty: el.style.getPropertyValue('--ty'), transform: getComputedStyle(el).transform }));
-  check(springState.tx !== '' && springState.ty !== '' && springState.transform !== 'none', 'desktop: spring card follows pointer with damped shift', springState.tx + '/' + springState.ty);
-  await page.mouse.move(10, 10);
-
-  const slideCard = page.locator('.work-card[data-effect="slide"]');
-  await slideCard.scrollIntoViewIfNeeded();
-  await slideCard.hover();
-  await page.waitForTimeout(650);
-  const slideState = await slideCard.evaluate((el) => ({ wash: getComputedStyle(el.querySelector('.work-card__wash')).opacity, tag: getComputedStyle(el.querySelector('.work-card__effect-tag')).opacity }));
-  check(Number(slideState.wash) > 0.9 && Number(slideState.tag) > 0.9, 'desktop: slide card washes caption and meta into place', slideState);
-
-  const flowCard = page.locator('.work-card[data-effect="flow"]');
-  await flowCard.scrollIntoViewIfNeeded();
-  await flowCard.hover();
-  await page.waitForTimeout(450);
-  const flowState = await flowCard.evaluate((el) => {
-    const s = getComputedStyle(el, '::after');
-    return { opacity: s.opacity, animation: s.animationName };
+    const pre = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await pre.addInitScript(() => {
+      try { localStorage.setItem('prism:mood', 'clay'); } catch { /* ignore */ }
+    });
+    const prePage = await pre.newPage();
+    attach(prePage, 'preload-palette');
+    await go(prePage, '/');
+    const early = await prePage.evaluate(() => ({ mood: document.documentElement.dataset.mood, meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content') }));
+    check(early.mood === 'clay' && early.meta === '#F4EDE3', 'palette: stored Clay is applied before first paint via head script', early);
+    const paletteTexts = await prePage.locator('.footer-preferences .palette-option').allInnerTexts();
+    check(paletteTexts.length === 3 && paletteTexts.some((text) => text.includes('陶土')), 'palette: three options carry tiny Chinese accent labels', paletteTexts.map((text) => text.replace(/\s+/g, ' ')));
+    await pre.close();
   });
-  check(Number(flowState.opacity) > 0.85 && flowState.animation.includes('flowBorder'), 'desktop: flow card runs animated pastel border', flowState);
-  await page.mouse.move(10, 10);
 
-  // Ripple canvas exists on pointer click (background water-drop layer)
-  const canvasCount = await page.locator('.ripple-layer').count();
-  check(canvasCount === 1, 'desktop: Canvas 2D ripple layer is mounted');
-
-  // Placeholder direct link guard
-  const beforeUrl = page.url();
-  await page.locator('.work-card__direct').first().click();
-  await page.waitForTimeout(350);
-  check((await page.locator('.toast').count()) >= 1 && page.url() === beforeUrl, 'desktop: placeholder direct link explains itself via toast and never navigates');
-
-  // Work drawer
-  await page.locator('.work-card__open').first().click();
-  await page.waitForSelector('dialog.work-dialog[open]', { timeout: 3000 });
-  await page.waitForTimeout(600);
-  check((await page.locator('#work-dialog-title').innerText()).includes('[ PROJECT 01 TITLE ]') || (await page.locator('#work-dialog-title').innerText()).includes('[ WORK 01 TITLE ]'), 'desktop: work drawer opens selected case', await page.locator('#work-dialog-title').innerText());
-  const panelStyle = await page.evaluate(() => {
-    const s = getComputedStyle(document.querySelector('.work-panel'));
-    return { backdrop: s.backdropFilter, radius: s.borderRadius, height: Math.round(document.querySelector('.work-panel').getBoundingClientRect().height) };
+  await group('legacy-hashes', async () => {
+    const cases = [
+      ['/#work', '/work/'],
+      ['/#vault', '/archive/'],
+      ['/#about', '/about/'],
+      ['/#honors', '/about/#recognition'],
+      ['/#journey', '/about/#experience'],
+      ['/#contact', '/contact/'],
+      ['/zh/#work', '/zh/work/'],
+      ['/zh/#honors', '/zh/about/#recognition'],
+    ];
+    for (const [source, expected] of cases) {
+      await freshGo(page, source);
+      await page.waitForURL((target) => `${target.pathname}${target.hash}` === expected, { timeout: 8000 }).catch(() => {});
+      const actual = await page.evaluate(() => `${location.pathname}${location.hash}`);
+      check(actual === expected, `legacy: ${source} → ${expected}`, actual);
+    }
+    await go(page, '/');
+    await page.evaluate(() => { location.hash = '#vault'; });
+    await page.waitForURL((target) => target.pathname === '/archive/', { timeout: 8000 }).catch(() => {});
+    check(new URL(page.url()).pathname === '/archive/', 'legacy: in-page hashchange on home also redirects');
   });
-  check(/blur\((20|24)px\)/.test(panelStyle.backdrop), 'desktop: work drawer is a frosted paper sheet', panelStyle.backdrop);
-  const drawerCover = await page.evaluate(() => {
-    const box = document.querySelector('.wd-cover')?.getBoundingClientRect();
-    const img = document.querySelector('.wd-cover img');
-    return { h: Math.round(box?.height ?? 0), w: Math.round(box?.width ?? 0), loaded: Boolean(img?.complete && img?.naturalWidth > 100) };
+
+  await group('chinese-locale', async () => {
+    await go(page, '/zh/');
+    check((await page.getAttribute('html', 'lang')) === 'zh-CN', 'zh home: html lang is zh-CN');
+    check((await page.locator('h1').innerText()).includes('你的名字'), 'zh home: H1 uses the Chinese placeholder name');
+    check((await page.locator('.site-nav .nav-link').allInnerTexts()).join('|') === '作品|归档|关于', 'zh home: Chinese navigation labels');
+    check((await page.locator('.locale-link').innerText()) === 'EN', 'zh home: language switch offers EN');
+    const zhCta = await page.locator('.contact-cta h2').innerText();
+    check(/[\u4e00-\u9fff]/.test(zhCta) && !/Have a problem/.test(zhCta), 'zh home: closing CTA copy is localised', zhCta);
+    await scrollThrough(page);
+    const zhImages = await allImagesLoaded(page);
+    check(zhImages.length >= 7 && zhImages.every((image) => image.ok), 'zh home: lazy images load');
+    check(await page.locator('.header-cta').evaluate((el) => getComputedStyle(el).whiteSpace === 'nowrap'), 'zh home: header CTA stays on one line');
+
+    await go(page, '/zh/work/');
+    check((await page.locator('h1').innerText()).includes('案例'), 'zh work: Chinese H1 renders');
+    await page.locator('[data-filter="web"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 2 && new URL(page.url()).searchParams.get('category') === 'web', 'zh work: Web filter shows 2 projects and syncs URL');
+    check((await page.locator('[data-filter="web"]').innerText()).replace(/\s+/g, ' ').startsWith('网站与应用'), 'zh work: filter label is localised');
+
+    await go(page, '/zh/work/project-01/');
+    check((await page.locator('h1').innerText()) === '[ 项目 01 名称 ]', 'zh case: Chinese project title renders');
+    check((await page.locator('.decision-card').count()) === 3, 'zh case: flagship decisions render');
+    check((await page.locator('.locale-link').getAttribute('href')) === '/work/project-01/', 'zh case: language switch returns to the English case');
+    const zhToc = await page.locator('.case-toc h2').innerText();
+    check(zhToc.trim().length > 0 && /[\u4e00-\u9fff]/.test(zhToc), 'zh case: table of contents heading is Chinese', zhToc);
+
+    await go(page, '/zh/archive/');
+    await page.locator('.archive-tile[data-asset-id="ip-01"]').click();
+    await page.waitForSelector('#archive-dialog[open]');
+    await settle(page);
+    const zhTitle = await page.locator('#lightbox-title').innerText();
+    check(zhTitle.includes('IP') && zhTitle.includes('名称'), 'zh archive: IP lightbox title is localised', zhTitle);
+    check((await page.locator('.lightbox-meta dt').allInnerTexts()).join('|') === '媒介|年份|尺寸', 'zh archive: lightbox meta labels are Chinese');
+    check((await page.locator('[data-lightbox-close]').getAttribute('aria-label')) === '关闭资产查看', 'zh archive: close button label is Chinese');
+    await page.locator('[data-lightbox-close]').click();
+
+    await go(page, '/zh/about/');
+    check((await page.locator('h1').innerText()).startsWith('[ 关于我'), 'zh about: Chinese placeholder headline renders');
+    check((await page.locator('.recognition-table th').allInnerTexts()).map((text) => text.trim()).includes('类型'), 'zh about: recognition table headers localised');
+    check((await page.locator('.section-head, .about-section').count()) >= 8, 'zh about: eight content sections present');
+
+    await go(page, '/zh/contact/');
+    await waitForIsland(page);
+    check((await page.locator('h1').innerText()) === '开始一次交流。', 'zh contact: Chinese H1 renders');
+    check((await page.locator('.contact-form label[for="contact-name"]').innerText()).includes('姓名'), 'zh contact: form labels localised');
+    await page.locator('.contact-form button[type="submit"]').click();
+    await settle(page);
+    check((await page.locator('.field-error').count()) === 4, 'zh contact: client validation shows four Chinese errors');
+    const zhError = await page.locator('#contact-name-error').innerText();
+    check(/[\u4e00-\u9fff]/.test(zhError), 'zh contact: validation message is Chinese', zhError);
+
+    await go(page, '/zh/privacy/');
+    check((await page.locator('h1').innerText()) === '隐私与本地偏好', 'zh privacy: title localised');
+
+    await go(page, '/about/');
+    check((await page.locator('.locale-link').getAttribute('href')) === '/zh/about/', 'locale switch: /about/ links to /zh/about/');
+    await page.locator('.locale-link').click();
+    await page.waitForURL((target) => target.pathname === '/zh/about/');
+    check((await page.getAttribute('html', 'lang')) === 'zh-CN', 'locale switch: clicking EN/中文 navigates to the Chinese mirror');
   });
-  check(drawerCover.h > 300 && drawerCover.w > 400 && drawerCover.loaded, 'desktop: work drawer shows the full 4:3 pastel cover at the top', drawerCover);
-  await shot(page, 'd-work-drawer.png');
-  await page.locator('.case-nav--next').click();
-  await page.waitForFunction(() => /PROJECT 02|WORK 02/.test(document.getElementById('work-dialog-title')?.innerText ?? ''), null, { timeout: 3000 });
-  check(true, 'desktop: drawer next button navigates to the next case');
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog.work-dialog[open]'), null, { timeout: 3000 });
-  check(true, 'desktop: Escape closes work drawer');
-  const focusRestored = await page.evaluate(() => document.activeElement?.classList.contains('work-card__open') ?? false);
-  check(focusRestored, 'desktop: focus returns to the triggering work card after drawer close');
 
-  // Honors hover spotlight
-  await page.evaluate(() => document.getElementById('honors').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(600);
-  const honorCard = page.locator('.honor-card').first();
-  await honorCard.hover();
-  await page.waitForTimeout(500);
-  const honorGlow = await honorCard.evaluate((el) => getComputedStyle(el, '::before').opacity);
-  check(Number(honorGlow) > 0.8, 'desktop: honor card blooms with pastel spotlight on hover', honorGlow);
-  check((await page.locator('.honor-featured__title').innerText()).length > 0 && (await page.locator('.honor-card__note').count()) === 8, 'desktop: honor wall shows all eight notes visible');
-  check(await page.locator('.honor-featured .border-beam').count() === 1, 'desktop: featured honor carries pastel border beam');
-  await shot(page, 'd-honors.png');
-
-  // About skill ripple
-  await page.evaluate(() => document.getElementById('about').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(600);
-  const skill = page.locator('.skill-card').first();
-  await skill.scrollIntoViewIfNeeded();
-  const kbox = await skill.boundingBox();
-  await skill.dispatchEvent('pointerdown', { pointerType: 'mouse', clientX: kbox.x + kbox.width * 0.5, clientY: kbox.y + kbox.height * 0.4, bubbles: true });
-  await page.waitForTimeout(120);
-  check(await page.locator('.skill-card .ripple-burst').count() === 1, 'desktop: skill card answers press with water-drop ripple');
-  await page.waitForTimeout(1000);
-  await shot(page, 'd-about.png');
-
-  // Journey print
-  await page.evaluate(() => document.getElementById('journey').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(600);
-  check(await page.locator('.toolkit__row').count() === 4, 'desktop: toolkit shows 4 groups');
-  await shot(page, 'd-journey.png');
-  await page.emulateMedia({ media: 'print' });
-  const printState = await page.evaluate(() => ({
-    hero: getComputedStyle(document.getElementById('home')).display,
-    header: getComputedStyle(document.querySelector('.site-header')).display,
-    work: getComputedStyle(document.getElementById('work')).display,
-    journey: getComputedStyle(document.getElementById('journey')).display,
-    footer: getComputedStyle(document.querySelector('.site-footer')).display,
-    printHeader: getComputedStyle(document.querySelector('.print-header')).display,
-  }));
-  check(printState.hero === 'none' && printState.header === 'none' && printState.work === 'none' && printState.footer === 'none' && printState.journey === 'block' && printState.printHeader !== 'none', 'desktop: print stylesheet outputs only the CV journey', printState);
-  const pdfPath = path.join(OUT, 'print-cv.pdf');
-  await page.pdf({ path: pdfPath, format: 'A4', printBackground: true });
-  await page.emulateMedia({ media: 'screen' });
-  const pdfSize = statSync(pdfPath).size;
-  check(pdfSize > 20_000, `desktop: CV print exports a real PDF — ${Math.round(pdfSize / 1024)}KB`);
-
-  // Vault & asset drawer
-  await page.evaluate(() => document.getElementById('vault').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(650);
-  check(await page.locator('.vault-group').count() === 3 && await page.locator('.asset-card').count() === 8, 'desktop: vault shows three categories and eight assets without accordions');
-  const asset = page.locator('.asset-card').first();
-  await asset.hover();
-  await page.waitForTimeout(450);
-  const tintOpacity = await asset.evaluate((el) => getComputedStyle(el.querySelector('.asset-card__tint')).opacity);
-  check(Number(tintOpacity) > 0.8, 'desktop: asset card spotlight follows hover', tintOpacity);
-  await shot(page, 'd-vault.png');
-  await page.locator('.asset-card').nth(4).click();
-  await page.waitForSelector('dialog.asset-dialog[open]', { timeout: 3000 });
-  await page.waitForTimeout(900);
-  const video = await page.evaluate(() => {
-    const v = document.querySelector('.asset-dialog video');
-    return v ? { readyState: v.readyState, duration: v.duration, src: v.currentSrc } : null;
+  await group('not-found', async () => {
+    await go(page, '/404.html');
+    check((await page.locator('h1').innerText()) === 'This page has moved off the desk.', '404: custom page renders');
+    check((await page.locator('meta[name="robots"]').getAttribute('content')) === 'noindex,follow', '404: page is noindex,follow');
+    check((await page.locator('.not-found__actions a').count()) === 3, '404: home / work / contact recovery links');
+    await go(page, '/zh/404/');
+    check((await page.locator('h1').innerText()) === '这一页已经离开桌面了。' && (await page.getAttribute('html', 'lang')) === 'zh-CN', 'zh 404: Chinese custom page renders');
+    const response = await page.goto(url('definitely-missing/'), { waitUntil: 'domcontentloaded' });
+    check(response?.status() === 404 && (await page.locator('h1').innerText()).includes('moved off the desk'), '404: unknown path returns HTTP 404 with custom page', response?.status());
   });
-  check(Boolean(video && video.readyState >= 2 && Math.round(video.duration) === 6), 'desktop: demo MP4 actually decodes in drawer', video);
-  const firstAssetTitle = await page.locator('#asset-dialog-title').innerText();
-  await shot(page, 'd-asset-drawer.png');
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(350);
-  const nextAssetTitle = await page.locator('#asset-dialog-title').innerText();
-  check(nextAssetTitle !== firstAssetTitle, 'desktop: arrow key navigates assets', `${firstAssetTitle} → ${nextAssetTitle}`);
-  await page.keyboard.press('ArrowLeft');
-  await page.waitForTimeout(350);
-  check((await page.locator('#asset-dialog-title').innerText()) === firstAssetTitle, 'desktop: arrow key navigates back');
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog.asset-dialog[open]'), null, { timeout: 3000 });
-  await page.locator('.asset-card').nth(6).click();
-  await page.waitForSelector('dialog.asset-dialog[open]');
-  await page.waitForTimeout(500);
-  check(await page.locator('.asset-swatches li').count() === 4, 'desktop: IP drawer shows four-colour palette');
-  await shot(page, 'd-ip-drawer.png');
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog.asset-dialog[open]'));
 
-  // Overview drawer — 35 rows, direct case study & jump
-  await page.locator('.overview-btn').click();
-  await page.waitForSelector('dialog.overview-dialog[open]', { timeout: 3000 });
-  await page.waitForTimeout(700);
-  const ovCount = await page.locator('.overview__grid .ov-row').count();
-  check(ovCount === 35, 'desktop: overview lists all 35 items (6 works, 9 honors, 6 skills, 6 journey, 8 assets)', ovCount);
-  check(await page.locator('.overview__stats .ov-stat').count() === 4, 'desktop: overview shows four stat tiles');
-  const ovBackdrop = await page.evaluate(() => getComputedStyle(document.querySelector('.overview-panel')).backdropFilter);
-  check(/blur\((20|24)px\)/.test(ovBackdrop), 'desktop: overview drawer is frosted glass', ovBackdrop);
-  await shot(page, 'd-overview.png');
-  await page.locator('.overview__grid .ov-row').first().click();
-  await page.waitForSelector('dialog.work-dialog[open]', { timeout: 3000 });
-  check((await page.locator('#work-dialog-title').innerText()).includes('PROJECT 01') || (await page.locator('#work-dialog-title').innerText()).includes('WORK 01'), 'desktop: overview work row opens the matching case study');
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog.work-dialog[open]'));
-  await page.locator('.overview-btn').click();
-  await page.waitForSelector('dialog.overview-dialog[open]');
-  await page.waitForTimeout(400);
-  await page.locator('.overview__foot .btn-primary').click();
-  await page.waitForFunction(() => !document.querySelector('dialog.overview-dialog[open]'), null, { timeout: 3000 });
-  await page.waitForTimeout(900);
-  const contactScroll = await page.evaluate(() => {
-    const top = document.getElementById('contact').getBoundingClientRect().top;
-    return { top: Math.round(top), y: Math.round(window.scrollY) };
+  await group('reduced-motion', async () => {
+    const reduced = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const rp = await reduced.newPage();
+    attach(rp, 'reduced');
+    await go(rp, '/');
+    const state = await rp.evaluate(() => ({
+      matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      buttonTransition: getComputedStyle(document.querySelector('.btn--primary')).transitionDuration,
+      imageTransition: getComputedStyle(document.querySelector('.featured-media img')).transitionDuration,
+    }));
+    check(state.matches === true && state.scrollBehavior === 'auto', 'reduced motion: smooth scrolling is disabled', state);
+    const seconds = (value) => Math.max(...value.split(',').map((part) => parseFloat(part) * (part.includes('ms') ? 0.001 : 1)));
+    check(seconds(state.buttonTransition) <= 0.001 && seconds(state.imageTransition) <= 0.001, 'reduced motion: transition durations collapse to ~0', state.buttonTransition);
+    check((await rp.locator('.featured-title').first().isVisible()) && (await rp.locator('.featured-row').count()) === 3, 'reduced motion: all content remains visible without animation');
+    await reduced.close();
   });
-  check(contactScroll.y > 1000 && Math.abs(contactScroll.top) < 220, 'desktop: overview CTA closes drawer and jumps to contact', contactScroll);
-  await page.waitForTimeout(500);
-  await shot(page, 'd-contact.png');
-
-  // Contact form states
-  await page.locator('.contact-form').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  await page.locator('.contact-form button[type="submit"]').click();
-  await page.waitForTimeout(300);
-  const errCount = await page.locator('.contact-form .field-error').count();
-  check(errCount >= 4, 'desktop: empty contact submit shows inline errors', errCount);
-  check((await page.locator('#contact-name').getAttribute('aria-invalid')) === 'true', 'desktop: invalid field marked aria-invalid');
-  check((await page.evaluate(() => document.activeElement?.id)) === 'contact-name', 'desktop: focus jumps to first invalid field');
-  await shot(page, 'd-form-errors.png');
-
-  await page.fill('#contact-name', 'Ada Placeholder');
-  await page.fill('#contact-email', 'ada@example.com');
-  await page.locator('.topic-chip').nth(2).click();
-  await page.fill('#contact-message', 'Hello! This is an end-to-end test letter for the light pastel portfolio template.');
-  await page.locator('#contact-consent').check({ force: true });
-  await page.waitForTimeout(250);
-  check((await page.locator('.contact-form .field-error').count()) === 0, 'desktop: errors clear once fields are valid');
-  await page.waitForTimeout(2500);
-  await page.locator('.contact-form button[type="submit"]').click();
-  await page.waitForSelector('.form-result', { timeout: 5000 });
-  await page.waitForTimeout(300);
-  const successCanvas = await page.locator('canvas').count();
-  check((await page.locator('.form-result h3').innerText()).length > 0 && successCanvas >= 2, 'desktop: successful send shows result state and pastel confetti canvas', { canvases: successCanvas });
-  await shot(page, 'd-form-success.png');
-  await page.locator('.form-result .btn-primary').click();
-  await page.waitForSelector('.contact-form');
-  await page.waitForTimeout(300);
-
-  // Fallback via 503
-  apiMode = 'fallback';
-  await page.fill('#contact-name', 'Ada Placeholder');
-  await page.fill('#contact-email', 'ada@example.com');
-  await page.fill('#contact-message', 'Hello! This is a static-host fallback test letter when the API is unavailable.');
-  await page.locator('#contact-consent').check({ force: true });
-  await page.waitForTimeout(2800);
-  await page.locator('.contact-form button[type="submit"]').click();
-  await page.waitForSelector('.form-result', { timeout: 5000 });
-  await page.waitForTimeout(300);
-  check((await page.locator('.form-result__actions a').count()) === 1, 'desktop: 503 falls back to mailto draft action');
-  await shot(page, 'd-form-fallback.png');
-  await page.locator('.form-result .btn-primary').click();
-  await page.waitForSelector('.contact-form');
-  apiMode = 'success';
-
-  // Copy email + placeholder social
-  await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(400);
-  await page.locator('.contact__direct .btn').click();
-  await page.waitForTimeout(350);
-  const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
-  check(clip === 'your.name@example.com' || (await page.locator('.toast').count()) > 0, 'desktop: copy email writes placeholder address to clipboard', clip || 'toast');
-  const socialBefore = page.url();
-  await page.locator('.contact__socials a').first().click();
-  await page.waitForTimeout(300);
-  check(page.url() === socialBefore, 'desktop: placeholder social link does not navigate');
-
-  // Privacy drawer
-  await page.locator('.form-privacy .link-btn').click();
-  await page.waitForSelector('dialog.privacy-dialog[open]', { timeout: 3000 });
-  await page.waitForTimeout(450);
-  check(await page.locator('.privacy-list p').count() === 4, 'desktop: privacy drawer explains four points');
-  check(/blur\((20|24)px\)/.test(await page.evaluate(() => getComputedStyle(document.querySelector('.privacy-panel')).backdropFilter)), 'desktop: privacy drawer is frosted glass');
-  await shot(page, 'd-privacy.png');
-  await page.locator('.privacy-panel .btn-primary').click();
-  await page.waitForFunction(() => !document.querySelector('dialog.privacy-dialog[open]'), null, { timeout: 3000 });
-  check(true, 'desktop: privacy drawer closes');
-
-  // Moods: porcelain + clay + back to oat
-  const accentBefore = await page.evaluate(() => getComputedStyle(document.querySelector('.accent-a1')).getPropertyValue('--ca').trim());
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(450);
-  await page.locator('.site-header .mood-dot--porcelain').click();
-  await page.waitForTimeout(700);
-  const porcelain = await page.evaluate(() => ({
-    mood: document.documentElement.dataset.mood,
-    bg: getComputedStyle(document.body).backgroundColor,
-    accent: getComputedStyle(document.querySelector('.accent-a1')).getPropertyValue('--ca').trim(),
-    meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
-    stored: localStorage.getItem('prism:mood'),
-  }));
-  check(porcelain.mood === 'porcelain' && porcelain.bg === 'rgb(245, 246, 242)' && porcelain.meta === '#F5F6F2' && porcelain.stored === 'porcelain', 'desktop: Porcelain Sky mood switches, updates theme-color and persists', porcelain);
-  check(porcelain.accent !== accentBefore, 'desktop: mood switch swaps accent tokens', `${accentBefore} → ${porcelain.accent}`);
-  await shot(page, 'd-mood-porcelain.png');
-  await page.locator('.site-header .mood-dot--clay').click();
-  await page.waitForTimeout(700);
-  check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'clay' && (await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(244, 237, 227)', 'desktop: Rice & Clay mood switches to warm paper');
-  await shot(page, 'd-mood-clay.png');
-  await page.locator('.site-header .mood-dot--oat').click();
-  await page.waitForTimeout(500);
-  check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat', 'desktop: Aurora→Oat Garden mood restores');
-
-  // Language toggle
-  await page.locator('.lang-btn').click();
-  await page.waitForTimeout(450);
-  check((await page.evaluate(() => document.documentElement.lang)) === 'zh-CN' && (await page.locator('.hero__name').innerText()).includes('你的名字'), 'desktop: language toggle switches to complete Chinese UI');
-  await shot(page, 'd-zh-hero.png');
-  await page.locator('.lang-btn').click();
-  await page.waitForTimeout(450);
-  check((await page.evaluate(() => document.documentElement.lang)) === 'en' && (await page.locator('.hero__name').innerText()).includes('[ YOUR NAME ]'), 'desktop: toggling back restores English template');
-
-  // Footer & back to top
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await page.waitForTimeout(600);
-  check(await page.locator('.footer__credits li').count() === 7, 'desktop: footer lists open-source credits with licenses');
-  await shot(page, 'd-footer.png');
-  await page.locator('.footer__top').click();
-  await page.waitForFunction(() => window.scrollY < 160, null, { timeout: 4000 });
-  check(true, 'desktop: back-to-top returns to hero');
 
   await desktop.close();
 
-  /* ======================================================================
-     MOBILE 390×844 (touch)
-     ====================================================================== */
+  /* =====================================================================
+     C. MOBILE 390×844 (touch, DPR 2)
+     ===================================================================== */
   const mobile = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -509,148 +621,146 @@ try {
     hasTouch: true,
   });
   const mp = await mobile.newPage();
-  mp.on('console', (m) => {
-    if (m.type() === 'error' && !ignoreConsole(m.text())) consoleMessages.push(`[mobile] ${m.text()}`);
+  attach(mp, 'mobile');
+
+  await group('mobile-home-menu', async () => {
+    await go(mp, '/');
+    check(await noHorizontalOverflow(mp), 'mobile home: no horizontal overflow');
+    check(await mp.locator('[data-menu-open]').isVisible(), 'mobile home: menu toggle is visible');
+    check(!(await mp.locator('.site-nav').isVisible()), 'mobile home: desktop nav is hidden');
+    const heroSize = await mp.locator('.hero__name').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    check(heroSize >= 48 && heroSize <= 64, 'mobile home: hero name scales down for 390px', heroSize);
+    await mp.locator('[data-menu-open]').click();
+    await mp.waitForSelector('#mobile-menu[open]');
+    await settle(mp, 250);
+    check((await mp.locator('[data-menu-open]').getAttribute('aria-expanded')) === 'true', 'mobile menu: aria-expanded becomes true');
+    check((await mp.locator('#mobile-menu .mm-link').count()) === 4, 'mobile menu: four primary links (Work, Archive, About, Contact)');
+    check((await mp.locator('#mobile-menu .palette-option').count()) === 3, 'mobile menu: three light palettes available');
+    const menuOverflow = await mp.locator('#mobile-menu').evaluate((dialog) => {
+      const panel = dialog.querySelector('.mobile-menu__panel');
+      return panel.scrollWidth <= panel.clientWidth + 1;
+    });
+    check(menuOverflow, 'mobile menu: panel has no horizontal overflow');
+    await mp.keyboard.press('Escape');
+    await mp.waitForFunction(() => !document.querySelector('#mobile-menu[open]'));
+    check((await mp.locator('[data-menu-open]').getAttribute('aria-expanded')) === 'false', 'mobile menu: Escape closes and resets aria-expanded');
+    await mp.locator('[data-menu-open]').click();
+    await mp.waitForSelector('#mobile-menu[open]');
+    await mp.locator('#mobile-menu .mm-link', { hasText: 'Work' }).click();
+    await mp.waitForURL((target) => target.pathname === '/work/');
+    check(!(await mp.locator('#mobile-menu').evaluate((dialog) => dialog.open)), 'mobile menu: selecting Work navigates and closes the dialog');
+    check(await noHorizontalOverflow(mp), 'mobile work: no horizontal overflow');
+    const columns = await mp.locator('.work-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    check(columns === 1, 'mobile work: grid collapses to one column', columns);
+    await mp.locator('[data-filter="product"]').tap();
+    await settle(mp);
+    check((await mp.locator('.work-card:visible').count()) === 2, 'mobile work: touch filter works');
+    await mp.locator('[data-filter="all"]').tap();
+    await settle(mp);
+    await scrollThrough(mp);
+    const images = await allImagesLoaded(mp);
+    check(images.length === 6 && images.every((image) => image.ok), 'mobile work: all covers load after scroll');
   });
-  mp.on('pageerror', (e) => pageErrors.push(`[mobile] ${e.message}`));
-  await mp.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await mp.waitForSelector('.app.is-booted', { timeout: 20000 });
-  await mp.waitForTimeout(700);
-  check(await mp.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), 'mobile: no horizontal overflow at hero');
-  const kickerRect = await mp.locator('.hero__kicker').evaluate((el) => { const r = el.getBoundingClientRect(); return { right: Math.round(r.right), left: Math.round(r.left), width: Math.round(r.width) }; });
-  check(kickerRect.left >= 0 && kickerRect.right <= 390, 'mobile: hero kicker pill wraps inside the viewport', kickerRect);
-  check(await mp.locator('.menu-btn').isVisible() && !(await mp.locator('.nav-links').isVisible()), 'mobile: menu button visible and desktop nav hidden');
-  check(await mp.locator('.overview-btn span').isHidden(), 'mobile: overview button collapses to icon at 390px');
-  await shot(mp, 'm-hero.png');
-  await mp.evaluate(() => window.scrollTo(0, window.innerHeight * 0.6));
-  await mp.waitForTimeout(1000);
-  check(await mp.locator('.cookie-note').count() === 1, 'mobile: cookie slip appears after scroll');
-  await shot(mp, 'm-cookie.png');
-  await mp.locator('.cookie-note .btn-primary').click();
-  await mp.waitForFunction(() => !document.querySelector('.cookie-note'), null, { timeout: 3000 });
 
-  await mp.locator('.menu-btn').click();
-  await mp.waitForSelector('dialog.mobile-menu[open]', { timeout: 3000 });
-  await mp.waitForTimeout(500);
-  check(await mp.locator('.mm-link').count() === 7 && await mp.locator('.mobile-menu .mood-switch--labels .mood-dot').count() === 3, 'mobile: drawer menu lists 7 chapters and 3 light moods');
-  await shot(mp, 'm-menu.png');
-  await mp.locator('.mm-link[href="#work"]').click();
-  await mp.waitForFunction(() => !document.querySelector('dialog.mobile-menu[open]'), null, { timeout: 3000 });
-  await mp.waitForTimeout(900);
-  const workTop = await mp.evaluate(() => ({ top: document.getElementById('work').getBoundingClientRect().top, y: window.scrollY }));
-  check(workTop.y > 200 && workTop.top < 200, 'mobile: menu selection closes drawer and scrolls to Work', workTop);
-
-  check(await mp.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), 'mobile: no horizontal overflow at Work');
-  await mp.locator('.filter-chip').nth(1).click();
-  await mp.waitForFunction(() => document.querySelectorAll('.works-cell').length === 2, null, { timeout: 4000 });
-  check(true, 'mobile: filter chips work with touch');
-  await shot(mp, 'm-works.png');
-  await mp.locator('.filter-chip').nth(0).click();
-  await mp.waitForFunction(() => document.querySelectorAll('.works-cell').length === 6, null, { timeout: 4000 });
-  await mp.waitForTimeout(500);
-  await mp.locator('.work-card__open').first().click();
-  await mp.waitForSelector('dialog.work-dialog[open]', { timeout: 3000 });
-  await mp.waitForTimeout(600);
-  const mDrawer = await mp.evaluate(() => {
-    const d = document.querySelector('dialog.work-dialog').getBoundingClientRect();
-    const p = document.querySelector('.work-panel').getBoundingClientRect();
-    return { dlgW: Math.round(d.width), panelW: Math.round(p.width), sw: document.documentElement.scrollWidth, iw: window.innerWidth };
+  await group('mobile-archive-lightbox', async () => {
+    await go(mp, '/archive/');
+    check(await noHorizontalOverflow(mp), 'mobile archive: no horizontal overflow');
+    await mp.locator('.archive-tile[data-asset-id="image-01"]').scrollIntoViewIfNeeded();
+    await mp.locator('.archive-tile[data-asset-id="image-01"]').tap();
+    await mp.waitForSelector('#archive-dialog[open]');
+    await settle(mp, 450);
+    const panel = await mp.locator('.lightbox-panel').boundingBox();
+    check(Boolean(panel) && panel.width <= 391 && panel.height <= 845, 'mobile lightbox: panel fits 390×844 viewport', panel);
+    check(await mp.locator('[data-lightbox-close]').isVisible(), 'mobile lightbox: close button visible');
+    check(await mp.locator('[data-lightbox-media] img').isVisible(), 'mobile lightbox: asset image visible');
+    const nextButton = mp.locator('.lightbox-pager [data-lightbox-next]');
+    await nextButton.scrollIntoViewIfNeeded();
+    await settle(mp, 200);
+    const nextBox = await nextButton.boundingBox();
+    check(Boolean(nextBox) && nextBox.y + nextBox.height <= 845 && nextBox.x + nextBox.width <= 390, 'mobile lightbox: pager next button reachable inside viewport', nextBox);
+    await nextButton.tap();
+    await settle(mp, 350);
+    check((await mp.locator('#lightbox-title').innerText()) === '[ IMAGE 02 TITLE ]', 'mobile lightbox: tapping next steps to image-02');
+    const overflowInDialog = await mp.locator('.lightbox-panel').evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+    check(overflowInDialog, 'mobile lightbox: no horizontal overflow inside panel');
+    await mp.locator('[data-lightbox-close]').tap();
+    await mp.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
   });
-  check(mDrawer.panelW === 390 && mDrawer.dlgW === 390 && mDrawer.sw === 390, 'mobile: case drawer is a full-width glass sheet without overflow', mDrawer);
-  const mCoverH = await mp.locator('.wd-cover').evaluate((el) => Math.round(el.getBoundingClientRect().height));
-  check(mCoverH > 200, 'mobile: work drawer shows its cover before case copy', mCoverH);
-  await shot(mp, 'm-work-drawer.png');
-  await mp.locator('dialog.work-dialog .drawer-close').click();
-  await mp.waitForFunction(() => !document.querySelector('dialog.work-dialog[open]'));
 
-  await mp.evaluate(() => {
-    for (const id of ['honors', 'about', 'journey', 'vault', 'contact']) {
-      document.getElementById(id).scrollIntoView({ behavior: 'instant' });
-    }
+  await group('mobile-pages', async () => {
+    await go(mp, '/');
+    await scrollThrough(mp);
+    const homeImages = await allImagesLoaded(mp);
+    check(homeImages.length >= 7 && homeImages.every((image) => image.ok), 'mobile home: lazy media loads through the full page');
+    check(await noHorizontalOverflow(mp), 'mobile home: no overflow after scrolling to the footer');
+
+    await go(mp, '/work/project-01/');
+    check(await noHorizontalOverflow(mp), 'mobile case: no horizontal overflow');
+    check((await mp.locator('.case-metric').count()) === 3, 'mobile case: metrics stack visibly');
+    const metricColumns = await mp.locator('.case-metrics').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    check(metricColumns === 1, 'mobile case: metrics become a single column', metricColumns);
+    await mp.locator('.case-toc a[href="#decisions"]').tap();
+    await mp.waitForFunction(() => location.hash === '#decisions');
+    await settle(mp, 500);
+    const decisionTop = await mp.locator('#decisions').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    check(decisionTop >= 0 && decisionTop < 200, 'mobile case: TOC anchor lands below the header', decisionTop);
+
+    await go(mp, '/about/');
+    check(await noHorizontalOverflow(mp), 'mobile about: document has no horizontal overflow');
+    const tableWrap = await mp.locator('.table-scroll').evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+    check(tableWrap.scroll > tableWrap.client, 'mobile about: recognition table scrolls inside its wrapper', tableWrap);
+    await mp.locator('.about-section#capabilities').scrollIntoViewIfNeeded();
+    await settle(mp);
+    const capColumns = await mp.locator('.capability-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    check(capColumns === 1, 'mobile about: capability grid stacks to one column', capColumns);
+
+    await go(mp, '/contact/');
+    await waitForIsland(mp);
+    check(await noHorizontalOverflow(mp), 'mobile contact: no horizontal overflow');
+    await mp.locator('.contact-form button[type="submit"]').tap();
+    await settle(mp);
+    check((await mp.locator('.field-error').count()) === 4, 'mobile contact: tap submit shows four errors');
+    check(await noHorizontalOverflow(mp), 'mobile contact: error state still has no horizontal overflow');
+    const buttonBox = await mp.locator('.contact-form button[type="submit"]').boundingBox();
+    check(Boolean(buttonBox) && buttonBox.width >= 120 && buttonBox.height >= 46, 'mobile contact: submit button keeps a comfortable tap target', buttonBox);
   });
-  await mp.waitForTimeout(600);
-  check(await mp.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), 'mobile: sections traversed without horizontal overflow');
 
-  await mp.locator('.asset-card').nth(4).click();
-  await mp.waitForSelector('dialog.asset-dialog[open]', { timeout: 3000 });
-  await mp.waitForTimeout(700);
-  const mAsset = await mp.evaluate(() => {
-    const p = document.querySelector('.asset-panel').getBoundingClientRect();
-    return { pw: Math.round(p.width), ph: Math.round(p.height), sw: document.documentElement.scrollWidth, iw: window.innerWidth };
-  });
-  check(mAsset.sw === 390 && mAsset.pw === 390 && mAsset.ph >= 800, 'mobile: asset lightbox fits viewport', mAsset);
-  await shot(mp, 'm-asset-drawer.png');
-  await mp.keyboard.press('Escape');
-  await mp.waitForFunction(() => !document.querySelector('dialog.asset-dialog[open]'));
-
-  await mp.evaluate(() => window.scrollTo(0, 0));
-  await mp.waitForTimeout(300);
-  await mp.locator('.overview-btn').click();
-  await mp.waitForSelector('dialog.overview-dialog[open]', { timeout: 3000 });
-  await mp.waitForTimeout(650);
-  const mOverview = await mp.evaluate(() => {
-    const p = document.querySelector('.overview-panel').getBoundingClientRect();
-    return { w: Math.round(p.width), sw: document.documentElement.scrollWidth, rows: document.querySelectorAll('.overview__grid .ov-row').length };
-  });
-  check(mOverview.rows === 35 && mOverview.sw === 390, 'mobile: overview drawer lists all 35 rows without overflow', mOverview);
-  await shot(mp, 'm-overview.png');
-  await mp.locator('.overview-panel .overview__close').click();
-  await mp.waitForFunction(() => !document.querySelector('dialog.overview-dialog[open]'));
-
-  await mp.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant' }));
-  await mp.waitForTimeout(500);
-  await mp.locator('.contact-form button[type="submit"]').click();
-  await mp.waitForTimeout(300);
-  check(await mp.locator('.contact-form .field-error').count() >= 4, 'mobile: inline validation works on touch');
-  await shot(mp, 'm-contact-errors.png');
   await mobile.close();
 
-  /* ======================================================================
-     REDUCED MOTION
-     ====================================================================== */
-  const reducedCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-  const rp = await reducedCtx.newPage();
-  rp.on('pageerror', (e) => pageErrors.push(`[reduced] ${e.message}`));
-  const rStart = Date.now();
-  await rp.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await rp.waitForSelector('.app.is-booted', { timeout: 8000 });
-  const rBoot = Date.now() - rStart;
-  check(rBoot < 1800 && (await rp.locator('.preloader').count()) === 0, `reduced-motion: intro is skipped promptly — ${rBoot}ms`);
-  await rp.waitForTimeout(400);
-  const reducedState = await rp.evaluate(() => ({
-    ticker: getComputedStyle(document.querySelector('.ticker__track')).animationName,
-    beam: getComputedStyle(document.querySelector('.border-beam')).display,
-    tag: getComputedStyle(document.querySelector('.hero__tag')).animationName,
-    pulse: getComputedStyle(document.querySelector('.pulse-dot')).animationName,
-    line: getComputedStyle(document.querySelector('.line-inner')).transform,
-    ripple: document.querySelectorAll('.ripple-layer').length,
-    shader: document.querySelectorAll('.sky canvas').length,
-  }));
-  check(reducedState.ticker === 'none' && reducedState.beam === 'none' && reducedState.tag === 'none' && reducedState.pulse === 'none', 'reduced-motion: ticker, beam, floating tags and pulse are disabled', reducedState);
-  check(reducedState.line === 'none' && reducedState.ripple === 0, 'reduced-motion: hero lines are not translated and ripple layer is off', { line: reducedState.line, ripple: reducedState.ripple });
-  check(reducedState.shader >= 1, 'reduced-motion: shader still mounts as a static pastel frame or CSS fallback is used');
-  await shot(rp, 'reduced-hero.png');
-  await rp.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }));
-  await rp.waitForTimeout(500);
-  const cellVisible = await rp.evaluate(() => {
-    const el = document.querySelector('.works-cell');
-    const s = getComputedStyle(el);
-    return { opacity: s.opacity, transform: s.transform };
+  /* =====================================================================
+     D. ACCESSIBILITY — axe WCAG 2.1 A/AA on representative pages
+     ===================================================================== */
+  await group('axe-accessibility', async () => {
+    const actx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const ap = await actx.newPage();
+    attach(ap, 'axe');
+    const routes = ['/', '/work/', '/work/project-01/', '/work/project-04/', '/archive/', '/about/', '/contact/', '/privacy/', '/zh/', '/zh/work/', '/zh/about/', '/zh/contact/'];
+    for (const route of routes) {
+      await go(ap, route);
+      if (route.includes('/contact/')) await waitForIsland(ap);
+      await ap.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      const results = await new AxeBuilder({ page: ap }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const violations = results.violations.map((violation) => ({
+        id: violation.id,
+        impact: violation.impact,
+        nodes: violation.nodes.slice(0, 3).map((node) => node.target.join(' ')),
+      }));
+      check(violations.length === 0, `axe ${route}: 0 WCAG A/AA violations`, violations);
+    }
+    await actx.close();
   });
-  check(cellVisible.opacity === '1', 'reduced-motion: scrolled works become visible immediately', cellVisible);
-  await reducedCtx.close();
-} catch (error) {
-  failed += 1;
-  failures.push(`Unhandled: ${error.message}`);
-  console.log(`FAIL  Unhandled exception — ${error.stack?.split('\n').slice(0, 3).join(' | ')}`);
 } finally {
   await browser.close();
 }
 
 console.log('\n================ E2E SUMMARY ================');
 console.log(`checks passed: ${passed}/${passed + failed}`);
-if (failed > 0) console.log(`FAILED checks (${failed}):\n - ${failures.join('\n - ')}`);
-if (consoleMessages.length) console.log(`console errors observed (${consoleMessages.length}):\n - ${consoleMessages.slice(0, 6).join('\n - ')}`);
-else console.log('console errors observed: 0');
-console.log(`unexpected page errors: ${pageErrors.length}${pageErrors.length ? `\n - ${pageErrors.slice(0, 6).join('\n - ')}` : ''}`);
-process.exitCode = failed > 0 || pageErrors.length > 0 ? 1 : 0;
+console.log(`console errors observed: ${consoleErrors.length}`);
+if (consoleErrors.length) consoleErrors.slice(0, 12).forEach((line) => console.log(`  console: ${line}`));
+console.log(`unexpected page errors: ${pageErrors.length}`);
+if (pageErrors.length) pageErrors.slice(0, 12).forEach((line) => console.log(`  pageerror: ${line}`));
+if (failures.length) {
+  console.log('failed checks:');
+  failures.forEach((line) => console.log(`  - ${line}`));
+}
+if (failed > 0 || consoleErrors.length > 0 || pageErrors.length > 0) process.exit(1);
