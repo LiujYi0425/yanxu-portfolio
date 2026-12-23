@@ -4,6 +4,8 @@
 
 ![PRISM 首页](docs/screenshots/home-hero.jpg)
 
+在线版本（GitHub Pages）：https://liujyi0425.github.io/yanxu-portfolio/
+
 ## 这版解决什么
 
 v4 基于对优秀创作者作品集的共性研究，对前三个版本做了一次结构收敛：
@@ -123,7 +125,7 @@ public/          封面 SVG、归档素材、OG JPEG、占位 CV、图标、robo
 | 构建预算 | CSS **19.2 KB gzip**（原始 102,381 B ≤115 KB 闸门）；联系页 JS 70.1 KB gzip（含 React 运行时与表单）；归档脚本 1.8 KB gzip；其余页面 0 外部 JS（每页约 7.7 KB 内联脚本）；`dist` **2.37 MiB / 82 文件**（2,482,386 B ≤2.5 MB，余量约 17 KB） |
 | 内容校验 | 模板模式通过（4 领域合集 / 4 合作方式 / 302 条 UI 文案）；`ALLOW_PLACEHOLDERS=false` 仍预期失败 **941 项** |
 | 视觉巡检 | `tests/e2e/shoot.mjs` 输出新版桌面/移动/三氛围/滚动后截图；`docs/screenshots/` 更新为 **41 张 JPEG**（约 5.0 MB） |
-| 部署 | 本地预览已验证（`npm run preview`，端口 4173）；公网仍为 GitHub 账号侧 404，详见 [docs/测试报告.md](docs/测试报告.md) §9 |
+| 部署 | 公网已上线并实测：https://liujyi0425.github.io/yanxu-portfolio/ （200，部署为本次 Luminous Glass 构建）；Actions `51326723766` success、Pages `built`；此前探测误用缺少 `j` 的域名，详见 [docs/测试报告.md](docs/测试报告.md) §9 |
 
 > 本仓库是模板：内容占位符、示例邮箱、`example.com` 外链、占位简历 PDF 与演示素材均需替换后再对外发布。
 > 所有图形与视频均为本地/程序化生成的占位素材，不含 AI 生成照片、外部图片或受版权限制的 UI 素材。
