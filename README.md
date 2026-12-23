@@ -130,6 +130,7 @@ public/          封面 SVG、归档素材、OG JPEG、占位 CV、图标、robo
 - [部署与运维](docs/部署与运维.md)
 - [测试报告](docs/测试报告.md)
 - [研究参考与筛选](docs/研究参考与筛选.md)
+- [多领域创作者作品集：模块顺序与搭配方式研究](docs/作品集模块顺序与搭配研究.md)（60 站 / 650 作品样本；配套 [证据矩阵 CSV](docs/作品集模块样本矩阵.csv)）
 - 视觉截图：`docs/screenshots/`（29 张）
 - Figma 可导入矢量板：`docs/figma/prism-v4-moodboard.svg`、`docs/figma/prism-v4-components.svg`
 
