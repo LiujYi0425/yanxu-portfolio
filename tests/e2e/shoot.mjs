@@ -68,17 +68,26 @@ try {
   await shot(dp, 'shoot-home-hero.png');
   await full(dp, 'shoot-home-full.png');
   await at(dp, '#selected-title', 'shoot-home-selected.png');
+  await at(dp, '#recent-archive-title', 'shoot-home-archive.png');
   await at(dp, '#capabilities-title', 'shoot-home-capabilities.png');
   await at(dp, '#about-title', 'shoot-home-about.png');
-  await at(dp, '#recognition-preview-title', 'shoot-home-teasers.png');
+  await at(dp, '#evidence-title', 'shoot-home-evidence.png');
   await at(dp, '#contact-cta-title', 'shoot-home-contact.png');
 
   await go(dp, '/work/');
   await full(dp, 'shoot-work-full.png');
-  await dp.locator('[data-filter="brand"]').click();
+  await dp.locator('[data-filter="product"]').click();
+  await dp.locator('[data-format-filter="note"]').click();
   await settle(dp);
   await top(dp);
-  await shot(dp, 'shoot-work-filter-brand.png');
+  await shot(dp, 'shoot-work-dual-filter.png');
+
+  await go(dp, '/collaborate/');
+  await full(dp, 'shoot-collaborate-full.png');
+  await go(dp, '/collections/product/');
+  await full(dp, 'shoot-collection-product.png');
+  await go(dp, '/collections/motion/');
+  await shot(dp, 'shoot-collection-motion.png');
 
   await go(dp, '/work/project-01/');
   await full(dp, 'shoot-case-full.png');
@@ -87,8 +96,12 @@ try {
 
   await go(dp, '/archive/');
   await full(dp, 'shoot-archive-full.png');
+  await dp.locator('[data-collection-filter="brand"]').click();
+  await settle(dp);
   await top(dp);
-  await dp.locator('.archive-tile').first().click();
+  await shot(dp, 'shoot-archive-collection-filter.png');
+  await go(dp, '/archive/');
+  await dp.locator('.archive-tile[data-asset-id="image-01"]').click();
   await dp.waitForSelector('#archive-dialog[open]');
   await settle(dp, 650);
   await shot(dp, 'shoot-archive-lightbox.png');
@@ -104,6 +117,7 @@ try {
   await full(dp, 'shoot-about-full.png');
   await at(dp, '#story', 'shoot-about-story.png');
   await at(dp, '#capabilities', 'shoot-about-capabilities.png');
+  await at(dp, '#collaboration', 'shoot-about-collaboration.png');
   await at(dp, '#recognition', 'shoot-about-recognition.png');
 
   await go(dp, '/contact/');
@@ -160,6 +174,10 @@ try {
   await full(mp, 'shoot-mobile-work-full.png');
   await go(mp, '/work/project-01/');
   await shot(mp, 'shoot-mobile-case.png');
+  await go(mp, '/collaborate/');
+  await shot(mp, 'shoot-mobile-collaborate.png');
+  await go(mp, '/collections/product/');
+  await shot(mp, 'shoot-mobile-collection.png');
   await go(mp, '/archive/');
   await full(mp, 'shoot-mobile-archive-full.png');
   await mp.locator('.archive-tile').first().click();

@@ -1,14 +1,16 @@
-/** Archive filter + accessible lightbox dialog with hash deep links. */
+/** Archive filters (media type × field collection) + accessible lightbox with hash deep links. */
 export {};
 
 type ArchivePayload = {
   id: string; kind: 'image' | 'video' | 'ip'; title: string; alt: string; src: string; poster: string | null;
-  width: number; height: number; year: string; medium: string; size: string; duration: string | null;
-  palette: string[] | null; note: string; tags: string[]; categoryTitle: string;
+  width: number; height: number; year: string; added: string; medium: string; size: string; duration: string | null;
+  palette: string[] | null; note: string; tags: string[]; categoryTitle: string; collection: string;
+  collectionTitle: string; tools: string; provenance: string; license: string;
 };
 type Labels = {
   prev: string; next: string; image: string; video: string; ip: string; videoTip: string; unsupported: string;
   medium: string; year: string; size: string; duration: string; palette: string; note: string;
+  collection: string; added: string; tools: string; provenance: string; license: string;
 };
 
 const root = document.querySelector<HTMLElement>('[data-archive]');
@@ -17,9 +19,12 @@ const dialog = document.querySelector<HTMLDialogElement>('#archive-dialog');
 if (root && dataEl && dialog) {
   const all: ArchivePayload[] = JSON.parse(dataEl.textContent || '[]');
   const labels: Labels = JSON.parse(dialog.dataset.labels || '{}');
-  const filterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-type-filter]'));
+  const typeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-type-filter]'));
+  const collectionButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-collection-filter]'));
   const groups = Array.from(root.querySelectorAll<HTMLElement>('.archive-group'));
+  const tiles = Array.from(root.querySelectorAll<HTMLButtonElement>('.archive-tile'));
   const countEl = root.querySelector<HTMLElement>('[data-archive-count]');
+  const emptyEl = root.querySelector<HTMLElement>('[data-archive-empty]');
   const mediaWrap = dialog.querySelector<HTMLElement>('[data-lightbox-media]');
   const titleEl = dialog.querySelector<HTMLElement>('[data-lightbox-title]');
   const kindEl = dialog.querySelector<HTMLElement>('[data-lightbox-kind]');
@@ -35,7 +40,7 @@ if (root && dataEl && dialog) {
   let current = -1;
 
   const setMeta = (term: string, value: string) => {
-    if (!metaEl) return;
+    if (!metaEl || !value) return;
     const div = document.createElement('div');
     const dt = document.createElement('dt');
     dt.textContent = term;
@@ -79,9 +84,14 @@ if (root && dataEl && dialog) {
     if (pagerCount) pagerCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
     if (metaEl) {
       metaEl.replaceChildren();
+      setMeta(labels.collection, item.collectionTitle);
       setMeta(labels.medium, item.medium);
       setMeta(labels.year, item.year);
+      setMeta(labels.added, item.added);
       setMeta(labels.size, item.size);
+      setMeta(labels.tools, item.tools);
+      setMeta(labels.provenance, item.provenance);
+      setMeta(labels.license, item.license);
       if (item.duration) setMeta(labels.duration, item.duration);
     }
     if (paletteWrap && paletteList) {
@@ -162,38 +172,76 @@ if (root && dataEl && dialog) {
     if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
   });
 
-  const filterLabel = (type: string) => {
+  const allowedTypes = new Set(['all', ...typeButtons.map((button) => button.dataset.typeFilter || 'all')]);
+  const allowedCollections = new Set(['all', ...collectionButtons.map((button) => button.dataset.collectionFilter || 'all')]);
+  const readUrl = () => {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      type: params.get('type') || 'all',
+      collection: params.get('collection') || 'all',
+    };
+  };
+
+  const applyFilters = (requested: { type: string; collection: string }, updateUrl: boolean) => {
+    const type = allowedTypes.has(requested.type) ? requested.type : 'all';
+    const collection = allowedCollections.has(requested.collection) ? requested.collection : 'all';
     let visible = 0;
-    groups.forEach((group) => {
-      const match = type === 'all' || group.dataset.kind === type;
-      group.hidden = !match;
-      if (match) visible += group.querySelectorAll('.archive-tile').length;
+
+    tiles.forEach((tile) => {
+      const group = tile.closest<HTMLElement>('.archive-group');
+      const match =
+        (type === 'all' || group?.dataset.kind === type) &&
+        (collection === 'all' || tile.dataset.collection === collection);
+      tile.hidden = !match;
+      if (match) visible += 1;
     });
-    filterButtons.forEach((button) => {
+    groups.forEach((group) => {
+      const anyVisible = Array.from(group.querySelectorAll<HTMLButtonElement>('.archive-tile')).some((tile) => !tile.hidden);
+      group.hidden = !anyVisible;
+    });
+
+    typeButtons.forEach((button) => {
       const on = (button.dataset.typeFilter || 'all') === type;
       button.setAttribute('aria-pressed', String(on));
       button.classList.toggle('is-active', on);
     });
+    collectionButtons.forEach((button) => {
+      const on = (button.dataset.collectionFilter || 'all') === collection;
+      button.setAttribute('aria-pressed', String(on));
+      button.classList.toggle('is-active', on);
+    });
+
     if (countEl) {
       const template = countEl.dataset.template || '{n} / {total}';
       const pad = (value: number) => String(value).padStart(2, '0');
       countEl.textContent = template.replace('{n}', pad(visible)).replace('{total}', pad(all.length));
     }
-  };
-  const applyType = (type: string, updateUrl: boolean) => {
-    const allowed = ['all', 'images', 'motion', 'ip'];
-    const value = allowed.includes(type) ? type : 'all';
-    filterLabel(value);
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+
     if (updateUrl) {
       const url = new URL(window.location.href);
-      if (value === 'all') url.searchParams.delete('type');
-      else url.searchParams.set('type', value);
+      if (type === 'all') url.searchParams.delete('type');
+      else url.searchParams.set('type', type);
+      if (collection === 'all') url.searchParams.delete('collection');
+      else url.searchParams.set('collection', collection);
       history.replaceState(null, '', url);
     }
   };
-  filterButtons.forEach((button) => button.addEventListener('click', () => applyType(button.dataset.typeFilter || 'all', true)));
-  window.addEventListener('popstate', () => applyType(new URLSearchParams(window.location.search).get('type') || 'all', false));
-  applyType(new URLSearchParams(window.location.search).get('type') || 'all', false);
+
+  typeButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const state = readUrl();
+      applyFilters({ type: button.dataset.typeFilter || 'all', collection: state.collection }, true);
+    }),
+  );
+  collectionButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const state = readUrl();
+      applyFilters({ type: state.type, collection: button.dataset.collectionFilter || 'all' }, true);
+    }),
+  );
+  window.addEventListener('popstate', () => applyFilters(readUrl(), false));
+  applyFilters(readUrl(), false);
 
   const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
   if (hashId) {

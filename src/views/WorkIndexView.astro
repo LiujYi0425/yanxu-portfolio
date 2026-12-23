@@ -1,9 +1,11 @@
 ---
 import type { Locale } from '../types';
-import { getUi, orderedWorks, siteData, worksData } from '../lib/content';
+import { collectionsData, getUi, orderedWorks, siteData, worksData } from '../lib/content';
 import { localizedPath } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import CollectionCard from '../components/CollectionCard.astro';
 import Icon from '../components/Icon.astro';
 
 interface Props { locale: Locale; }
@@ -12,6 +14,14 @@ const t = getUi(locale);
 const works = orderedWorks();
 const categories = worksData.categories;
 const countFor = (id: string) => (id === 'all' ? works.length : works.filter((work) => work.category === id).length);
+const formatFor = (work: (typeof works)[number]) => (work.tier === 'flagship' ? 'case' : 'note');
+const formats = [
+  { id: 'all', label: t.work.formatAll },
+  { id: 'case', label: t.work.formatCase },
+  { id: 'note', label: t.work.formatNote },
+];
+const formatCount = (id: string) => (id === 'all' ? works.length : works.filter((work) => formatFor(work) === id).length);
+const pad = (value: number) => String(value).padStart(2, '0');
 const title = `${t.work.eyebrow} — ${siteData.brand.mark}`;
 ---
 
@@ -20,41 +30,70 @@ const title = `${t.work.eyebrow} — ${siteData.brand.mark}`;
     <header class="page-head">
       <p class="eyebrow">
         <i class="eyebrow__dot" aria-hidden="true"></i>
-        {t.work.eyebrow} · {String(works.length).padStart(2, '0')}
+        {t.work.eyebrow} · {pad(works.length)}
         <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.work}</span>
       </p>
       <h1 class="page-head__title">{t.work.title}</h1>
       <p class="page-head__lead">{worksData.intro[locale]}</p>
     </header>
 
+    <section class="collection-index" aria-labelledby="work-collections-title">
+      <SectionHeading
+        eyebrow={t.work.collectionsEyebrow}
+        title={t.work.collectionsTitle}
+        lead={collectionsData.intro[locale]}
+        glyph={t.accents.folio}
+        id="work-collections-title"
+      />
+      <div class="collection-strip">
+        {collectionsData.items.map((collection) => <CollectionCard collection={collection} locale={locale} />)}
+      </div>
+    </section>
+
     <div data-work-index>
       <noscript><style>.work-toolbar { display: none; }</style></noscript>
       <div class="work-toolbar">
-        <div class="filter-group" role="group" aria-label={t.work.filterLabel}>
-          {categories.map((category) => (
+        <div class="toolbar-row">
+          <div class="filter-group" role="group" aria-label={t.work.filterLabel}>
+            {categories.map((category) => (
+              <button
+                type="button"
+                class:list={['filter-chip', category.id === 'all' && 'is-active']}
+                data-filter={category.id}
+                aria-pressed={category.id === 'all' ? 'true' : 'false'}
+              >
+                {locale === 'zh' ? category.zh : category.en}
+                <span class="filter-chip__count">{pad(countFor(category.id))}</span>
+              </button>
+            ))}
+          </div>
+          <p class="toolbar-count" aria-live="polite">
+            {t.work.showing}{' '}
+            <span
+              data-work-count
+              data-template={`{n} / {total} ${t.work.countUnit}`}
+            >{`${pad(works.length)} / ${pad(works.length)} ${t.work.countUnit}`}</span>
+          </p>
+        </div>
+        <div class="filter-group filter-group--format" role="group" aria-label={t.work.formatLabel}>
+          {formats.map((format) => (
             <button
               type="button"
-              class:list={['filter-chip', category.id === 'all' && 'is-active']}
-              data-filter={category.id}
-              aria-pressed={category.id === 'all' ? 'true' : 'false'}
+              class:list={['filter-chip', format.id === 'all' && 'is-active']}
+              data-format-filter={format.id}
+              aria-pressed={format.id === 'all' ? 'true' : 'false'}
             >
-              {locale === 'zh' ? category.zh : category.en}
-              <span class="filter-chip__count">{String(countFor(category.id)).padStart(2, '0')}</span>
+              {format.label}
+              <span class="filter-chip__count">{pad(formatCount(format.id))}</span>
             </button>
           ))}
         </div>
-        <p class="toolbar-count" aria-live="polite">
-          {t.work.showing}{' '}
-          <span
-            data-work-count
-            data-template={`{n} / {total} ${t.work.countUnit}`}
-          >{`${String(works.length).padStart(2, '0')} / ${String(works.length).padStart(2, '0')} ${t.work.countUnit}`}</span>
-        </p>
       </div>
 
       <div class="work-grid">
         {works.map((work) => <ProjectCard work={work} locale={locale} />)}
       </div>
+      <p class="work-empty" data-work-empty hidden>{t.work.empty}</p>
     </div>
 
     <p class="no-js-hint" style="margin-top: 32px">

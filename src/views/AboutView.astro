@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../types';
-import { aboutData, getUi, siteData } from '../lib/content';
+import { aboutData, collaborateData, getUi, siteData } from '../lib/content';
 import { localizedPath, withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
@@ -10,6 +10,7 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = getUi(locale);
 const contactPath = localizedPath(locale, '/contact/');
+const collaboratePath = localizedPath(locale, '/collaborate/');
 const archivePath = localizedPath(locale, '/archive/');
 const worksPath = localizedPath(locale, '/work/');
 ---
@@ -43,7 +44,7 @@ const worksPath = localizedPath(locale, '/work/');
         <p class="about-hero__role">{siteData.profile.role[locale]}</p>
         <p class="about-hero__lead">{aboutData.lead[locale]}</p>
         <div class="about-hero__actions">
-          <a class="btn btn--primary" href={contactPath}>
+          <a class="btn btn--primary" href={collaboratePath}>
             {t.about.contactCta}
             <Icon name="arrow-right" size={15} />
           </a>
@@ -117,9 +118,46 @@ const worksPath = localizedPath(locale, '/work/');
       </div>
     </section>
 
+    <section class="about-section" id="collaboration" aria-labelledby="collaboration-title">
+      <div class="about-section__label">
+        <span class="mini-label">04 — {t.about.collaborationTitle}</span>
+        <h2 id="collaboration-title">{t.about.collaborationTitle}</h2>
+        <p>{t.about.collaborationLead}</p>
+      </div>
+      <div class="about-section__content">
+        <div class="collaboration-teaser">
+          <ol class="collab-summary-list">
+            {collaborateData.engagements.map((item) => (
+              <li>
+                <span class="mini-label">{item.index}</span>
+                <h3>{item.title[locale]}</h3>
+                <p>{item.summary[locale]}</p>
+              </li>
+            ))}
+          </ol>
+          <a class="btn btn--primary" href={collaboratePath}>
+            {t.about.collaborationCta}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="now" aria-labelledby="now-title">
+      <div class="about-section__label">
+        <span class="mini-label">05 — {t.about.nowTitle}</span>
+        <h2 id="now-title">{aboutData.now.title[locale]}</h2>
+      </div>
+      <div class="about-section__content">
+        <div class="now-grid">
+          {aboutData.now.items.map((item) => <p class="now-item">{item[locale]}</p>)}
+        </div>
+      </div>
+    </section>
+
     <section class="about-section" id="experience" aria-labelledby="experience-title">
       <div class="about-section__label">
-        <span class="mini-label">04 — {t.accents.cv}</span>
+        <span class="mini-label">06 — {t.accents.cv}</span>
         <h2 id="experience-title">{t.about.experienceTitle}</h2>
         <p>{t.about.experienceLead}</p>
       </div>
@@ -145,7 +183,7 @@ const worksPath = localizedPath(locale, '/work/');
 
     <section class="about-section" id="education" aria-labelledby="education-title">
       <div class="about-section__label">
-        <span class="mini-label">05 — {t.about.educationTitle}</span>
+        <span class="mini-label">07 — {t.about.educationTitle}</span>
         <h2 id="education-title">{t.about.educationTitle}</h2>
       </div>
       <div class="about-section__content">
@@ -164,7 +202,7 @@ const worksPath = localizedPath(locale, '/work/');
 
     <section class="about-section" id="recognition" aria-labelledby="recognition-title">
       <div class="about-section__label">
-        <span class="mini-label">06 — {t.accents.honor}</span>
+        <span class="mini-label">08 — {t.accents.honor}</span>
         <h2 id="recognition-title">{t.about.recognitionTitle}</h2>
         <p>{t.about.recognitionLead}</p>
       </div>
@@ -173,21 +211,9 @@ const worksPath = localizedPath(locale, '/work/');
       </div>
     </section>
 
-    <section class="about-section" id="now" aria-labelledby="now-title">
-      <div class="about-section__label">
-        <span class="mini-label">07 — {t.about.nowTitle}</span>
-        <h2 id="now-title">{aboutData.now.title[locale]}</h2>
-      </div>
-      <div class="about-section__content">
-        <div class="now-grid">
-          {aboutData.now.items.map((item) => <p class="now-item">{item[locale]}</p>)}
-        </div>
-      </div>
-    </section>
-
     <section class="about-section" id="beyond" aria-labelledby="beyond-title">
       <div class="about-section__label">
-        <span class="mini-label">08 — {t.about.offClockTitle}</span>
+        <span class="mini-label">09 — {t.about.offClockTitle}</span>
         <h2 id="beyond-title">{t.about.offClockTitle}</h2>
       </div>
       <div class="about-section__content">
@@ -208,8 +234,8 @@ const worksPath = localizedPath(locale, '/work/');
         <p>{siteData.contact.lead[locale]}</p>
       </div>
       <div class="contact-cta__actions">
-        <a class="btn btn--primary btn--lg" href={contactPath}>
-          {t.home.contactCta}
+        <a class="btn btn--primary btn--lg" href={collaboratePath}>
+          {t.about.collaborationCta}
           <Icon name="arrow-right" size={16} />
         </a>
         <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
@@ -219,6 +245,8 @@ const worksPath = localizedPath(locale, '/work/');
       <a class="link-arrow" href={worksPath}>{t.work.eyebrow} <Icon name="arrow-right" size={14} /></a>
       <span aria-hidden="true"> · </span>
       <a class="link-arrow" href={archivePath}>{t.archive.eyebrow} <Icon name="arrow-right" size={14} /></a>
+      <span aria-hidden="true"> · </span>
+      <a class="link-arrow" href={contactPath}>{t.nav.contact} <Icon name="arrow-right" size={14} /></a>
     </p>
   </section>
 </BaseLayout>

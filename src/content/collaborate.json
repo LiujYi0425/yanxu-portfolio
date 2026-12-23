@@ -1,0 +1,214 @@
+{
+  "eyebrow": {
+    "en": "[ Collaboration · placeholder ]",
+    "zh": "[ 合作方式 · 占位 ]"
+  },
+  "title": {
+    "en": "[ Let's make something useful together ]",
+    "zh": "[ 一起把想法做成可用的东西 ]"
+  },
+  "lead": {
+    "en": "[ Two or three lines on what you collaborate on, the projects you like, and how you work. Replace before launch. ]",
+    "zh": "[ 用两到三行说明你可以合作的范围、偏好的项目类型和工作方式。上线前替换为真实说明。 ]"
+  },
+  "status": {
+    "en": "[ Collaboration status & booking window placeholder ]",
+    "zh": "[ 合作状态与档期占位 ]"
+  },
+  "engagements": [
+    {
+      "id": "project",
+      "index": "01",
+      "title": {
+        "en": "[ Project collaboration ]",
+        "zh": "[ 项目合作 ]"
+      },
+      "summary": {
+        "en": "[ For end-to-end projects that go from an unclear brief to a shipped result. ]",
+        "zh": "[ 适合从模糊需求推进到上线结果的完整项目。 ]"
+      },
+      "output": {
+        "en": "[ Deliverables placeholder: scope, prototype, build, handoff ]",
+        "zh": "[ 可交付成果占位：范围、原型、实现、交接 ]"
+      }
+    },
+    {
+      "id": "commission",
+      "index": "02",
+      "title": {
+        "en": "[ Commission & licensing ]",
+        "zh": "[ 委托与授权 ]"
+      },
+      "summary": {
+        "en": "[ For illustration, visual assets or existing work that needs a license. ]",
+        "zh": "[ 适合插画、视觉素材，或需要授权的既有作品。 ]"
+      },
+      "output": {
+        "en": "[ Deliverables placeholder: files, formats, usage terms ]",
+        "zh": "[ 可交付成果占位：文件、规格、使用条款 ]"
+      }
+    },
+    {
+      "id": "workshop",
+      "index": "03",
+      "title": {
+        "en": "[ Workshops & talks ]",
+        "zh": "[ 工作坊与分享 ]"
+      },
+      "summary": {
+        "en": "[ For teams that want to learn a method through a small, concrete session. ]",
+        "zh": "[ 适合希望通过小规模、具体练习掌握方法的团队。 ]"
+      },
+      "output": {
+        "en": "[ Deliverables placeholder: session, exercises, notes ]",
+        "zh": "[ 可交付成果占位：课程、练习、讲义 ]"
+      }
+    },
+    {
+      "id": "advisory",
+      "index": "04",
+      "title": {
+        "en": "[ Short advisory ]",
+        "zh": "[ 短期顾问 ]"
+      },
+      "summary": {
+        "en": "[ For a focused review of direction, feasibility or a prototype with clear next steps. ]",
+        "zh": "[ 适合对方向、可行性或原型做聚焦评审，并给出清晰下一步。 ]"
+      },
+      "output": {
+        "en": "[ Deliverables placeholder: findings, priorities, next steps ]",
+        "zh": "[ 可交付成果占位：发现、优先级、下一步 ]"
+      }
+    }
+  ],
+  "prepareTitle": {
+    "en": "[ What to send before we talk ]",
+    "zh": "[ 沟通前可以先准备什么 ]"
+  },
+  "prepareLead": {
+    "en": "[ A few details make the first reply more useful than a long pitch. ]",
+    "zh": "[ 几项具体信息，比长篇介绍更能帮助我给出有用的第一次回复。 ]"
+  },
+  "checklist": [
+    {
+      "en": "[ The goal: what should be different after this project? ]",
+      "zh": "[ 目标：这个项目完成后，什么应该变得不同？ ]"
+    },
+    {
+      "en": "[ Context: who is involved, what exists now and what is constrained? ]",
+      "zh": "[ 背景：涉及谁、现在有什么、存在哪些限制？ ]"
+    },
+    {
+      "en": "[ Timing: important dates, dependencies and your decision window? ]",
+      "zh": "[ 时间：关键日期、依赖项与你的决策窗口？ ]"
+    },
+    {
+      "en": "[ References and links: examples you like, files or a current URL? ]",
+      "zh": "[ 参考与链接：喜欢的例子、现有文件或当前网址？ ]"
+    }
+  ],
+  "process": [
+    {
+      "index": "01",
+      "title": {
+        "en": "[ Align on the goal ]",
+        "zh": "[ 对齐目标 ]"
+      },
+      "desc": {
+        "en": "[ We frame the problem, audience, constraints and what success means. ]",
+        "zh": "[ 一起明确问题、受众、约束，以及什么算成功。 ]"
+      }
+    },
+    {
+      "index": "02",
+      "title": {
+        "en": "[ Shape the direction ]",
+        "zh": "[ 确定方向 ]"
+      },
+      "desc": {
+        "en": "[ We compare a small set of routes and choose one with evidence and taste. ]",
+        "zh": "[ 对比少量可行路径，用证据与判断选定方向。 ]"
+      }
+    },
+    {
+      "index": "03",
+      "title": {
+        "en": "[ Make and test ]",
+        "zh": "[ 制作与验证 ]"
+      },
+      "desc": {
+        "en": "[ I work in visible increments so feedback arrives while it can still change the result. ]",
+        "zh": "[ 以可见的增量推进，让反馈在还能改变结果时到达。 ]"
+      }
+    },
+    {
+      "index": "04",
+      "title": {
+        "en": "[ Hand off and reflect ]",
+        "zh": "[ 交付与复盘 ]"
+      },
+      "desc": {
+        "en": "[ Files, notes and open questions are handed over so the work stays usable. ]",
+        "zh": "[ 交付文件、说明与未决问题，让成果后续仍然可用。 ]"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-01",
+      "question": {
+        "en": "[ What kinds of projects are a good fit? ]",
+        "zh": "[ 哪些项目比较适合你？ ]"
+      },
+      "answer": {
+        "en": "[ Replace with the scope, industries and engagement sizes you actually take on. ]",
+        "zh": "[ 替换为你真实承接的范围、行业与合作规模。 ]"
+      }
+    },
+    {
+      "id": "faq-02",
+      "question": {
+        "en": "[ How do you price and schedule work? ]",
+        "zh": "[ 如何报价与安排档期？ ]"
+      },
+      "answer": {
+        "en": "[ Replace with how you scope, estimate and phase work; avoid invented numbers until they are real. ]",
+        "zh": "[ 替换为你如何界定范围、估算与分阶段推进；在数字真实前不要编造。 ]"
+      }
+    },
+    {
+      "id": "faq-03",
+      "question": {
+        "en": "[ Who owns the output and how can it be used? ]",
+        "zh": "[ 成果归属与使用范围如何约定？ ]"
+      },
+      "answer": {
+        "en": "[ Replace with your default ownership, licensing and portfolio-usage terms. ]",
+        "zh": "[ 替换为你默认的归属、授权与作品集展示条款。 ]"
+      }
+    },
+    {
+      "id": "faq-04",
+      "question": {
+        "en": "[ What happens if the scope changes? ]",
+        "zh": "[ 如果范围变化怎么办？ ]"
+      },
+      "answer": {
+        "en": "[ Replace with how you handle changes, pauses and handoff if priorities shift. ]",
+        "zh": "[ 替换为优先级变化时，你如何处理变更、暂停与交接。 ]"
+      }
+    }
+  ],
+  "ctaTitle": {
+    "en": "[ Ready to compare notes? ]",
+    "zh": "[ 准备好聊聊了吗？ ]"
+  },
+  "ctaLead": {
+    "en": "[ Send the context and goal through the contact form, or email directly. ]",
+    "zh": "[ 通过联系表单发来背景与目标，或直接发邮件。 ]"
+  },
+  "ctaNote": {
+    "en": "[ Reply window placeholder: usually within two working days. ]",
+    "zh": "[ 回复时间占位：通常两个工作日内。 ]"
+  }
+}

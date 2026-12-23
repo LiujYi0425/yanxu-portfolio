@@ -1,6 +1,7 @@
 export type Locale = 'en' | 'zh';
 export type Mood = 'oat' | 'porcelain' | 'clay';
 export type CategoryId = 'product' | 'web' | 'brand' | 'motion';
+export type CollectionId = CategoryId;
 export type Tier = 'flagship' | 'compact';
 export type HonorType = 'award' | 'milestone' | 'published';
 export type AssetKind = 'image' | 'video' | 'ip';
@@ -138,6 +139,44 @@ export interface AboutData {
   cvNote: Localized;
 }
 
+/* ---------- collections.json ---------- */
+export interface CollectionItem {
+  id: CollectionId;
+  index: string;
+  title: Localized;
+  summary: Localized;
+  lead: Localized;
+  archiveIds: string[];
+}
+
+export interface CollectionsData {
+  intro: Localized;
+  items: CollectionItem[];
+}
+
+/* ---------- collaborate.json ---------- */
+export interface CollaborateData {
+  eyebrow: Localized;
+  title: Localized;
+  lead: Localized;
+  status: Localized;
+  engagements: Array<{
+    id: string;
+    index: string;
+    title: Localized;
+    summary: Localized;
+    output: Localized;
+  }>;
+  prepareTitle: Localized;
+  prepareLead: Localized;
+  checklist: Localized[];
+  process: Array<{ index: string; title: Localized; desc: Localized }>;
+  faqs: Array<{ id: string; question: Localized; answer: Localized }>;
+  ctaTitle: Localized;
+  ctaLead: Localized;
+  ctaNote: Localized;
+}
+
 /* ---------- archive.json ---------- */
 export interface ArchiveAsset {
   id: string;
@@ -155,6 +194,11 @@ export interface ArchiveAsset {
   palette?: string[];
   note: Localized;
   tags: string[];
+  collection: CollectionId;
+  added: string;
+  tools: Localized;
+  provenance: Localized;
+  license: Localized;
 }
 
 export interface ArchiveCategory {

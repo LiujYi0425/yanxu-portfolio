@@ -35,21 +35,21 @@
       "proofLabel": "At a glance",
       "selectedEyebrow": "01 — Selected work",
       "selectedTitle": "Work that shipped, with the reasoning left in.",
-      "selectedLead": "Three flagship case studies with the problem, my role, key trade-offs and measured outcomes. Three compact cases follow on the work page.",
+      "selectedLead": "Three case studies with the problem, my role, key trade-offs and measured outcomes. Three project notes follow on the work page.",
       "selectedAll": "All work (6)",
-      "capabilitiesEyebrow": "02 — What I do",
+      "capabilitiesEyebrow": "03 — What I do",
       "capabilitiesTitle": "Design and engineering in one pair of hands.",
       "capabilitiesLead": "I work where product thinking, interface craft and front-end detail meet.",
       "evidenceLink": "See evidence",
-      "aboutEyebrow": "03 — About",
+      "aboutEyebrow": "04 — About",
       "aboutTitle": "A calm process, direct communication, maintainable results.",
       "aboutLead": "I help product teams turn ambiguous briefs into accessible interfaces that hold up after launch.",
       "moreAbout": "More about me",
       "principlesTitle": "Working principles",
-      "recognitionEyebrow": "04 — Recognition",
+      "recognitionEyebrow": "05 — Recognition",
       "recognitionTitle": "Selected recognition",
       "recognitionAll": "Full list on About",
-      "archiveEyebrow": "05 — Archive",
+      "archiveEyebrow": "02 — Archive & inspiration",
       "archiveTitle": "Beyond case studies",
       "archiveAll": "Open the archive",
       "contactEyebrow": "06 — Contact",
@@ -58,7 +58,15 @@
       "contactCta": "Start a conversation",
       "contactSecondary": "Or email directly",
       "availabilityLabel": "Availability",
-      "locationLabel": "Based in"
+      "locationLabel": "Based in",
+      "recentArchiveEyebrow": "02 — Archive & inspiration",
+      "recentArchiveTitle": "Beyond the case studies, collected continuously.",
+      "recentArchiveLead": "Recent additions from the archive: visual assets, motion notes and character work. Open any tile for the full record.",
+      "recentArchiveAll": "Open the full archive",
+      "evidenceEyebrow": "05 — Evidence & recognition",
+      "evidenceTitle": "Signals, background and recognition.",
+      "evidenceLead": "A short proof band and recognition preview. Full experience and credentials live on the About page.",
+      "collaborateCta": "How I collaborate"
     },
     "work": {
       "eyebrow": "Selected work",
@@ -68,11 +76,18 @@
       "all": "All",
       "showing": "Showing",
       "countUnit": "projects",
-      "tierFlagship": "Flagship case study",
-      "tierCompact": "Compact case",
+      "tierFlagship": "Case study",
+      "tierCompact": "Project note",
       "openCase": "View case study",
-      "empty": "No projects in this category yet.",
-      "filterLive": "Project list updated"
+      "empty": "No projects match these filters yet.",
+      "filterLive": "Project list updated",
+      "formatLabel": "Filter projects by format",
+      "formatAll": "All formats",
+      "formatCase": "Case studies",
+      "formatNote": "Project notes",
+      "collectionsEyebrow": "Field collections",
+      "collectionsTitle": "Browse by field",
+      "collectionsLead": "Four field collections gather projects, archive picks and a direct route into each area."
     },
     "case": {
       "breadcrumbLabel": "Breadcrumb",
@@ -107,14 +122,16 @@
       "nextCase": "Next case",
       "noPrev": "Start of list",
       "noNext": "End of list",
-      "flagshipLabel": "Flagship case study",
-      "compactLabel": "Compact case study",
-      "readingTime": "5 min read"
+      "flagshipLabel": "Case study",
+      "compactLabel": "Project note",
+      "readingTime": "5 min read",
+      "collectionLabel": "Field collection",
+      "openCollection": "Open field collection"
     },
     "archive": {
       "eyebrow": "Archive",
       "title": "Images, motion and characters.",
-      "lead": "A small cabinet of supporting work. Everything is visible by default; open any tile for the full piece, palette and notes.",
+      "lead": "A small cabinet of supporting work. Everything is visible by default; filter by type or field collection, then open any tile for media, metadata and notes.",
       "filterLabel": "Filter archive by type",
       "all": "All",
       "itemsUnit": "items",
@@ -133,7 +150,15 @@
       "videoUnsupported": "Video could not load. Showing the poster instead.",
       "imageOf": "Still image",
       "videoOf": "Video clip",
-      "ipOf": "IP character"
+      "ipOf": "IP character",
+      "collectionLabel": "Filter archive by field",
+      "collectionAll": "All fields",
+      "collection": "Collection",
+      "added": "Added",
+      "tools": "Tools & process",
+      "provenance": "Origin & ownership",
+      "license": "Usage & licensing",
+      "empty": "No archive items match these filters yet."
     },
     "about": {
       "eyebrow": "About",
@@ -152,7 +177,7 @@
       "offClockTitle": "Beyond work",
       "cvNote": "Placeholder CV for layout only.",
       "downloadCv": "Download CV (PDF)",
-      "contactCta": "Contact me",
+      "contactCta": "How I collaborate",
       "evidenceLabel": "Evidence",
       "types": {
         "award": "Award",
@@ -161,7 +186,10 @@
       },
       "typesLabel": "Type",
       "noteLabel": "Context / note",
-      "levelLabel": "Depth"
+      "levelLabel": "Depth",
+      "collaborationTitle": "How I collaborate",
+      "collaborationLead": "Four ways to work together, a clear process and what to send before we start.",
+      "collaborationCta": "Open the collaboration guide"
     },
     "contact": {
       "eyebrow": "Contact",
@@ -211,7 +239,9 @@
         "message_required": "Please write at least 10 characters.",
         "message_length": "Message must be 1000 characters or fewer.",
         "consent_required": "Please agree to the privacy note so I can reply."
-      }
+      },
+      "collaborateLead": "Looking for scope, process and ways to work together first?",
+      "collaborateLink": "See collaboration formats"
     },
     "privacy": {
       "eyebrow": "Privacy",
@@ -236,7 +266,8 @@
       "appearanceNote": "Light paper palette. Stored locally only.",
       "appearanceLabel": "Choose light palette",
       "privacyLink": "Privacy & local preferences",
-      "cvLabel": "CV"
+      "cvLabel": "CV",
+      "collaborate": "Collaborate"
     },
     "notFound": {
       "eyebrow": "404",
@@ -270,6 +301,47 @@
       "oatZh": "燕麦",
       "porcelainZh": "晴空",
       "clayZh": "陶土"
+    },
+    "collections": {
+      "eyebrow": "Field collections",
+      "breadcrumb": "Collection",
+      "introLabel": "About the collections",
+      "worksTitle": "Selected work in this field",
+      "worksLead": "Projects tagged with this field, in the same order as the work index.",
+      "archiveTitle": "From the archive",
+      "archiveLead": "A few related assets. Open any tile to jump into the archive viewer.",
+      "exploreLabel": "Explore this field",
+      "exploreWorks": "Open filtered works",
+      "exploreArchive": "Open the archive",
+      "otherTitle": "Other field collections",
+      "otherLead": "Move across fields without losing the shared index.",
+      "projectUnit": "projects",
+      "assetUnit": "assets",
+      "contactTitle": "Have a project that crosses fields?",
+      "contactLead": "Read how I collaborate, or send the brief directly.",
+      "collaborateCta": "Ways to collaborate",
+      "contactCta": "Start a conversation",
+      "backHome": "Back home"
+    },
+    "collaborate": {
+      "eyebrow": "Collaboration",
+      "breadcrumb": "Collaborate",
+      "statusLabel": "Current status",
+      "engagementsLabel": "Ways to work together",
+      "processLabel": "How a project runs",
+      "checklistLabel": "What to send",
+      "faqLabel": "FAQ",
+      "contactCta": "Start a conversation",
+      "emailCta": "Or email directly",
+      "backAbout": "More about how I work",
+      "contactBack": "Back to contact",
+      "workCta": "See selected work",
+      "engagementsTitle": "Choose a way to work together",
+      "engagementsLead": "Four starting points. Pick the closest shape; we refine scope together.",
+      "processTitle": "From first note to handoff",
+      "processLead": "A small, visible process keeps decisions explicit.",
+      "faqTitle": "Questions before we start",
+      "faqLead": "Short answers to the usual scope, timing and ownership questions."
     }
   },
   "zh": {
@@ -308,21 +380,21 @@
       "proofLabel": "概览",
       "selectedEyebrow": "01 — 精选作品",
       "selectedTitle": "上线的作品，也留下思考过程。",
-      "selectedLead": "三个完整案例：问题、我的角色、关键取舍与可衡量结果。更多紧凑案例见作品页。",
+      "selectedLead": "三个完整案例，写清问题、我的角色、关键取舍与衡量结果；另外三个项目笔记放在作品页。",
       "selectedAll": "全部作品 (6)",
-      "capabilitiesEyebrow": "02 — 我能做什么",
+      "capabilitiesEyebrow": "03 — 我能做什么",
       "capabilitiesTitle": "设计与实现，在同一双手里完成。",
       "capabilitiesLead": "我工作在产品的判断、界面的工艺与前端的细节交汇处。",
       "evidenceLink": "查看对应内容",
-      "aboutEyebrow": "03 — 关于",
+      "aboutEyebrow": "04 — 关于",
       "aboutTitle": "沉稳的过程、直接的沟通、可维护的结果。",
       "aboutLead": "我帮助产品团队把模糊需求变成上线后依然可靠的可访问界面。",
       "moreAbout": "更完整的关于我",
       "principlesTitle": "工作原则",
-      "recognitionEyebrow": "04 — 荣誉",
+      "recognitionEyebrow": "05 — 荣誉",
       "recognitionTitle": "部分荣誉",
       "recognitionAll": "查看完整列表",
-      "archiveEyebrow": "05 — 归档",
+      "archiveEyebrow": "02 — 归档与灵感",
       "archiveTitle": "案例之外",
       "archiveAll": "打开归档",
       "contactEyebrow": "06 — 联系",
@@ -331,7 +403,15 @@
       "contactCta": "开始交流",
       "contactSecondary": "或直接发邮件",
       "availabilityLabel": "档期",
-      "locationLabel": "所在地"
+      "locationLabel": "所在地",
+      "recentArchiveEyebrow": "02 — 归档与灵感",
+      "recentArchiveTitle": "案例之外，持续收集的素材与灵感。",
+      "recentArchiveLead": "归档里的近期新增：视觉资产、动态记录与角色作品。打开任意卡片查看完整记录。",
+      "recentArchiveAll": "打开完整归档",
+      "evidenceEyebrow": "05 — 证据与认可",
+      "evidenceTitle": "数据信号、背景与认可。",
+      "evidenceLead": "一组简明的证据数字与荣誉预览；完整经历与背景放在关于页。",
+      "collaborateCta": "查看合作方式"
     },
     "work": {
       "eyebrow": "精选作品",
@@ -341,11 +421,18 @@
       "all": "全部",
       "showing": "当前显示",
       "countUnit": "个项目",
-      "tierFlagship": "旗舰案例",
-      "tierCompact": "紧凑案例",
+      "tierFlagship": "完整案例",
+      "tierCompact": "项目笔记",
       "openCase": "查看案例",
-      "empty": "该分类下暂时没有项目。",
-      "filterLive": "作品列表已更新"
+      "empty": "当前筛选下暂无匹配项目。",
+      "filterLive": "作品列表已更新",
+      "formatLabel": "按形式筛选作品",
+      "formatAll": "全部形式",
+      "formatCase": "完整案例",
+      "formatNote": "项目笔记",
+      "collectionsEyebrow": "领域合集",
+      "collectionsTitle": "按领域浏览",
+      "collectionsLead": "四个领域合集聚合项目、归档素材与各领域的直达入口。"
     },
     "case": {
       "breadcrumbLabel": "面包屑",
@@ -381,13 +468,15 @@
       "noPrev": "已经是第一个",
       "noNext": "已经是最后一个",
       "flagshipLabel": "完整案例",
-      "compactLabel": "紧凑案例",
-      "readingTime": "约 5 分钟阅读"
+      "compactLabel": "项目笔记",
+      "readingTime": "约 5 分钟阅读",
+      "collectionLabel": "所属领域合集",
+      "openCollection": "打开领域合集"
     },
     "archive": {
       "eyebrow": "归档",
       "title": "图像、影像与角色。",
-      "lead": "一个辅助作品的小柜子。所有内容默认可见；点击任意卡片查看大图、色板与说明。",
+      "lead": "一个小型辅助作品柜。所有内容默认可见；可按类型或领域合集筛选，再打开任意卡片查看媒体、元数据与说明。",
       "filterLabel": "按类型筛选归档",
       "all": "全部",
       "itemsUnit": "项",
@@ -406,7 +495,15 @@
       "videoUnsupported": "视频加载失败，改为显示海报。",
       "imageOf": "静态图像",
       "videoOf": "动态短片",
-      "ipOf": "IP 形象"
+      "ipOf": "IP 形象",
+      "collectionLabel": "按领域筛选归档",
+      "collectionAll": "全部领域",
+      "collection": "所属合集",
+      "added": "收录时间",
+      "tools": "工具与流程",
+      "provenance": "来源与归属",
+      "license": "使用与授权",
+      "empty": "当前筛选下暂无归档素材。"
     },
     "about": {
       "eyebrow": "关于",
@@ -425,7 +522,7 @@
       "offClockTitle": "工作之外",
       "cvNote": "占位简历，仅用于版式演示。",
       "downloadCv": "下载简历（PDF）",
-      "contactCta": "联系我",
+      "contactCta": "查看合作方式",
       "evidenceLabel": "关联",
       "types": {
         "award": "奖项",
@@ -434,7 +531,10 @@
       },
       "typesLabel": "类型",
       "noteLabel": "背景 / 说明",
-      "levelLabel": "熟练度"
+      "levelLabel": "熟练度",
+      "collaborationTitle": "合作方式",
+      "collaborationLead": "四种合作方式、清晰流程，以及开始前可以先准备什么。",
+      "collaborationCta": "查看完整合作说明"
     },
     "contact": {
       "eyebrow": "联系",
@@ -484,7 +584,9 @@
         "message_required": "留言至少需要 10 个字符。",
         "message_length": "留言不超过 1000 个字符。",
         "consent_required": "请同意隐私说明以便我回复。"
-      }
+      },
+      "collaborateLead": "想先了解合作范围、流程与方式？",
+      "collaborateLink": "查看合作方式"
     },
     "privacy": {
       "eyebrow": "隐私",
@@ -509,7 +611,8 @@
       "appearanceNote": "浅色纸感色板，仅保存在本地。",
       "appearanceLabel": "选择浅色氛围",
       "privacyLink": "隐私与本地偏好",
-      "cvLabel": "简历"
+      "cvLabel": "简历",
+      "collaborate": "合作方式"
     },
     "notFound": {
       "eyebrow": "404",
@@ -543,6 +646,47 @@
       "oatZh": "燕麦",
       "porcelainZh": "晴空",
       "clayZh": "陶土"
+    },
+    "collections": {
+      "eyebrow": "领域合集",
+      "breadcrumb": "合集",
+      "introLabel": "合集说明",
+      "worksTitle": "该领域精选作品",
+      "worksLead": "与该领域关联的项目，沿用作品索引的策展顺序。",
+      "archiveTitle": "来自归档",
+      "archiveLead": "几件相关素材；打开任意卡片即进入归档灯箱。",
+      "exploreLabel": "继续探索该领域",
+      "exploreWorks": "查看该领域全部作品",
+      "exploreArchive": "打开归档",
+      "otherTitle": "其他领域合集",
+      "otherLead": "在领域之间切换，仍回到统一索引。",
+      "projectUnit": "个项目",
+      "assetUnit": "件素材",
+      "contactTitle": "有跨领域的合作想法？",
+      "contactLead": "先看合作方式，或直接发来项目需求。",
+      "collaborateCta": "查看合作方式",
+      "contactCta": "开始交流",
+      "backHome": "返回首页"
+    },
+    "collaborate": {
+      "eyebrow": "合作",
+      "breadcrumb": "合作",
+      "statusLabel": "当前状态",
+      "engagementsLabel": "合作类型",
+      "processLabel": "合作流程",
+      "checklistLabel": "沟通前准备",
+      "faqLabel": "常见问题",
+      "contactCta": "开始交流",
+      "emailCta": "或直接发邮件",
+      "backAbout": "了解我的工作方式",
+      "contactBack": "返回联系页",
+      "workCta": "查看精选作品",
+      "engagementsTitle": "选择合作方式",
+      "engagementsLead": "四种起点，选择最接近的方式，再一起明确范围。",
+      "processTitle": "从第一次沟通到交付",
+      "processLead": "小而透明的流程，让每个决定都清晰。",
+      "faqTitle": "开始前常见问题",
+      "faqLead": "关于范围、时间与归属的常见问题。"
     }
   }
 }

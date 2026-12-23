@@ -4,10 +4,10 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 const MAX_BODY_CHARS = 12000;
 const TOPIC_LABELS = {
-  work: 'Work enquiry',
+  work: 'Commission & licensing',
   project: 'Project collaboration',
   hello: 'Just saying hi',
-  press: 'Press / reprint',
+  press: 'Press / sharing',
 };
 
 /** In-memory, best-effort rate limiting (per warm serverless instance). */

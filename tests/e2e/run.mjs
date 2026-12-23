@@ -126,8 +126,18 @@ try {
     check((await page.locator('.cap-teaser').count()) === 3, 'home: three capability teasers visible');
     check((await page.locator('.principle-list li').count()) === 4, 'home: four working principles visible in About teaser');
     check((await page.locator('.recog-mini li').count()) === 4, 'home: four recognition preview rows visible');
-    check((await page.locator('.archive-mini-grid a').count()) === 3, 'home: three archive preview tiles visible');
+    check((await page.locator('.archive-strip__card').count()) === 4, 'home: recent archive strip shows four assets');
+    check((await page.locator('.archive-strip__card').first().getAttribute('href')) === '/archive/#image-01', 'home: archive strip links to archive hash viewer');
     check((await page.locator('.contact-cta').count()) === 1, 'home: closing contact CTA is present');
+    check((await page.locator('.hero__fields a').count()) === 4, 'home: hero exposes four field collection shortcuts');
+    const fieldHrefs = await page.locator('.hero__fields a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    check(fieldHrefs.join('|') === '/collections/product/|/collections/web/|/collections/brand/|/collections/motion/', 'home: hero field links target the four collection routes', fieldHrefs);
+    const homeOrder = await page.evaluate(() => ['hero-title', 'selected-title', 'recent-archive-title', 'capabilities-title', 'about-title', 'evidence-title', 'contact-cta-title'].map((id) => {
+      const el = document.getElementById(id);
+      return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;
+    }));
+    check(homeOrder.every((top, i) => top >= 0 && (i === 0 || top > homeOrder[i - 1])), 'home: module order is Hero → Selected Work → Recent Archive → Capabilities → About → Evidence → Contact', homeOrder);
+    check((await page.locator('.contact-cta .btn--primary').getAttribute('href')) === '/collaborate/', 'home: closing CTA leads to the collaboration page');
     check((await page.locator('details').count()) === 0, 'home: no <details> accordions hide content');
     check((await page.locator('astro-island').count()) === 0, 'home: no React island mounted on the home page');
     const hiddenMain = await page.locator('main [hidden]').count();
@@ -154,7 +164,7 @@ try {
 
     await scrollThrough(page);
     const images = await allImagesLoaded(page);
-    check(images.length >= 7 && images.every((image) => image.ok), 'home: every lazy cover and avatar image loads', images.filter((image) => !image.ok).map((image) => image.src));
+    check(images.length >= 8 && images.every((image) => image.ok), 'home: every lazy cover, archive strip and avatar image loads', images.filter((image) => !image.ok).map((image) => image.src));
     const jsonLd = await page.evaluate(() => {
       const node = document.querySelector('script[type="application/ld+json"]');
       try { return JSON.parse(node?.textContent ?? '[]'); } catch { return null; }
@@ -166,8 +176,11 @@ try {
     await go(page, '/work/');
     check((await page.locator('h1').innerText()) === 'Case studies, not thumbnails.', 'work: H1 matches editorial title');
     check((await page.locator('.work-card').count()) === 6, 'work: six project cards render');
-    check((await page.locator('.filter-chip').count()) === 5, 'work: five category filter chips (All + 4 categories)');
-    check((await page.locator('.filter-chip[aria-pressed="true"]').count()) === 1, 'work: exactly one filter chip is pressed initially');
+    check((await page.locator('[data-filter]').count()) === 5, 'work: five category filter chips (All + 4 categories)');
+    check((await page.locator('[data-format-filter]').count()) === 3, 'work: three format filter chips (All / case / note)');
+    check((await page.locator('[data-filter][aria-pressed="true"]').count()) === 1 && (await page.locator('[data-format-filter][aria-pressed="true"]').count()) === 1, 'work: exactly one category and one format chip are pressed initially');
+    check((await page.locator('.collection-index .collection-card').count()) === 4, 'work: four field collection cards appear above the filters');
+    check((await page.locator('.collection-index .collection-card').first().getAttribute('href')) === '/collections/product/', 'work: first collection card links to /collections/product/');
     await scrollThrough(page);
     const images = await allImagesLoaded(page);
     check(images.length === 6 && images.every((image) => image.ok), 'work: all six covers load');
@@ -183,14 +196,38 @@ try {
     const brandVisible = await page.locator('.work-card:visible').count();
     const brandSlug = await page.locator('.work-card:visible').first().getAttribute('data-slug');
     check(brandVisible === 1 && brandSlug === 'project-03', 'work: Brand filter isolates project-03', { brandVisible, brandSlug });
-    check((await page.locator('.filter-chip[aria-pressed="true"]').innerText()).replace(/\s+/g, ' ').startsWith('Brand & Visual'), 'work: active chip reflects Brand & Visual');
+    check((await page.locator('[data-filter][aria-pressed="true"]').innerText()).replace(/\s+/g, ' ').startsWith('Brand & Visual'), 'work: active category chip reflects Brand & Visual');
     await go(page, '/work/?category=brand');
     const reloadedVisible = await page.locator('.work-card:visible').count();
     const reloadedPill = await page.locator('[data-filter="brand"]').getAttribute('aria-pressed');
     check(reloadedVisible === 1 && reloadedPill === 'true', 'work: ?category=brand restores the filtered view on reload', { reloadedVisible, reloadedPill });
     await page.locator('[data-filter="all"]').click();
     await settle(page);
-    check((await page.locator('.work-card:visible').count()) === 6 && !new URL(page.url()).searchParams.has('category'), 'work: All restores six cards and clears the query');
+    check((await page.locator('.work-card:visible').count()) === 6 && !new URL(page.url()).searchParams.has('category'), 'work: All restores six cards and clears the category query');
+
+    await go(page, '/work/');
+    await page.locator('[data-format-filter="note"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 3 && new URL(page.url()).searchParams.get('format') === 'note', 'work: Project notes filter shows 3 cards and syncs ?format=note');
+    await page.locator('[data-filter="product"]').click();
+    await settle(page);
+    const productNote = await page.locator('.work-card:visible').count();
+    check(productNote === 1 && (await page.locator('.work-card:visible').getAttribute('data-slug')) === 'project-06', 'work: category + format combine (product + note → project-06)', productNote);
+    check(new URL(page.url()).searchParams.get('category') === 'product' && new URL(page.url()).searchParams.get('format') === 'note', 'work: combined filters keep both URL params');
+    await page.locator('[data-filter="brand"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 0 && (await page.locator('[data-work-empty]').isVisible()), 'work: empty combination shows the empty state', await page.locator('[data-work-empty]').innerText());
+    check((await page.locator('[data-work-count]').innerText()).replace(/\s+/g, ' ').toLowerCase() === '00 / 06 projects', 'work: empty combination count reads 00 / 06 projects');
+    check(new URL(page.url()).searchParams.get('category') === 'brand' && new URL(page.url()).searchParams.get('format') === 'note', 'work: empty combination keeps both URL params');
+    await page.locator('[data-format-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 1 && !new URL(page.url()).searchParams.has('format'), 'work: All formats clears format while keeping brand filter');
+    await go(page, '/work/?category=brand&format=case');
+    check((await page.locator('.work-card:visible').count()) === 1 && (await page.locator('[data-filter="brand"]').getAttribute('aria-pressed')) === 'true' && (await page.locator('[data-format-filter="case"]').getAttribute('aria-pressed')) === 'true', 'work: combined URL restores both filter groups on reload');
+    await page.locator('[data-filter="all"]').click();
+    await page.locator('[data-format-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.work-card:visible').count()) === 6 && new URL(page.url()).search === '', 'work: resetting both groups restores six cards and clears the query');
   });
 
   await group('case-pages', async () => {
@@ -216,6 +253,7 @@ try {
     check(navHrefs[0] === '/work/' && navHrefs[1] === '/work/project-02/', 'case: first case falls back to All work and links next to project-02', navHrefs);
     const placeholderLinks = await page.locator('.case-links a[data-placeholder-link="true"]').count();
     check(placeholderLinks === 2, 'case: two demo links flagged as placeholders');
+    check((await page.locator('.case-collection-link').getAttribute('href')) === '/collections/product/', 'case: flagship exposes its field collection link');
     const beforeClick = page.url();
     await page.locator('.case-links a').first().click();
     await page.waitForSelector('.site-status.is-visible');
@@ -236,8 +274,11 @@ try {
     check(outcomeTop >= 80 && outcomeTop <= 130, 'case: TOC anchor jumps to Outcome below sticky header', outcomeTop);
 
     await go(page, '/work/project-04/');
+    check((await page.locator('.case-page--note').count()) === 1 && (await page.locator('.case-layout--note').count()) === 1, 'case: compact case renders as a lightweight project note layout');
+    check((await page.locator('.case-toc').count()) === 0, 'case: project note omits the sticky table of contents');
     check((await page.locator('.decision-card').count()) === 1, 'case: compact case has exactly one decision card');
     check((await page.locator('.case-metric').count()) === 3, 'case: compact case still shows three metrics');
+    check((await page.locator('.case-collection-link').getAttribute('href')) === '/collections/motion/', 'case: project note links to its motion collection');
     const compactNav = await page.locator('.case-nav__link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     check(compactNav[0] === '/work/project-03/' && compactNav[1] === '/work/project-05/', 'case: compact case prev/next link project-03 and project-05', compactNav);
     await go(page, '/work/project-06/');
@@ -258,6 +299,8 @@ try {
     check(images.length === 8 && images.every((image) => image.ok), 'archive: all eight poster/image tiles load');
     const initialCount = (await page.locator('[data-archive-count]').innerText()).replace(/\s+/g, ' ').toLowerCase();
     check(initialCount === '08 / 08 items', 'archive: live count starts at 08 / 08 items', initialCount);
+    check((await page.locator('[data-type-filter]').count()) === 4 && (await page.locator('[data-collection-filter]').count()) === 5, 'archive: type and field collection filter groups render');
+    check((await page.locator('.archive-tile[data-collection="product"]').count()) === 2 && (await page.locator('.archive-tile[data-collection="motion"]').count()) === 2, 'archive: tiles expose their field collection ids');
 
     await page.locator('[data-type-filter="motion"]').click();
     await settle(page);
@@ -275,7 +318,9 @@ try {
     await settle(page);
     check((await page.locator('#lightbox-title').innerText()) === '[ IMAGE 01 TITLE ]', 'archive: lightbox opens image-01 with its title');
     check((await page.locator('[data-lightbox-media] img').count()) === 1, 'archive: lightbox renders an image element');
-    check((await page.locator('.lightbox-meta > div').count()) === 3, 'archive: image metadata lists medium, year and size');
+    check((await page.locator('.lightbox-meta > div').count()) === 8, 'archive: image metadata lists collection, medium, year, added, size, tools, origin and license');
+    const metaLabels = (await page.locator('.lightbox-meta dt').allInnerTexts()).map((text) => text.trim().toLowerCase());
+    check(metaLabels.join('|') === 'collection|medium|year|added|size|tools & process|origin & ownership|usage & licensing', 'archive: lightbox meta labels include the new archive fields', metaLabels);
     check((await page.locator('.lightbox-palette').isHidden()), 'archive: palette block is hidden for non-IP assets');
     check(new URL(page.url()).hash === '#image-01', 'archive: lightbox syncs #image-01 in the URL');
     check((await page.evaluate(() => document.documentElement.style.overflow)) === 'hidden', 'archive: lightbox locks background scroll');
@@ -303,7 +348,7 @@ try {
     });
     check(Boolean(video) && video.controls === true && video.preload === 'metadata' && video.paused === true, 'archive: deep link opens video-01 without autoplay', video);
     check(Boolean(video) && /video-loop-01\.mp4$/.test(video.src) && /video-poster-01\.svg$/.test(video.poster), 'archive: video has local MP4 source and SVG poster');
-    check((await page.locator('.lightbox-meta > div').count()) === 4 && (await page.locator('[data-lightbox-tip]').isVisible()), 'archive: video metadata adds duration and playback tip');
+    check((await page.locator('.lightbox-meta > div').count()) === 9 && (await page.locator('[data-lightbox-tip]').isVisible()), 'archive: video metadata adds duration and playback tip');
     const mediaReady = await page.waitForFunction(() => {
       const player = document.querySelector('#archive-dialog video');
       return player && player.readyState >= 1 && Number.isFinite(player.duration) && player.duration > 5;
@@ -321,14 +366,36 @@ try {
     check(swatches.every((hex) => /^#[0-9a-f]{6}$/i.test(hex)), 'archive: palette swatches expose valid hex codes', swatches);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('#archive-dialog[open]'));
+
+    await go(page, '/archive/');
+    await page.locator('[data-collection-filter="brand"]').click();
+    await settle(page);
+    check((await page.locator('.archive-group:visible').count()) === 1 && (await page.locator('.archive-group:visible').getAttribute('data-kind')) === 'ip', 'archive: field collection filter isolates the brand IP group');
+    check((await page.locator('.archive-tile:visible').count()) === 2 && (await page.locator('[data-archive-count]').innerText()).replace(/\s+/g, ' ').toLowerCase() === '02 / 08 items', 'archive: field collection filter shows 02 / 08 items');
+    check(new URL(page.url()).searchParams.get('collection') === 'brand' && (await page.locator('[data-collection-filter="brand"]').getAttribute('aria-pressed')) === 'true', 'archive: field collection filter syncs ?collection=brand and aria-pressed');
+    await go(page, '/archive/?type=ip&collection=brand');
+    check((await page.locator('.archive-tile:visible').count()) === 2 && (await page.locator('[data-type-filter="ip"]').getAttribute('aria-pressed')) === 'true' && (await page.locator('[data-collection-filter="brand"]').getAttribute('aria-pressed')) === 'true', 'archive: combined URL restores both filters');
+    await go(page, '/archive/?type=ip&collection=product');
+    check((await page.locator('.archive-group:visible').count()) === 0 && (await page.locator('.archive-tile:visible').count()) === 0 && (await page.locator('[data-archive-empty]').isVisible()), 'archive: empty filter combination shows the empty state');
+    check((await page.locator('[data-archive-count]').innerText()).replace(/\s+/g, ' ').toLowerCase() === '00 / 08 items', 'archive: empty filter combination count reads 00 / 08 items');
+    check(new URL(page.url()).searchParams.get('type') === 'ip' && new URL(page.url()).searchParams.get('collection') === 'product', 'archive: empty filter combination keeps both URL params');
+    await page.locator('[data-collection-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.archive-tile:visible').count()) === 2 && !new URL(page.url()).searchParams.has('collection') && new URL(page.url()).searchParams.get('type') === 'ip', 'archive: resetting collection keeps the media type filter');
+    await page.locator('[data-type-filter="all"]').click();
+    await settle(page);
+    check((await page.locator('.archive-tile:visible').count()) === 8 && new URL(page.url()).search === '', 'archive: resetting both groups restores all eight tiles and clears the URL');
   });
 
   await group('about', async () => {
     await go(page, '/about/');
     check((await page.locator('h1').innerText()).startsWith('[ About me'), 'about: H1 uses the placeholder headline');
-    const ids = ['story', 'principles', 'capabilities', 'experience', 'education', 'recognition', 'now', 'beyond'];
+    const ids = ['story', 'principles', 'capabilities', 'collaboration', 'now', 'experience', 'education', 'recognition', 'beyond'];
     const sectionIds = await page.locator('.about-section').evaluateAll((sections) => sections.map((section) => section.id));
-    check(sectionIds.join('|') === ids.join('|'), 'about: eight anchored sections in order', sectionIds);
+    check(sectionIds.join('|') === ids.join('|'), 'about: nine anchored sections in the integrated order', sectionIds);
+    check((await page.locator('.about-hero__actions a.btn--primary').getAttribute('href')) === '/collaborate/', 'about: hero primary action leads to collaboration');
+    check((await page.locator('#collaboration .collab-summary-list li').count()) === 4, 'about: collaboration section previews four engagement types');
+    check((await page.locator('#collaboration a.btn--primary').getAttribute('href')) === '/collaborate/', 'about: collaboration section links to the full guide');
     check((await page.locator('.principle-card').count()) === 4, 'about: four principles render');
     check((await page.locator('.capability-col').count()) === 3, 'about: three capability groups render');
     check((await page.locator('.capability-item').count()) === 11, 'about: eleven capability rows render');
@@ -342,6 +409,7 @@ try {
     const firstPrincipleLink = await page.locator('.principle-card a').first().getAttribute('href');
     check(firstPrincipleLink === '/work/project-01/', 'about: principle evidence links to a case study', firstPrincipleLink);
     check((await page.locator('.about-hero__actions a[download]').getAttribute('href')) === '/cv/placeholder-cv.pdf', 'about: CV download points to the placeholder PDF');
+    check((await page.locator('.contact-cta .btn--primary').getAttribute('href')) === '/collaborate/', 'about: closing CTA leads to collaboration');
     await scrollThrough(page);
     const images = await allImagesLoaded(page);
     check(images.length === 1 && images[0].ok, 'about: portrait/avatar loads');
@@ -369,6 +437,9 @@ try {
     const formAttrs = await page.locator('.contact-form').evaluate((form) => ({ action: form.getAttribute('action'), method: form.getAttribute('method'), enctype: form.getAttribute('enctype') }));
     check(formAttrs.action === 'mailto:your.name@example.com' && formAttrs.method === 'post' && formAttrs.enctype === 'text/plain', 'contact: form carries a no-JS mailto fallback', formAttrs);
     check((await page.locator('.contact-form .topic-chip').count()) === 4, 'contact: four topic choices render');
+    const enTopics = await page.locator('.contact-form .topic-chip').allInnerTexts();
+    check(enTopics.some((text) => text.includes('Commission & licensing')) && enTopics.some((text) => text.includes('Project collaboration')), 'contact: topic labels use collaboration-oriented wording', enTopics.map((text) => text.replace(/\s+/g, ' ')));
+    check((await page.locator('.contact-collab-note a').getAttribute('href')) === '/collaborate/', 'contact: aside links to the collaboration page');
     check((await page.locator('.contact-form [name="website"]').count()) === 1, 'contact: honeypot field exists');
     await page.locator('.contact-form button[type="submit"]').click();
     await settle(page);
@@ -381,7 +452,7 @@ try {
     await page.route('**/api/contact', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, delivered: true }) }));
     await page.fill('#contact-name', 'Ada Lovelace');
     await page.fill('#contact-email', 'ada@example.org');
-    await page.locator('.topic-chip', { hasText: 'Project brief' }).click();
+    await page.locator('.topic-chip', { hasText: 'Project collaboration' }).click();
     await page.fill('#contact-message', 'I would like to discuss a product redesign for our team next quarter.');
     await page.locator('.consent-label').click();
     check((await page.locator('.field-error').count()) === 0, 'contact: live validation clears errors as fields become valid');
@@ -446,6 +517,40 @@ try {
     await settle(page);
     const socialToast = await page.locator('.site-status').innerText();
     check(page.url() === beforeSocial && socialToast.includes('Placeholder link'), 'contact: placeholder social link is intercepted with an explanation', socialToast.slice(0, 60));
+  });
+
+  await group('collections-collaborate', async () => {
+    await go(page, '/collaborate/');
+    check((await page.locator('h1').innerText()).includes('useful together'), 'collaborate: H1 renders the collaboration title');
+    check((await page.locator('.engage-card').count()) === 4, 'collaborate: four engagement types render');
+    check((await page.locator('.process-step').count()) === 4, 'collaborate: four process steps render');
+    check((await page.locator('.collaborate-checklist li').count()) === 4, 'collaborate: four preparation checklist items render');
+    check((await page.locator('.faq-item').count()) === 4, 'collaborate: four FAQ entries render');
+    check((await page.locator('details').count()) === 0 && (await page.locator('astro-island').count()) === 0, 'collaborate: content is fully visible with no accordions or React islands');
+    check((await page.locator('.contact-cta .btn--primary').getAttribute('href')) === '/contact/', 'collaborate: primary CTA leads to contact');
+    check((await page.locator('.footer-col a[href="/collaborate/"]').count()) >= 1, 'collaborate: footer navigation exposes the collaboration page');
+    check(await noHorizontalOverflow(page), 'collaborate: no horizontal overflow at 1440px');
+
+    await go(page, '/zh/collaborate/');
+    check((await page.getAttribute('html', 'lang')) === 'zh-CN' && (await page.locator('h1').innerText()).includes('一起把想法'), 'zh collaborate: Chinese title and lang render');
+    check((await page.locator('.engage-card').count()) === 4 && (await page.locator('.faq-item').count()) === 4, 'zh collaborate: four engagements and four FAQs render');
+    check((await page.locator('.contact-cta .btn--primary').getAttribute('href')) === '/zh/contact/', 'zh collaborate: primary CTA leads to Chinese contact');
+
+    const collections = [['product', 2], ['web', 2], ['brand', 1], ['motion', 1]];
+    for (const [prefix, lang] of [['', 'en'], ['/zh', 'zh-CN']]) {
+      for (const [id, expectedWorks] of collections) {
+        const route = `${prefix}/collections/${id}/`;
+        await go(page, route);
+        check((await page.getAttribute('html', 'lang')) === lang && (await page.locator('h1').innerText()).includes('['), `collection ${route}: localized placeholder H1 renders`);
+        check((await page.locator('.work-card').count()) === expectedWorks, `collection ${route}: shows ${expectedWorks} projects in this field`);
+        check((await page.locator('.collection-archive-card').count()) === 2, `collection ${route}: shows two archive picks`);
+        check((await page.locator('.collection-archive-card').first().getAttribute('href')).startsWith(`${prefix}/archive/#`), `collection ${route}: archive pick links to the archive viewer hash`);
+        check((await page.locator('.collection-strip--other .collection-card').count()) === 3, `collection ${route}: cross-links the other three field collections`);
+        check((await page.locator('.collection-cta .btn--primary').getAttribute('href')) === `${prefix}/collaborate/`, `collection ${route}: CTA leads to the collaboration page`);
+        check((await page.locator('astro-island').count()) === 0, `collection ${route}: static page mounts no React island`);
+        check(await noHorizontalOverflow(page), `collection ${route}: no horizontal overflow at 1440px`);
+      }
+    }
   });
 
   /* =====================================================================
@@ -551,7 +656,7 @@ try {
     await settle(page);
     const zhTitle = await page.locator('#lightbox-title').innerText();
     check(zhTitle.includes('IP') && zhTitle.includes('名称'), 'zh archive: IP lightbox title is localised', zhTitle);
-    check((await page.locator('.lightbox-meta dt').allInnerTexts()).join('|') === '媒介|年份|尺寸', 'zh archive: lightbox meta labels are Chinese');
+    check((await page.locator('.lightbox-meta dt').allInnerTexts()).join('|') === '所属合集|媒介|年份|收录时间|尺寸|工具与流程|来源与归属|使用与授权', 'zh archive: lightbox meta labels are Chinese');
     check((await page.locator('[data-lightbox-close]').getAttribute('aria-label')) === '关闭资产查看', 'zh archive: close button label is Chinese');
     await page.locator('[data-lightbox-close]').click();
 
@@ -715,6 +820,7 @@ try {
     check(capColumns === 1, 'mobile about: capability grid stacks to one column', capColumns);
 
     await go(mp, '/contact/');
+    await mp.locator('.contact-form').scrollIntoViewIfNeeded();
     await waitForIsland(mp);
     check(await noHorizontalOverflow(mp), 'mobile contact: no horizontal overflow');
     await mp.locator('.contact-form button[type="submit"]').tap();
@@ -723,6 +829,20 @@ try {
     check(await noHorizontalOverflow(mp), 'mobile contact: error state still has no horizontal overflow');
     const buttonBox = await mp.locator('.contact-form button[type="submit"]').boundingBox();
     check(Boolean(buttonBox) && buttonBox.width >= 120 && buttonBox.height >= 46, 'mobile contact: submit button keeps a comfortable tap target', buttonBox);
+
+    await go(mp, '/collaborate/');
+    check(await noHorizontalOverflow(mp), 'mobile collaborate: no horizontal overflow');
+    const statusBox = await mp.locator('.collaborate-status .pill').evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { fits: el.scrollWidth <= el.clientWidth + 1 && rect.right <= window.innerWidth + 1, right: Math.round(rect.right), width: window.innerWidth };
+    });
+    check(statusBox.fits, 'mobile collaborate: status pill wraps inside the viewport instead of clipping', statusBox);
+    const engageColumns = await mp.locator('.engage-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    check(engageColumns === 1, 'mobile collaborate: engagement cards stack to one column', engageColumns);
+    await go(mp, '/collections/product/');
+    check(await noHorizontalOverflow(mp), 'mobile collection: no horizontal overflow');
+    const collectionColumns = await mp.locator('.collection-archive-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    check(collectionColumns === 1, 'mobile collection: archive picks stack to one column', collectionColumns);
   });
 
   await mobile.close();
@@ -734,7 +854,7 @@ try {
     const actx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const ap = await actx.newPage();
     attach(ap, 'axe');
-    const routes = ['/', '/work/', '/work/project-01/', '/work/project-04/', '/archive/', '/about/', '/contact/', '/privacy/', '/zh/', '/zh/work/', '/zh/about/', '/zh/contact/'];
+    const routes = ['/', '/work/', '/work/project-01/', '/work/project-04/', '/archive/', '/about/', '/collaborate/', '/collections/product/', '/collections/motion/', '/contact/', '/privacy/', '/zh/', '/zh/work/', '/zh/about/', '/zh/collaborate/', '/zh/contact/'];
     for (const route of routes) {
       await go(ap, route);
       if (route.includes('/contact/')) await waitForIsland(ap);

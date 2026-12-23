@@ -13,6 +13,7 @@ const poster = item.kind === 'video' ? item.poster ?? item.src : item.src;
   class="archive-tile"
   data-asset-id={item.id}
   data-asset-kind={item.kind}
+  data-collection={item.collection}
 >
   <span class="visually-hidden">{t.archive.openAsset}: </span>
   <span class="archive-tile__frame" style={`aspect-ratio:${category.ratio}`}>

@@ -14,6 +14,8 @@ const site = read('src/content/site.json');
 const works = read('src/content/works.json');
 const about = read('src/content/about.json');
 const archive = read('src/content/archive.json');
+const collections = read('src/content/collections.json');
+const collaborate = read('src/content/collaborate.json');
 const ui = read('src/content/ui.json');
 
 function assertLocalized(value, label) {
@@ -288,6 +290,67 @@ test('archive: three visible categories with exact counts, ratios, local files a
   assert.equal(ids.size, 8);
 });
 
+test('collections, collaboration and archive metadata: four field hubs, four service types and cross-linked archive fields', () => {
+  const archiveItems = archive.categories.flatMap((category) => category.items);
+  const archiveById = new Map(archiveItems.map((item) => [item.id, item]));
+  assertPlaceholder(collections.intro, 'collections.intro');
+  assert.deepEqual(collections.items.map((item) => item.id), ['product', 'web', 'brand', 'motion']);
+  assert.deepEqual(collections.items.map((item) => item.index), ['01', '02', '03', '04']);
+  const referenced = [];
+  for (const collection of collections.items) {
+    for (const key of ['title', 'summary', 'lead']) assertPlaceholder(collection[key], `collections.${collection.id}.${key}`);
+    assert.ok(Array.isArray(collection.archiveIds) && collection.archiveIds.length === 2, `${collection.id}: two archive picks expected`);
+    for (const archiveId of collection.archiveIds) {
+      assert.ok(archiveById.has(archiveId), `collections.${collection.id}: unknown archive id ${archiveId}`);
+      assert.equal(archiveById.get(archiveId).collection, collection.id, `archive ${archiveId} should belong to ${collection.id}`);
+      referenced.push(archiveId);
+    }
+  }
+  assert.equal(new Set(referenced).size, 8, 'each archive asset belongs to exactly one field collection');
+  assert.deepEqual([...referenced].sort(), archiveItems.map((item) => item.id).sort());
+
+  for (const item of archiveItems) {
+    assert.ok(['product', 'web', 'brand', 'motion'].includes(item.collection), `archive ${item.id}: invalid collection`);
+    assert.match(item.added, /YYYY/, `archive ${item.id}: added placeholder expected`);
+    for (const key of ['tools', 'provenance', 'license']) assertPlaceholder(item[key], `archive.${item.id}.${key}`);
+  }
+  assert.deepEqual(
+    archiveItems.map((item) => `${item.id}:${item.collection}`).sort(),
+    ['image-01:product', 'image-02:product', 'image-03:web', 'image-04:web', 'ip-01:brand', 'ip-02:brand', 'video-01:motion', 'video-02:motion'],
+  );
+
+  for (const key of ['eyebrow', 'title', 'lead', 'status', 'prepareTitle', 'prepareLead', 'ctaTitle', 'ctaLead', 'ctaNote']) {
+    assertPlaceholder(collaborate[key], `collaborate.${key}`);
+  }
+  assert.equal(collaborate.engagements.length, 4);
+  assert.deepEqual(collaborate.engagements.map((item) => item.id), ['project', 'commission', 'workshop', 'advisory']);
+  assert.deepEqual(collaborate.engagements.map((item) => item.index), ['01', '02', '03', '04']);
+  for (const item of collaborate.engagements) {
+    for (const key of ['title', 'summary', 'output']) assertPlaceholder(item[key], `collaborate.engagements.${item.id}.${key}`);
+  }
+  assert.equal(collaborate.process.length, 4);
+  assert.deepEqual(collaborate.process.map((item) => item.index), ['01', '02', '03', '04']);
+  for (const item of collaborate.process) {
+    for (const key of ['title', 'desc']) assertPlaceholder(item[key], `collaborate.process.${item.index}.${key}`);
+  }
+  assert.equal(collaborate.checklist.length, 4);
+  collaborate.checklist.forEach((item, i) => assertPlaceholder(item, `collaborate.checklist[${i}]`));
+  assert.equal(collaborate.faqs.length, 4);
+  assert.deepEqual(collaborate.faqs.map((item) => item.id), ['faq-01', 'faq-02', 'faq-03', 'faq-04']);
+  for (const item of collaborate.faqs) {
+    for (const key of ['question', 'answer']) assertPlaceholder(item[key], `collaborate.faqs.${item.id}.${key}`);
+  }
+
+  assert.deepEqual(site.contact.topics.map((topic) => topic.id), ['work', 'project', 'hello', 'press']);
+  assert.equal(site.contact.topics[0].en, 'Commission & licensing');
+  assert.equal(site.contact.topics[0].zh, '委托与授权');
+  assert.equal(site.contact.topics[2].en, 'Say hello');
+  assert.equal(ui.en.work.formatLabel, 'Filter projects by format');
+  assert.equal(ui.zh.collections.worksTitle, '该领域精选作品');
+  assert.equal(ui.en.collaborate.engagementsTitle, 'Choose a way to work together');
+  assert.equal(ui.en.archive.provenance, 'Origin & ownership');
+});
+
 test('ui dictionary: zh/en key parity, accent glyphs, palette labels and all page shells', () => {
   const flatten = (obj, prefix = '') =>
     Object.entries(obj).flatMap(([key, value]) => {
@@ -322,7 +385,7 @@ test('ui dictionary: zh/en key parity, accent glyphs, palette labels and all pag
     assert.ok(ui.en.mood[mood]?.trim() && ui.zh.mood[mood]?.trim());
     assert.ok(ui.en.mood[`${mood}Zh`]?.trim() && ui.zh.mood[`${mood}Zh`]?.trim());
   }
-  for (const key of ['home', 'work', 'case', 'archive', 'about', 'contact', 'privacy', 'notFound', 'footer', 'header', 'common']) {
+  for (const key of ['home', 'work', 'case', 'archive', 'about', 'contact', 'privacy', 'notFound', 'footer', 'header', 'common', 'collections', 'collaborate']) {
     assert.ok(ui.en[key] && ui.zh[key], `missing ui section ${key}`);
   }
   for (const key of ['formTitle', 'name', 'email', 'topic', 'message', 'consent', 'submit', 'successTitle', 'fallbackTitle', 'errors']) {
