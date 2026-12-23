@@ -83,7 +83,7 @@ const imageSrc = (item: (typeof archive)[number]) => withBase(item.kind === 'vid
       />
       <div class="collection-archive-grid" data-category={collection.id}>
         {archive.map((item) => (
-          <a class="collection-archive-card" href={`${archivePath}#${item.id}`}>
+          <a class="collection-archive-card glass-card glass-card--lift" href={`${archivePath}#${item.id}`}>
             <span class="collection-archive-card__frame">
               <img
                 src={imageSrc(item)}
@@ -123,7 +123,7 @@ const imageSrc = (item: (typeof archive)[number]) => withBase(item.kind === 'vid
     </section>
 
     <section class="collection-section collection-cta" aria-labelledby="collection-cta-title">
-      <div class="contact-cta">
+      <div class="contact-cta glass-card">
         <div class="contact-cta__copy">
           <p class="eyebrow">
             <i class="eyebrow__dot" aria-hidden="true"></i>

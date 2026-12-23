@@ -44,7 +44,7 @@ const workPath = localizedPath(locale, '/work/');
       />
       <ol class="engage-grid">
         {collaborateData.engagements.map((item) => (
-          <li class="engage-card">
+          <li class="engage-card glass-card glass-card--lift">
             <span class="engage-card__index">{item.index}</span>
             <h3>{item.title[locale]}</h3>
             <p>{item.summary[locale]}</p>
@@ -82,7 +82,7 @@ const workPath = localizedPath(locale, '/work/');
         id="checklist-title"
       />
       <ul class="collaborate-checklist">
-        {collaborateData.checklist.map((item) => <li>{item[locale]}</li>)}
+        {collaborateData.checklist.map((item) => <li class="glass-card">{item[locale]}</li>)}
       </ul>
     </section>
 
@@ -96,7 +96,7 @@ const workPath = localizedPath(locale, '/work/');
       />
       <div class="faq-grid">
         {collaborateData.faqs.map((item) => (
-          <article class="faq-item">
+          <article class="faq-item glass-card glass-card--lift">
             <h3>{item.question[locale]}</h3>
             <p>{item.answer[locale]}</p>
           </article>
@@ -105,7 +105,7 @@ const workPath = localizedPath(locale, '/work/');
     </section>
 
     <section class="section collaborate-cta" aria-labelledby="collaborate-cta-title">
-      <div class="contact-cta">
+      <div class="contact-cta glass-card">
         <div class="contact-cta__copy">
           <p class="eyebrow">
             <i class="eyebrow__dot" aria-hidden="true"></i>

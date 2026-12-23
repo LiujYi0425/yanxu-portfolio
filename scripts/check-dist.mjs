@@ -182,8 +182,12 @@ check(cssFiles.length === 1, `expected one shared stylesheet, found ${cssFiles.l
 let cssGzip = 0;
 for (const name of cssFiles) {
   const file = path.join(astroDir, name);
-  cssGzip += gzipSync(readFileSync(file)).length;
+  const css = readFileSync(file, 'utf8');
+  cssGzip += gzipSync(css).length;
   check(!/\.css$/.test(name) || statSync(file).size < 90_000, `${name} raw CSS exceeds 90 KB`);
+  check(css.includes('backdrop-filter:blur('), `${name}: frosted glass backdrop-filter missing`);
+  check(/prefers-reduced-motion:\s*reduce/.test(css), `${name}: reduced-motion guard missing`);
+  check(/prefers-reduced-transparency:\s*reduce/.test(css), `${name}: reduced-transparency guard missing`);
 }
 check(cssGzip <= 22 * 1024, `CSS gzip ${kb(cssGzip)} exceeds 22 KB budget`);
 

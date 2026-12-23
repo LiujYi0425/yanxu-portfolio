@@ -14,7 +14,6 @@ const name = siteData.profile.name[locale];
 const moods = ['oat', 'porcelain', 'clay'] as const;
 const moodLabels = { oat: t.mood.oat, porcelain: t.mood.porcelain, clay: t.mood.clay };
 const moodZh = { oat: t.mood.oatZh, porcelain: t.mood.porcelainZh, clay: t.mood.clayZh };
-const moodDots = { oat: '#8FA98C', porcelain: '#9DC5DA', clay: '#D69A78' };
 const credits = [
   { label: 'Astro', license: 'MIT', url: 'https://astro.build/' },
   { label: 'React islands', license: 'MIT', url: 'https://react.dev/' },
@@ -25,7 +24,7 @@ const aboutPath = localizedPath(locale, '/about/');
 ---
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-panel glass">
+    <div class="footer-panel">
       <div class="footer-grid">
         <div class="footer-col footer-brand">
           <Logo locale={locale} footer />
@@ -62,7 +61,7 @@ const aboutPath = localizedPath(locale, '/about/');
               </li>
             ))}
           </ul>
-          <ul class="footer-actions" style="margin-top:10px">
+          <ul class="footer-actions">
             <li><button type="button" class="link-arrow" data-copy-email={siteData.contact.email}><Icon name="copy" size={14} /> {t.common.copyEmail}</button></li>
             <li><a href={withBase(siteData.contact.cvUrl)} download><Icon name="download" size={14} /> {t.common.cv}</a></li>
           </ul>
@@ -86,7 +85,7 @@ const aboutPath = localizedPath(locale, '/about/');
         <div class="palette-group" role="group" aria-label={t.footer.appearanceLabel}>
           {moods.map((mood) => (
             <button type="button" class="palette-option" data-mood-option={mood} aria-pressed={mood === 'oat'}>
-              <i style={`background:${moodDots[mood]}`}></i>
+              <i class={`mood-swatch mood-swatch--${mood}`} aria-hidden="true"></i>
               <span>{moodLabels[mood]}</span><small lang="zh-Hans">{moodZh[mood]}</small>
             </button>
           ))}

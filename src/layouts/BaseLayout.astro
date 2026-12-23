@@ -76,7 +76,7 @@ const latinFontCss = `
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#F3EEE5" />
+    <meta name="theme-color" content="#EEF3FC" />
     <meta name="color-scheme" content="light" />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
@@ -111,7 +111,7 @@ const latinFontCss = `
           var m = localStorage.getItem('prism:mood');
           if (m === 'oat' || m === 'porcelain' || m === 'clay') {
             d.dataset.mood = m;
-            var colors = { oat: '#F3EEE5', porcelain: '#F5F6F2', clay: '#F4EDE3' };
+            var colors = { oat: '#EEF3FC', porcelain: '#F1F6FB', clay: '#F9F1EA' };
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', colors[m]);
           }
@@ -133,6 +133,18 @@ const latinFontCss = `
     </script>
   </head>
   <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__layer">
+        <span class="ambient__orb ambient__orb--1"></span>
+        <span class="ambient__orb ambient__orb--2"></span>
+        <span class="ambient__orb ambient__orb--3"></span>
+        <span class="ambient__orb ambient__orb--4"></span>
+        <span class="ambient__orb ambient__orb--5"></span>
+      </div>
+      <span class="ambient__grid"></span>
+      <span class="ambient__grain"></span>
+      <span class="ambient__spotlight"></span>
+    </div>
     <a class="skip-link" href="#main">{t.skip}</a>
     <Header locale={locale} logicalPath={logicalPath} />
     <main id="main" tabindex="-1">
@@ -150,6 +162,25 @@ const latinFontCss = `
     ></div>
     <script>
       import '../scripts/site';
+    </script>
+    <script is:inline>
+      (function(){
+  var r=document.documentElement,h=document.querySelector('.site-header'),m=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null,f=window.matchMedia?window.matchMedia('(hover: hover) and (pointer: fine)'):null;
+  var red=function(){return !!(m&&m.matches)},q=false;
+  var sync=function(){q=false;var y=window.scrollY||0;if(h)h.classList.toggle('is-scrolled',y>8);if(red())return;r.style.setProperty('--scroll-shift',Math.min(y*.05,130).toFixed(2));r.style.setProperty('--scroll-grid',Math.min(y*.025,72).toFixed(2));};
+  if(h||!red()){window.addEventListener('scroll',function(){if(q)return;q=true;window.requestAnimationFrame(sync);},{passive:true});sync();}
+  if(window.IntersectionObserver&&!red()){
+    var n=document.querySelectorAll('.section-head,.featured-row,.teaser-card,.evidence-proof,.about-teaser,.work-card,.collection-card,.archive-strip__card,.archive-tile,.engage-card,.process-step,.collaborate-checklist li,.faq-item,.decision-card,.case-nav__link,.contact-panel,.contact-email-card,.prose,.not-found>div');
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;o.unobserve(el);el.dataset.revealed='true';if(el.animate)el.animate([{opacity:.82,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'});});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    n.forEach(function(el){o.observe(el);});
+  }
+  if(!f||!f.matches||red())return;
+  var p=false,x=0,y=0;
+  var ap=function(){p=false;r.style.setProperty('--pointer-x',x.toFixed(3));r.style.setProperty('--pointer-y',y.toFixed(3));};
+  window.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;r.classList.add('has-pointer');x=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth)*2-1));y=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight)*2-1));if(p)return;p=true;window.requestAnimationFrame(ap);},{passive:true});
+  document.addEventListener('mouseleave',function(){x=0;y=0;r.classList.remove('has-pointer');if(p)return;p=true;window.requestAnimationFrame(ap);});
+  if(m&&m.addEventListener)m.addEventListener('change',function(){if(!m.matches)return;r.classList.remove('has-pointer');r.style.removeProperty('--pointer-x');r.style.removeProperty('--pointer-y');r.style.removeProperty('--scroll-shift');r.style.removeProperty('--scroll-grid');});
+})();
     </script>
   </body>
 </html>

@@ -12,7 +12,7 @@ const categoryLabel = cat ? (locale === 'zh' ? cat.zh : cat.en) : work.category;
 const tierLabel = work.tier === 'flagship' ? t.work.tierFlagship : t.work.tierCompact;
 const href = localizedPath(locale, `/work/${work.slug}/`);
 ---
-<a class="work-card" href={href} data-category={work.category} data-tier={work.tier} data-format={work.tier === 'flagship' ? 'case' : 'note'} data-slug={work.slug}>
+<a class="work-card glass-card glass-card--lift" href={href} data-category={work.category} data-tier={work.tier} data-format={work.tier === 'flagship' ? 'case' : 'note'} data-slug={work.slug}>
   <div class="work-card__media">
     <img src={withBase(work.cover.src)} alt={work.cover.alt[locale]} width={work.cover.width} height={work.cover.height} loading="lazy" decoding="async" />
   </div>

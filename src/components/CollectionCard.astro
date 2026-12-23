@@ -12,7 +12,7 @@ const shows = collectionWorks(collection.id);
 const archive = collectionArchiveItems(collection);
 const pad = (value: number) => String(value).padStart(2, '0');
 ---
-<a class="collection-card" href={href} data-category={collection.id}>
+<a class="collection-card glass-card glass-card--lift" href={href} data-category={collection.id}>
   <span class="collection-card__index">{collection.index}</span>
   <h3>{collection.title[locale]}</h3>
   <p class="collection-card__summary">{collection.summary[locale]}</p>

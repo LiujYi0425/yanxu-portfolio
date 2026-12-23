@@ -162,7 +162,7 @@ const jsonLd = [
 
     <div class:list={['case-layout', isNote && 'case-layout--note']}>
       <article class="case-article">
-        <section class="tldr" aria-labelledby="tldr-title">
+        <section class="tldr glass-card" aria-labelledby="tldr-title">
           <p class="mini-label" id="tldr-title">{t.case.tldrLabel} · {t.case.tldrTitle}</p>
           <ul>
             <li>{work.headline[locale]}</li>
@@ -185,7 +185,7 @@ const jsonLd = [
           <h2 id="decisions-title">{t.case.decisionsTitle}</h2>
           <div class="decision-list">
             {work.sections.decisions.map((decision, i) => (
-              <article class="decision-card">
+              <article class="decision-card glass-card">
                 <p class="decision-card__label">{t.case.decisionLabel} {String(i + 1).padStart(2, '0')}</p>
                 <h3>{decision.title[locale]}</h3>
                 <dl>
@@ -213,7 +213,7 @@ const jsonLd = [
 
         <section class="case-section" id="outcome" aria-labelledby="outcome-title">
           <h2 id="outcome-title">{t.case.outcomeTitle}</h2>
-          <div class="case-outcome">
+          <div class="case-outcome glass-card">
             <p>{work.sections.outcome[locale]}</p>
             <p class="case-outcome__note">
               <strong>{t.case.outcomeNoteLabel}</strong>
@@ -256,23 +256,23 @@ const jsonLd = [
 
     <nav class="case-nav" aria-label={`${t.case.prevCase} / ${t.case.nextCase}`}>
       {prev ? (
-        <a class="case-nav__link" href={localizedPath(locale, `/work/${prev.slug}/`)} rel="prev">
+        <a class="case-nav__link glass-card glass-card--lift" href={localizedPath(locale, `/work/${prev.slug}/`)} rel="prev">
           <small><Icon name="arrow-left" size={13} /> {t.case.prevCase}</small>
           <strong>{prev.title[locale]}</strong>
         </a>
       ) : (
-        <a class="case-nav__link" href={workPath}>
+        <a class="case-nav__link glass-card glass-card--lift" href={workPath}>
           <small>{t.case.noPrev}</small>
           <strong>{t.case.backToWork}</strong>
         </a>
       )}
       {next ? (
-        <a class="case-nav__link case-nav__link--next" href={localizedPath(locale, `/work/${next.slug}/`)} rel="next">
+        <a class="case-nav__link case-nav__link--next glass-card glass-card--lift" href={localizedPath(locale, `/work/${next.slug}/`)} rel="next">
           <small>{t.case.nextCase} <Icon name="arrow-right" size={13} /></small>
           <strong>{next.title[locale]}</strong>
         </a>
       ) : (
-        <a class="case-nav__link case-nav__link--next" href={workPath}>
+        <a class="case-nav__link case-nav__link--next glass-card glass-card--lift" href={workPath}>
           <small>{t.case.noNext}</small>
           <strong>{t.case.backToWork}</strong>
         </a>

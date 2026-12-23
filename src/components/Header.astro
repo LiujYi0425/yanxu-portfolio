@@ -48,7 +48,7 @@ const moodZh = { oat: t.mood.oatZh, porcelain: t.mood.porcelainZh, clay: t.mood.
 </header>
 
 <dialog id="mobile-menu" class="mobile-menu" aria-label={t.common.mobileNavLabel}>
-  <div class="mobile-menu__panel glass-strong">
+  <div class="mobile-menu__panel">
     <div class="mobile-menu__head">
       <Logo locale={locale} />
       <button class="icon-btn" type="button" aria-label={t.common.closeMenu} data-menu-close>
@@ -86,7 +86,7 @@ const moodZh = { oat: t.mood.oatZh, porcelain: t.mood.porcelainZh, clay: t.mood.
         <div class="palette-group" role="group" aria-label={t.footer.appearanceLabel}>
           {moods.map((mood) => (
             <button type="button" class="palette-option" data-mood-option={mood} aria-pressed={mood === 'oat'}>
-              <i style={`background:${mood === 'oat' ? '#8FA98C' : mood === 'porcelain' ? '#9DC5DA' : '#D69A78'}`}></i>
+              <i class={`mood-swatch mood-swatch--${mood}`} aria-hidden="true"></i>
               <span>{moodLabels[mood]}</span><small lang="zh-Hans">{moodZh[mood]}</small>
             </button>
           ))}

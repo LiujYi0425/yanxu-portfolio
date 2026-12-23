@@ -69,8 +69,10 @@ const scrollThrough = async (page) => {
     const step = Math.max(320, Math.round(window.innerHeight * 0.8));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
       window.scrollTo({ top: y, behavior: 'instant' });
-      await new Promise((resolve) => setTimeout(resolve, 55));
+      await new Promise((resolve) => setTimeout(resolve, 110));
     }
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    await new Promise((resolve) => setTimeout(resolve, 700));
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
   await page.waitForLoadState('networkidle').catch(() => {});
@@ -145,18 +147,33 @@ try {
     const heroStyle = await page.evaluate(() => {
       const body = getComputedStyle(document.body);
       const header = getComputedStyle(document.querySelector('.site-header'));
+      const headerInner = getComputedStyle(document.querySelector('.header-inner'));
+      const orb = getComputedStyle(document.querySelector('.ambient__orb--1'));
+      const grain = getComputedStyle(document.querySelector('.ambient__grain'));
+      const card = getComputedStyle(document.querySelector('.featured-row'));
       return {
         bg: body.backgroundColor,
         bgImage: body.backgroundImage,
         headerPosition: header.position,
-        headerBackdrop: header.backdropFilter || header.webkitBackdropFilter,
+        headerBackdrop: headerInner.backdropFilter || headerInner.webkitBackdropFilter,
+        headerRadius: parseFloat(headerInner.borderTopLeftRadius),
         bodyColor: getComputedStyle(document.querySelector('.hero__lead')).color,
+        ambient: Boolean(document.querySelector('.ambient')),
+        orbAnimation: orb.animationName,
+        orbDuration: orb.animationDuration,
+        grain: grain.backgroundImage,
+        spotlight: getComputedStyle(document.querySelector('.ambient__spotlight')).display,
+        cardBackdrop: card.backdropFilter || card.webkitBackdropFilter,
+        cardBorder: card.borderTopColor,
       };
     });
-    check(heroStyle.bg === 'rgb(243, 238, 229)', 'home: default Oat light paper background is active', heroStyle.bg);
-    check(heroStyle.bgImage.includes('grain-160') && heroStyle.bgImage.includes('radial-gradient'), 'home: paper grain tile and pastel radial washes are applied', heroStyle.bgImage.slice(0, 90));
-    check(heroStyle.headerPosition === 'sticky' && /blur\(18px\)/.test(heroStyle.headerBackdrop), 'home: header is sticky frosted paper', heroStyle.headerBackdrop);
-    check(heroStyle.bodyColor === 'rgb(74, 68, 60)', 'home: lead copy keeps secondary ink colour', heroStyle.bodyColor);
+    check(heroStyle.bg === 'rgb(238, 243, 252)', 'home: default Aurora Prism glass canvas is active', heroStyle.bg);
+    check(heroStyle.bgImage.includes('radial-gradient') && heroStyle.bgImage.includes('linear-gradient'), 'home: pearl canvas radial and linear gradients are applied', heroStyle.bgImage.slice(0, 90));
+    check(heroStyle.headerPosition === 'sticky' && /blur\(22px\)/.test(heroStyle.headerBackdrop) && heroStyle.headerRadius >= 20, 'home: header is a sticky floating frosted-glass capsule', { backdrop: heroStyle.headerBackdrop, radius: heroStyle.headerRadius });
+    check(heroStyle.bodyColor === 'rgb(44, 53, 84)', 'home: lead copy keeps secondary ink colour', heroStyle.bodyColor);
+    check(heroStyle.ambient && heroStyle.orbAnimation.includes('auroraDrift') && parseFloat(heroStyle.orbDuration) >= 20, 'home: ambient aurora orbs drift slowly behind the page', { animation: heroStyle.orbAnimation, duration: heroStyle.orbDuration });
+    check(heroStyle.grain.includes('grain-160') && heroStyle.spotlight !== 'none', 'home: ambient grain and pointer spotlight layers are present', heroStyle.grain.slice(0, 80));
+    check(/blur\(22px\)/.test(heroStyle.cardBackdrop) && /255, 255, 255/.test(heroStyle.cardBorder), 'home: flagship cards use frosted glass material', { backdrop: heroStyle.cardBackdrop, border: heroStyle.cardBorder });
     check(await noHorizontalOverflow(page), 'home: no horizontal overflow at 1440px');
 
     const firstCardHref = await page.locator('.featured-media').first().getAttribute('href');
@@ -568,11 +585,11 @@ try {
       pressed: document.querySelector('.footer-preferences [data-mood-option="porcelain"]')?.getAttribute('aria-pressed'),
       otherPressed: document.querySelector('.footer-preferences [data-mood-option="oat"]')?.getAttribute('aria-pressed'),
     }));
-    check(state.mood === 'porcelain' && state.bg === 'rgb(245, 246, 242)' && state.meta === '#F5F6F2', 'palette: Porcelain switches paper background and theme-color', state);
+    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 246, 251)' && state.meta === '#F1F6FB', 'palette: Pearl Frost switches the glass canvas and theme-color', state);
     check(state.stored === 'porcelain' && state.pressed === 'true' && state.otherPressed === 'false', 'palette: selection persists locally and updates aria-pressed');
     await page.reload({ waitUntil: 'networkidle' });
     state = await page.evaluate(() => ({ mood: document.documentElement.dataset.mood, bg: getComputedStyle(document.body).backgroundColor }));
-    check(state.mood === 'porcelain' && state.bg === 'rgb(245, 246, 242)', 'palette: Porcelain survives reload', state);
+    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 246, 251)', 'palette: Pearl Frost survives reload', state);
     await page.locator('.footer-preferences [data-mood-option="clay"]').click();
     await settle(page, 200);
     state = await page.evaluate(() => ({
@@ -581,10 +598,10 @@ try {
       meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
       stored: localStorage.getItem('prism:mood'),
     }));
-    check(state.mood === 'clay' && state.bg === 'rgb(244, 237, 227)' && state.meta === '#F4EDE3' && state.stored === 'clay', 'palette: Rice & Clay switches and persists', state);
+    check(state.mood === 'clay' && state.bg === 'rgb(249, 241, 234)' && state.meta === '#F9F1EA' && state.stored === 'clay', 'palette: Ember Dusk switches and persists', state);
     await page.locator('.footer-preferences [data-mood-option="oat"]').click();
     await settle(page, 200);
-    check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat' && (await page.evaluate(() => localStorage.getItem('prism:mood'))) === 'oat', 'palette: Oat Garden restores the default');
+    check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat' && (await page.evaluate(() => localStorage.getItem('prism:mood'))) === 'oat', 'palette: Aurora Prism restores the default');
 
     const pre = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await pre.addInitScript(() => {
@@ -594,10 +611,65 @@ try {
     attach(prePage, 'preload-palette');
     await go(prePage, '/');
     const early = await prePage.evaluate(() => ({ mood: document.documentElement.dataset.mood, meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content') }));
-    check(early.mood === 'clay' && early.meta === '#F4EDE3', 'palette: stored Clay is applied before first paint via head script', early);
+    check(early.mood === 'clay' && early.meta === '#F9F1EA', 'palette: stored Ember Dusk is applied before first paint via head script', early);
     const paletteTexts = await prePage.locator('.footer-preferences .palette-option').allInnerTexts();
-    check(paletteTexts.length === 3 && paletteTexts.some((text) => text.includes('陶土')), 'palette: three options carry tiny Chinese accent labels', paletteTexts.map((text) => text.replace(/\s+/g, ' ')));
+    check(paletteTexts.length === 3 && ['极光', '雾光', '暮光'].every((word) => paletteTexts.some((text) => text.includes(word))), 'palette: three glass atmospheres carry tiny Chinese accent labels', paletteTexts.map((text) => text.replace(/\s+/g, ' ')));
     await pre.close();
+  });
+
+  await group('glass-and-motion', async () => {
+    const motionCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const gp = await motionCtx.newPage();
+    attach(gp, 'glass-motion');
+    await go(gp, '/');
+    await gp.mouse.move(1120, 340);
+    await gp.waitForTimeout(250);
+    const pointer = await gp.evaluate(() => ({
+      x: document.documentElement.style.getPropertyValue('--pointer-x'),
+      y: document.documentElement.style.getPropertyValue('--pointer-y'),
+      has: document.documentElement.classList.contains('has-pointer'),
+      spotlight: parseFloat(getComputedStyle(document.querySelector('.ambient__spotlight')).opacity),
+      tilt: getComputedStyle(document.querySelector('.hero__side')).transform,
+    }));
+    check(pointer.has && Number.isFinite(parseFloat(pointer.x)) && parseFloat(pointer.x) > 0 && parseFloat(pointer.y) < 0, 'glass motion: pointer coordinates update the ambient light', pointer);
+    check(pointer.spotlight > 0.1 && pointer.tilt !== 'none' && pointer.tilt !== 'matrix(1, 0, 0, 1, 0, 0)', 'glass motion: spotlight and hero prism respond to the pointer', { spotlight: pointer.spotlight, tilt: pointer.tilt.slice(0, 48) });
+    await gp.evaluate(() => window.scrollTo({ top: 640, behavior: 'instant' }));
+    await gp.waitForTimeout(450);
+    const scrolled = await gp.evaluate(() => {
+      const header = document.querySelector('.site-header');
+      const layer = getComputedStyle(document.querySelector('.ambient__layer'));
+      return { scrolled: header.classList.contains('is-scrolled'), translate: layer.translate };
+    });
+    check(scrolled.scrolled, 'glass motion: the header deepens its glass state after scrolling', scrolled);
+    check(scrolled.translate !== 'none' && scrolled.translate !== '0px' && /-?\d/.test(scrolled.translate), 'glass motion: ambient aurora layers parallax with page scroll', scrolled.translate);
+    await gp.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await gp.waitForTimeout(350);
+    check(!(await gp.locator('.site-header').evaluate((el) => el.classList.contains('is-scrolled'))), 'glass motion: header returns to its resting glass state at the top');
+    const entrance = await gp.evaluate(() => {
+      const name = getComputedStyle(document.querySelector('.hero__name'));
+      return { animation: name.animationName, visible: document.querySelector('.hero__name').getBoundingClientRect().height > 0 };
+    });
+    await gp.waitForTimeout(900);
+    const entranceEnd = await gp.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hero__name')).opacity));
+    check(entrance.animation.includes('riseIn') && entrance.visible && entranceEnd > 0.99, 'glass motion: hero content rises in and settles fully opaque', { animation: entrance.animation, end: entranceEnd });
+    await gp.evaluate(() => document.querySelector('.evidence-proof').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await gp.waitForTimeout(850);
+    const reveal = await gp.evaluate(() => {
+      const el = document.querySelector('.evidence-proof');
+      const style = getComputedStyle(el);
+      return { revealed: el.dataset.revealed, opacity: parseFloat(style.opacity), text: el.textContent.trim().length };
+    });
+    check(reveal.revealed === 'true' && reveal.opacity >= 0.97 && reveal.text > 0, 'glass motion: scroll reveal settles visible without hiding content', reveal);
+    await go(gp, '/work/');
+    const workGlass = await gp.locator('.work-card').first().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { backdrop: style.backdropFilter, radius: parseFloat(style.borderTopLeftRadius), border: style.borderTopColor };
+    });
+    check(/blur\(22px\)/.test(workGlass.backdrop) && workGlass.radius >= 20 && /255, 255, 255/.test(workGlass.border), 'glass motion: work cards use frosted glass surfaces', workGlass);
+    await go(gp, '/contact/');
+    const panelGlass = await gp.locator('.contact-panel').evaluate((el) => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter);
+    check(/blur\(26px\)/.test(panelGlass), 'glass motion: the contact panel uses stronger frosted glass', panelGlass);
+    await motionCtx.close();
   });
 
   await group('legacy-hashes', async () => {
@@ -701,15 +773,24 @@ try {
     const rp = await reduced.newPage();
     attach(rp, 'reduced');
     await go(rp, '/');
+    await rp.mouse.move(640, 400);
+    await rp.waitForTimeout(120);
     const state = await rp.evaluate(() => ({
       matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
       scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
       buttonTransition: getComputedStyle(document.querySelector('.btn--primary')).transitionDuration,
       imageTransition: getComputedStyle(document.querySelector('.featured-media img')).transitionDuration,
+      orbAnimation: getComputedStyle(document.querySelector('.ambient__orb--1')).animationName,
+      spotlight: getComputedStyle(document.querySelector('.ambient__spotlight')).display,
+      pointerX: document.documentElement.style.getPropertyValue('--pointer-x'),
+      hasPointer: document.documentElement.classList.contains('has-pointer'),
+      revealAnimation: getComputedStyle(document.querySelector('.evidence-proof')).animationName,
     }));
     check(state.matches === true && state.scrollBehavior === 'auto', 'reduced motion: smooth scrolling is disabled', state);
     const seconds = (value) => Math.max(...value.split(',').map((part) => parseFloat(part) * (part.includes('ms') ? 0.001 : 1)));
     check(seconds(state.buttonTransition) <= 0.001 && seconds(state.imageTransition) <= 0.001, 'reduced motion: transition durations collapse to ~0', state.buttonTransition);
+    check(state.orbAnimation === 'none' && state.revealAnimation === 'none' && state.spotlight === 'none', 'reduced motion: ambient drift, scroll reveal and spotlight are switched off', state);
+    check(state.pointerX === '' && state.hasPointer === false, 'reduced motion: pointer tracking is disabled', { pointerX: state.pointerX, hasPointer: state.hasPointer });
     check((await rp.locator('.featured-title').first().isVisible()) && (await rp.locator('.featured-row').count()) === 3, 'reduced motion: all content remains visible without animation');
     await reduced.close();
   });
@@ -731,6 +812,15 @@ try {
   await group('mobile-home-menu', async () => {
     await go(mp, '/');
     check(await noHorizontalOverflow(mp), 'mobile home: no horizontal overflow');
+    const touchPointer = await mp.evaluate(() => ({
+      fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
+      pointerX: document.documentElement.style.getPropertyValue('--pointer-x'),
+      hasPointer: document.documentElement.classList.contains('has-pointer'),
+      orbAnimation: getComputedStyle(document.querySelector('.ambient__orb--1')).animationName,
+      headerBackdrop: getComputedStyle(document.querySelector('.header-inner')).backdropFilter,
+    }));
+    check(touchPointer.fine === false && touchPointer.pointerX === '' && touchPointer.hasPointer === false, 'mobile home: fine-pointer spotlight tracking stays off on touch', touchPointer);
+    check(touchPointer.orbAnimation.includes('auroraDrift') && /blur\(22px\)/.test(touchPointer.headerBackdrop), 'mobile home: aurora drift and frosted header remain active', touchPointer);
     check(await mp.locator('[data-menu-open]').isVisible(), 'mobile home: menu toggle is visible');
     check(!(await mp.locator('.site-nav').isVisible()), 'mobile home: desktop nav is hidden');
     const heroSize = await mp.locator('.hero__name').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
@@ -739,8 +829,13 @@ try {
     await mp.waitForSelector('#mobile-menu[open]');
     await settle(mp, 250);
     check((await mp.locator('[data-menu-open]').getAttribute('aria-expanded')) === 'true', 'mobile menu: aria-expanded becomes true');
+    const menuGlass = await mp.locator('.mobile-menu__panel').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { backdrop: style.backdropFilter || style.webkitBackdropFilter, width: el.getBoundingClientRect().width };
+    });
+    check(/blur\(32px\)/.test(menuGlass.backdrop) && menuGlass.width <= 390, 'mobile menu: glass sheet uses strong blur inside the viewport', menuGlass);
     check((await mp.locator('#mobile-menu .mm-link').count()) === 4, 'mobile menu: four primary links (Work, Archive, About, Contact)');
-    check((await mp.locator('#mobile-menu .palette-option').count()) === 3, 'mobile menu: three light palettes available');
+    check((await mp.locator('#mobile-menu .palette-option').count()) === 3, 'mobile menu: three glass atmospheres available');
     const menuOverflow = await mp.locator('#mobile-menu').evaluate((dialog) => {
       const panel = dialog.querySelector('.mobile-menu__panel');
       return panel.scrollWidth <= panel.clientWidth + 1;

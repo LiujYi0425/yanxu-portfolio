@@ -78,7 +78,7 @@ const worksPath = localizedPath(locale, '/work/');
       <div class="about-section__content">
         <div class="principles-grid">
           {aboutData.principles.map((principle) => (
-            <article class="principle-card">
+            <article class="principle-card glass-card glass-card--lift">
               <h3>{principle.title[locale]}</h3>
               <p>{principle.desc[locale]}</p>
               <a class="link-arrow" href={localizedPath(locale, principle.evidence.href)}>
@@ -100,7 +100,7 @@ const worksPath = localizedPath(locale, '/work/');
       <div class="about-section__content">
         <div class="capability-grid">
           {aboutData.capabilities.map((group) => (
-            <article class="capability-col">
+            <article class="capability-col glass-card glass-card--lift">
               <h3>{group.title[locale]}</h3>
               <p>{group.summary[locale]}</p>
               <ul>
@@ -128,7 +128,7 @@ const worksPath = localizedPath(locale, '/work/');
         <div class="collaboration-teaser">
           <ol class="collab-summary-list">
             {collaborateData.engagements.map((item) => (
-              <li>
+              <li class="glass-card">
                 <span class="mini-label">{item.index}</span>
                 <h3>{item.title[locale]}</h3>
                 <p>{item.summary[locale]}</p>
@@ -150,7 +150,7 @@ const worksPath = localizedPath(locale, '/work/');
       </div>
       <div class="about-section__content">
         <div class="now-grid">
-          {aboutData.now.items.map((item) => <p class="now-item">{item[locale]}</p>)}
+          {aboutData.now.items.map((item) => <p class="now-item glass-card">{item[locale]}</p>)}
         </div>
       </div>
     </section>
@@ -164,7 +164,7 @@ const worksPath = localizedPath(locale, '/work/');
       <div class="about-section__content">
         <div class="experience-list">
           {aboutData.experience.map((role) => (
-            <article class="exp-card">
+            <article class="exp-card glass-card glass-card--lift">
               <p class="exp-period">{role.period}</p>
               <h3>{role.role[locale]}</h3>
               <p class="exp-org">{role.org[locale]} · {role.location[locale]}</p>
@@ -189,7 +189,7 @@ const worksPath = localizedPath(locale, '/work/');
       <div class="about-section__content">
         <div class="edu-list">
           {aboutData.education.map((item) => (
-            <article class="edu-item">
+            <article class="edu-item glass-card glass-card--lift">
               <span class="exp-period">{item.period}</span>
               <h3>{item.title[locale]}</h3>
               <p>{item.org[locale]}</p>
@@ -223,7 +223,7 @@ const worksPath = localizedPath(locale, '/work/');
   </div>
 
   <section class="section container" aria-labelledby="about-cta-title">
-    <div class="contact-cta">
+    <div class="contact-cta glass-card">
       <div class="contact-cta__copy">
         <p class="eyebrow">
           <i class="eyebrow__dot" aria-hidden="true"></i>

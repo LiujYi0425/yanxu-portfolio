@@ -91,7 +91,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
     <div class="featured-list">
       {works.map((work, index) => (
         <article
-          class:list={['featured-row', index % 2 === 1 && 'featured-row--flip']}
+          class:list={['featured-row glass-card glass-card--lift', index % 2 === 1 && 'featured-row--flip']}
           data-category={work.category}
         >
           <a
@@ -150,7 +150,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
     />
     <div class="archive-strip">
       {recentArchive.map((item) => (
-        <a class="archive-strip__card" href={`${archivePath}#${item.id}`}>
+        <a class="archive-strip__card glass-card glass-card--lift" href={`${archivePath}#${item.id}`}>
           <span class="archive-strip__frame">
             <img
               src={archiveImage(item)}
@@ -186,7 +186,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
     />
     <ol class="cap-teaser-grid">
       {siteData.capabilitiesTeaser.map((capability) => (
-        <li class="cap-teaser">
+        <li class="cap-teaser glass-card glass-card--lift">
           <span class="cap-teaser__index">{capability.index}</span>
           <h3>{capability.title[locale]}</h3>
           <p>{capability.desc[locale]}</p>
@@ -262,7 +262,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
           ))}
         </ul>
       </div>
-      <article class="teaser-card evidence-recognition" aria-labelledby="recognition-preview-title">
+      <article class="teaser-card evidence-recognition glass-card glass-card--lift" aria-labelledby="recognition-preview-title">
         <p class="mini-label">{t.home.recognitionEyebrow}</p>
         <h3 id="recognition-preview-title">{t.home.recognitionTitle}</h3>
         <ul class="recog-mini">
@@ -285,7 +285,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
   </section>
 
   <section class="section container" aria-labelledby="contact-cta-title">
-    <div class="contact-cta">
+    <div class="contact-cta glass-card">
       <div class="contact-cta__copy">
         <p class="eyebrow">
           <i class="eyebrow__dot" aria-hidden="true"></i>

@@ -423,7 +423,7 @@ test('original local artwork and public assets: SVG art, OG JPEGs, CV PDF, manif
   const manifest = read('public/site.webmanifest');
   assert.equal(manifest.name, 'PRISM — Design Engineer Portfolio Template');
   assert.equal(manifest.short_name, 'PRISM');
-  assert.equal(manifest.theme_color, '#F3EEE5');
+  assert.equal(manifest.theme_color, '#EEF3FC');
   assert.ok(manifest.icons.length >= 2);
 
   assert.ok(readFileSync(publicFile('/robots.txt'), 'utf8').includes('Sitemap: https://example.com/sitemap-index.xml'));
@@ -454,16 +454,22 @@ test('original local artwork and public assets: SVG art, OG JPEGs, CV PDF, manif
   assert.ok(statSync(srcFile(grain)).size > 8_000 && statSync(srcFile(grain)).size < 30_000, 'grain tile should stay lightweight');
 });
 
-test('tokens: three light palettes remain, no v2 dark canvas, core paper surfaces intact', () => {
+test('tokens: three light glass atmospheres, frosted material and aurora tokens intact', () => {
   const tokens = readFileSync(srcFile('src/styles/tokens.css'), 'utf8');
-  assert.match(tokens, /\[data-mood='oat'\] \{[\s\S]*?--bg: #F3EEE5/);
-  assert.match(tokens, /\[data-mood='porcelain'\] \{[\s\S]*?--bg: #F5F6F2/);
-  assert.match(tokens, /\[data-mood='clay'\] \{[\s\S]*?--bg: #F4EDE3/);
-  assert.ok(!/#070818/.test(tokens), 'dark v2 background should be gone');
+  assert.match(tokens, /\[data-mood='oat'\] \{[\s\S]*?--bg: #EEF3FC/);
+  assert.match(tokens, /\[data-mood='porcelain'\] \{[\s\S]*?--bg: #F1F6FB/);
+  assert.match(tokens, /\[data-mood='clay'\] \{[\s\S]*?--bg: #F9F1EA/);
+  assert.ok(!/#070818/.test(tokens), 'v2 dark canvas should stay gone');
+  for (const token of ['--glass-soft:', '--glass:', '--glass-strong:', '--glass-border:', '--glass-highlight:', '--glass-blur:', '--glass-blur-strong:', '--glass-saturate:', '--shadow-soft:', '--shadow-lift:']) {
+    assert.ok(tokens.includes(token), `missing shared glass token ${token}`);
+  }
   for (let i = 1; i <= 7; i += 1) {
     assert.ok(tokens.includes(`--a${i}:`), `missing --a${i}`);
     assert.ok(tokens.includes(`--a${i}i:`), `missing --a${i}i`);
     assert.ok(tokens.includes(`--a${i}s:`), `missing --a${i}s`);
+  }
+  for (const tier of ['aurora-1', 'aurora-2', 'aurora-3', 'aurora-4', 'aurora-5']) {
+    assert.ok((tokens.match(new RegExp(`--${tier}: #`, 'g')) ?? []).length === 3, `every mood should define --${tier}`);
   }
   for (const category of ['product', 'web', 'brand', 'motion']) {
     assert.ok(tokens.includes(`[data-category='${category}']`), `missing category tone ${category}`);
@@ -475,4 +481,49 @@ test('tokens: three light palettes remain, no v2 dark canvas, core paper surface
     assert.equal(pkg.dependencies[removed], undefined, `${removed} should be removed in v4`);
   }
   assert.ok(pkg.dependencies.react && pkg.dependencies['@astrojs/react'], 'Astro + minimal React island expected');
+});
+
+test('Frosted Prism architecture: ambient aurora, glass cards, rich motion and reduced-motion fallbacks', () => {
+  const glass = readFileSync(srcFile('src/styles/glass.css'), 'utf8');
+  const base = readFileSync(srcFile('src/styles/base.css'), 'utf8');
+  const layout = readFileSync(srcFile('src/styles/layout.css'), 'utf8');
+  const pagessCss = readFileSync(srcFile('src/styles/pages.css'), 'utf8');
+  const layoutAstro = readFileSync(srcFile('src/layouts/BaseLayout.astro'), 'utf8');
+  const siteScript = readFileSync(srcFile('src/scripts/site.ts'), 'utf8');
+
+  assert.equal(ui.en.mood.label, 'Glass atmosphere');
+  assert.equal(ui.zh.mood.label, '玻璃氛围');
+  assert.deepEqual([ui.en.mood.oat, ui.en.mood.porcelain, ui.en.mood.clay], ['Aurora Prism', 'Pearl Frost', 'Ember Dusk']);
+  assert.deepEqual([ui.zh.mood.oat, ui.zh.mood.porcelain, ui.zh.mood.clay], ['极光棱镜', '瓷白雾光', '暮色陶光']);
+  assert.deepEqual([ui.en.mood.oatZh, ui.en.mood.porcelainZh, ui.en.mood.clayZh], ['极光', '雾光', '暮光']);
+
+  assert.ok(layoutAstro.includes('class="ambient"'));
+  assert.equal((layoutAstro.match(/ambient__orb--\d/g) ?? []).length, 5);
+  for (const hook of ['ambient__grid', 'ambient__grain', 'ambient__spotlight', '--pointer-x', '--pointer-y', 'is-scrolled', 'prefers-reduced-motion: reduce']) {
+    assert.ok(layoutAstro.includes(hook), `BaseLayout missing ${hook}`);
+  }
+  assert.ok(!/import .*motion|framer/i.test(layoutAstro));
+  assert.match(layoutAstro, /<script is:inline>/);
+
+  for (const hook of ['.ambient {', '.ambient__layer', '.ambient__spotlight', '.glass-card', '.glass-card--lift', 'grain-160.png', 'prefers-reduced-motion: reduce', 'prefers-reduced-transparency: reduce', '--scroll-shift', '--scroll-grid', 'backdrop-filter: blur(var(--glass-blur))']) {
+    assert.ok(glass.includes(hook), `glass.css missing ${hook}`);
+  }
+  for (const hook of ['IntersectionObserver', 'dataset.revealed', '.animate(', '--scroll-shift', '--scroll-grid', 'requestAnimationFrame']) {
+    assert.ok(layoutAstro.includes(hook), `BaseLayout inline motion script missing ${hook}`);
+  }
+  assert.ok(!glass.includes('animation-timeline'), 'scroll motion should be JS-driven and progressive (no animation-timeline shorthand risk)');
+  const tokensCss = readFileSync(srcFile('src/styles/tokens.css'), 'utf8');
+  for (const anim of ['@keyframes riseIn', '@keyframes auroraDriftA', '@keyframes auroraDriftB', '@keyframes prismSpin', '@keyframes sheenSweep']) {
+    assert.ok(tokensCss.includes(anim), `tokens.css missing ${anim}`);
+  }
+  assert.ok(base.includes('animation: none !important') && base.includes('prefers-reduced-motion: reduce'));
+  assert.ok(layout.includes('.site-header.is-scrolled') && layout.includes('mood-swatch--oat') && layout.includes('mood-swatch--clay'));
+  assert.ok(pagessCss.includes('riseIn') && pagessCss.includes('.glass-card') === false, 'pages.css should rely on the shared glass utility');
+  assert.ok(readFileSync(srcFile('src/views/HomeView.astro'), 'utf8').includes('glass-card--lift'));
+  assert.ok(readFileSync(srcFile('src/views/CaseView.astro'), 'utf8').includes('glass-card'));
+  assert.ok(readFileSync(srcFile('src/styles/print.css'), 'utf8').includes('.ambient,'), 'print styles should hide the ambient layer');
+
+  assert.ok(siteScript.includes('#EEF3FC') && siteScript.includes('#F1F6FB') && siteScript.includes('#F9F1EA'));
+  assert.ok(layoutAstro.includes("oat: '#EEF3FC'") && layoutAstro.includes("clay: '#F9F1EA'"));
+  assert.ok(!/style=\{`background:.*#8FA98C/.test(readFileSync(srcFile('src/components/Header.astro'), 'utf8')), 'mood swatches should be token-driven');
 });

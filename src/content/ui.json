@@ -263,8 +263,8 @@
       "rights": "All placeholder content — replace before launch.",
       "templateNote": "Template · replace copy, links, images and metrics in src/content.",
       "appearanceTitle": "Appearance",
-      "appearanceNote": "Light paper palette. Stored locally only.",
-      "appearanceLabel": "Choose light palette",
+      "appearanceNote": "Frosted glass palette. Stored locally only.",
+      "appearanceLabel": "Choose a glass atmosphere",
       "privacyLink": "Privacy & local preferences",
       "cvLabel": "CV",
       "collaborate": "Collaborate"
@@ -293,14 +293,14 @@
       "story": "迹"
     },
     "mood": {
-      "label": "Light palette",
+      "label": "Glass atmosphere",
       "note": "Preferences are stored locally.",
-      "oat": "Oat Garden",
-      "porcelain": "Porcelain Sky",
-      "clay": "Rice & Clay",
-      "oatZh": "燕麦",
-      "porcelainZh": "晴空",
-      "clayZh": "陶土"
+      "oat": "Aurora Prism",
+      "porcelain": "Pearl Frost",
+      "clay": "Ember Dusk",
+      "oatZh": "极光",
+      "porcelainZh": "雾光",
+      "clayZh": "暮光"
     },
     "collections": {
       "eyebrow": "Field collections",
@@ -608,8 +608,8 @@
       "rights": "全部为占位内容，上线前请替换。",
       "templateNote": "模板：请在 src/content 中替换文案、链接、图片与指标。",
       "appearanceTitle": "外观",
-      "appearanceNote": "浅色纸感色板，仅保存在本地。",
-      "appearanceLabel": "选择浅色氛围",
+      "appearanceNote": "磨砂玻璃氛围色板，仅保存在本地。",
+      "appearanceLabel": "选择玻璃氛围",
       "privacyLink": "隐私与本地偏好",
       "cvLabel": "简历",
       "collaborate": "合作方式"
@@ -638,14 +638,14 @@
       "story": "迹"
     },
     "mood": {
-      "label": "浅色氛围",
+      "label": "玻璃氛围",
       "note": "偏好仅保存在本地。",
-      "oat": "燕麦花园",
-      "porcelain": "瓷白晴空",
-      "clay": "宣纸陶土",
-      "oatZh": "燕麦",
-      "porcelainZh": "晴空",
-      "clayZh": "陶土"
+      "oat": "极光棱镜",
+      "porcelain": "瓷白雾光",
+      "clay": "暮色陶光",
+      "oatZh": "极光",
+      "porcelainZh": "雾光",
+      "clayZh": "暮光"
     },
     "collections": {
       "eyebrow": "领域合集",

@@ -24,39 +24,40 @@ const exe = candidates.find((candidate) => existsSync(candidate));
 if (!exe) throw new Error('No Chrome/Edge found; set CHROME_PATH');
 
 const browser = await chromium.launch({ executablePath: exe, headless: true });
-const settle = (page, ms = 450) => page.waitForTimeout(ms);
+const settle = (page, ms = 700) => page.waitForTimeout(ms);
 const shot = (page, name, options = {}) => page.screenshot({ path: path.join(OUT, name), ...options });
 const go = async (page, logical) => {
   await page.goto(join(logical), { waitUntil: 'networkidle' });
-  await settle(page);
+  await settle(page, 900);
 };
 const top = async (page) => {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await settle(page, 250);
+  await settle(page, 320);
 };
 const scrollThrough = async (page) => {
   await page.evaluate(async () => {
     const step = Math.max(320, Math.round(window.innerHeight * 0.8));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
       window.scrollTo({ top: y, behavior: 'instant' });
-      await new Promise((resolve) => setTimeout(resolve, 70));
+      await new Promise((resolve) => setTimeout(resolve, 110));
     }
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    await new Promise((resolve) => setTimeout(resolve, 650));
   });
   await page.waitForLoadState('networkidle').catch(() => {});
 };
-const full = async (page, name) => {
+const full = async (page, name, options = {}) => {
   await scrollThrough(page);
   await top(page);
-  await shot(page, name, { fullPage: true });
+  const compact = page.viewportSize().width < 600 ? { scale: 'css' } : {};
+  await shot(page, name, { fullPage: true, ...compact, ...options });
 };
 const at = async (page, selector, name, offset = 78) => {
   await page.evaluate(([target, off]) => {
     const el = document.querySelector(target);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'instant' });
   }, [selector, offset]);
-  await settle(page, 420);
+  await settle(page, 800);
   await shot(page, name);
 };
 
@@ -66,6 +67,11 @@ try {
   const dp = await desktop.newPage();
   await go(dp, '/');
   await shot(dp, 'shoot-home-hero.png');
+  await dp.evaluate(() => window.scrollTo({ top: 620, behavior: 'instant' }));
+  await settle(dp, 650);
+  await shot(dp, 'shoot-home-scrolled.png');
+  await dp.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await settle(dp, 320);
   await full(dp, 'shoot-home-full.png');
   await at(dp, '#selected-title', 'shoot-home-selected.png');
   await at(dp, '#recent-archive-title', 'shoot-home-archive.png');
@@ -145,7 +151,7 @@ try {
   for (const mood of ['porcelain', 'clay']) {
     await dp.evaluate((value) => document.querySelector(`[data-mood-option="${value}"]`)?.click(), mood);
     await top(dp);
-    await settle(dp, 500);
+    await settle(dp, 700);
     await shot(dp, `shoot-mood-${mood}.png`);
   }
   await desktop.close();
@@ -162,7 +168,7 @@ try {
   await shot(mp, 'shoot-mobile-home.png');
   await scrollThrough(mp);
   await top(mp);
-  await shot(mp, 'shoot-mobile-home-full.png', { fullPage: true });
+  await shot(mp, 'shoot-mobile-home-full.png', { fullPage: true, scale: 'css' });
   await mp.locator('[data-menu-open]').click();
   await mp.waitForSelector('#mobile-menu[open]');
   await settle(mp, 450);
@@ -194,7 +200,7 @@ try {
   await mp.locator('.contact-form button[type="submit"]').click();
   await settle(mp, 400);
   await top(mp);
-  await shot(mp, 'shoot-mobile-contact-errors.png', { fullPage: true });
+  await shot(mp, 'shoot-mobile-contact-errors.png', { fullPage: true, scale: 'css' });
   await mobile.close();
 
   console.log(`QA screenshots written to ${OUT}`);
