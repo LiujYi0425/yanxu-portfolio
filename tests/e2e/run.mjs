@@ -78,7 +78,18 @@ const scrollThrough = async (page) => {
   await page.waitForLoadState('networkidle').catch(() => {});
 };
 const allImagesLoaded = async (page) => {
-  await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 6000 }).catch(() => {});
+  const pending = await page.evaluate(() => [...document.images].map((img, index) => ({ index, complete: img.complete, loading: img.loading })).filter((item) => !item.complete && item.loading === 'lazy').map((item) => item.index));
+  for (const index of pending) {
+    await page.evaluate((i) => {
+      const img = document.images[i];
+      if (img) img.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }, index);
+    await page.waitForTimeout(200);
+  }
+  if (pending.length) {
+    await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 8000 }).catch(() => {});
+  }
   return page.evaluate(() => [...document.images].map((img) => ({ src: img.getAttribute('src'), ok: img.complete && img.naturalWidth > 0 })));
 };
 const noHorizontalOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
@@ -149,7 +160,9 @@ try {
       const header = getComputedStyle(document.querySelector('.site-header'));
       const headerInner = getComputedStyle(document.querySelector('.header-inner'));
       const orb = getComputedStyle(document.querySelector('.ambient__orb--1'));
+      const beam = getComputedStyle(document.querySelector('.ambient__beam'));
       const grain = getComputedStyle(document.querySelector('.ambient__grain'));
+      const stage = getComputedStyle(document.querySelector('.home-hero__grid'));
       const card = getComputedStyle(document.querySelector('.featured-row'));
       return {
         bg: body.backgroundColor,
@@ -159,21 +172,29 @@ try {
         headerRadius: parseFloat(headerInner.borderTopLeftRadius),
         bodyColor: getComputedStyle(document.querySelector('.hero__lead')).color,
         ambient: Boolean(document.querySelector('.ambient')),
+        orbCount: document.querySelectorAll('.ambient__orb').length,
         orbAnimation: orb.animationName,
         orbDuration: orb.animationDuration,
+        beamAnimation: beam.animationName,
         grain: grain.backgroundImage,
         spotlight: getComputedStyle(document.querySelector('.ambient__spotlight')).display,
+        stageBackdrop: stage.backdropFilter || stage.webkitBackdropFilter,
+        stageBg: stage.backgroundImage,
+        prism: Boolean(document.querySelector('.hero-prism .hero-prism__core')),
         cardBackdrop: card.backdropFilter || card.webkitBackdropFilter,
-        cardBorder: card.borderTopColor,
+        cardBg: card.backgroundImage,
+        cardShadow: card.boxShadow,
       };
     });
-    check(heroStyle.bg === 'rgb(238, 243, 252)', 'home: default Aurora Prism glass canvas is active', heroStyle.bg);
-    check(heroStyle.bgImage.includes('radial-gradient') && heroStyle.bgImage.includes('linear-gradient'), 'home: pearl canvas radial and linear gradients are applied', heroStyle.bgImage.slice(0, 90));
-    check(heroStyle.headerPosition === 'sticky' && /blur\(22px\)/.test(heroStyle.headerBackdrop) && heroStyle.headerRadius >= 20, 'home: header is a sticky floating frosted-glass capsule', { backdrop: heroStyle.headerBackdrop, radius: heroStyle.headerRadius });
-    check(heroStyle.bodyColor === 'rgb(44, 53, 84)', 'home: lead copy keeps secondary ink colour', heroStyle.bodyColor);
-    check(heroStyle.ambient && heroStyle.orbAnimation.includes('auroraDrift') && parseFloat(heroStyle.orbDuration) >= 20, 'home: ambient aurora orbs drift slowly behind the page', { animation: heroStyle.orbAnimation, duration: heroStyle.orbDuration });
+    check(heroStyle.bg === 'rgb(244, 246, 255)', 'home: default Prism Halo luminous canvas is active', heroStyle.bg);
+    check(heroStyle.bgImage.includes('radial-gradient') && heroStyle.bgImage.includes('linear-gradient'), 'home: high-chroma canvas radial and linear gradients are applied', heroStyle.bgImage.slice(0, 90));
+    check(heroStyle.headerPosition === 'sticky' && /blur\(30px\)/.test(heroStyle.headerBackdrop) && heroStyle.headerRadius >= 20, 'home: header is a sticky floating thick-glass capsule', { backdrop: heroStyle.headerBackdrop, radius: heroStyle.headerRadius });
+    check(heroStyle.bodyColor === 'rgb(38, 53, 86)', 'home: lead copy keeps secondary ink colour', heroStyle.bodyColor);
+    check(heroStyle.ambient && heroStyle.orbCount === 5 && heroStyle.orbAnimation.includes('auroraDrift') && parseFloat(heroStyle.orbDuration) >= 20 && heroStyle.beamAnimation.includes('beamDrift'), 'home: five aurora orbs and a drifting light beam animate slowly behind the page', { animation: heroStyle.orbAnimation, duration: heroStyle.orbDuration, beam: heroStyle.beamAnimation, orbs: heroStyle.orbCount });
     check(heroStyle.grain.includes('grain-160') && heroStyle.spotlight !== 'none', 'home: ambient grain and pointer spotlight layers are present', heroStyle.grain.slice(0, 80));
-    check(/blur\(22px\)/.test(heroStyle.cardBackdrop) && /255, 255, 255/.test(heroStyle.cardBorder), 'home: flagship cards use frosted glass material', { backdrop: heroStyle.cardBackdrop, border: heroStyle.cardBorder });
+    check(/blur\(30px\)/.test(heroStyle.stageBackdrop) && /linear-gradient/.test(heroStyle.stageBg), 'home: hero stage is a thick frosted-glass panel with a specular rim', { backdrop: heroStyle.stageBackdrop });
+    check(heroStyle.prism, 'home: hero prism lens decoration is mounted');
+    check(/blur\(22px\)/.test(heroStyle.cardBackdrop) && /linear-gradient/.test(heroStyle.cardBg) && /255, 255, 255/.test(heroStyle.cardBg) && /inset/.test(heroStyle.cardShadow), 'home: flagship cards use thick frosted glass material', { backdrop: heroStyle.cardBackdrop });
     check(await noHorizontalOverflow(page), 'home: no horizontal overflow at 1440px');
 
     const firstCardHref = await page.locator('.featured-media').first().getAttribute('href');
@@ -585,11 +606,11 @@ try {
       pressed: document.querySelector('.footer-preferences [data-mood-option="porcelain"]')?.getAttribute('aria-pressed'),
       otherPressed: document.querySelector('.footer-preferences [data-mood-option="oat"]')?.getAttribute('aria-pressed'),
     }));
-    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 246, 251)' && state.meta === '#F1F6FB', 'palette: Pearl Frost switches the glass canvas and theme-color', state);
+    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 250, 255)' && state.meta === '#F1FAFF', 'palette: Lagoon Halo switches the glass canvas and theme-color', state);
     check(state.stored === 'porcelain' && state.pressed === 'true' && state.otherPressed === 'false', 'palette: selection persists locally and updates aria-pressed');
     await page.reload({ waitUntil: 'networkidle' });
     state = await page.evaluate(() => ({ mood: document.documentElement.dataset.mood, bg: getComputedStyle(document.body).backgroundColor }));
-    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 246, 251)', 'palette: Pearl Frost survives reload', state);
+    check(state.mood === 'porcelain' && state.bg === 'rgb(241, 250, 255)', 'palette: Lagoon Halo survives reload', state);
     await page.locator('.footer-preferences [data-mood-option="clay"]').click();
     await settle(page, 200);
     state = await page.evaluate(() => ({
@@ -598,10 +619,10 @@ try {
       meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
       stored: localStorage.getItem('prism:mood'),
     }));
-    check(state.mood === 'clay' && state.bg === 'rgb(249, 241, 234)' && state.meta === '#F9F1EA' && state.stored === 'clay', 'palette: Ember Dusk switches and persists', state);
+    check(state.mood === 'clay' && state.bg === 'rgb(255, 247, 241)' && state.meta === '#FFF7F1' && state.stored === 'clay', 'palette: Sunset Bloom switches and persists', state);
     await page.locator('.footer-preferences [data-mood-option="oat"]').click();
     await settle(page, 200);
-    check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat' && (await page.evaluate(() => localStorage.getItem('prism:mood'))) === 'oat', 'palette: Aurora Prism restores the default');
+    check((await page.evaluate(() => document.documentElement.dataset.mood)) === 'oat' && (await page.evaluate(() => localStorage.getItem('prism:mood'))) === 'oat', 'palette: Prism Halo restores the default');
 
     const pre = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await pre.addInitScript(() => {
@@ -611,9 +632,10 @@ try {
     attach(prePage, 'preload-palette');
     await go(prePage, '/');
     const early = await prePage.evaluate(() => ({ mood: document.documentElement.dataset.mood, meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content') }));
-    check(early.mood === 'clay' && early.meta === '#F9F1EA', 'palette: stored Ember Dusk is applied before first paint via head script', early);
+    check(early.mood === 'clay' && early.meta === '#FFF7F1', 'palette: stored Sunset Bloom is applied before first paint via head script', early);
     const paletteTexts = await prePage.locator('.footer-preferences .palette-option').allInnerTexts();
-    check(paletteTexts.length === 3 && ['极光', '雾光', '暮光'].every((word) => paletteTexts.some((text) => text.includes(word))), 'palette: three glass atmospheres carry tiny Chinese accent labels', paletteTexts.map((text) => text.replace(/\s+/g, ' ')));
+    const paletteJoined = paletteTexts.map((text) => text.replace(/\s+/g, ' '));
+    check(paletteTexts.length === 3 && ['Prism Halo', 'Lagoon Halo', 'Sunset Bloom'].every((name) => paletteTexts.some((text) => text.includes(name))) && ['棱镜', '潟湖', '霞光'].every((word) => paletteTexts.some((text) => text.includes(word))), 'palette: three luminous glass atmospheres carry English and Chinese accent labels', paletteJoined);
     await pre.close();
   });
 
@@ -629,10 +651,32 @@ try {
       y: document.documentElement.style.getPropertyValue('--pointer-y'),
       has: document.documentElement.classList.contains('has-pointer'),
       spotlight: parseFloat(getComputedStyle(document.querySelector('.ambient__spotlight')).opacity),
-      tilt: getComputedStyle(document.querySelector('.hero__side')).transform,
+      tilt: getComputedStyle(document.querySelector('.hero-prism')).transform,
     }));
     check(pointer.has && Number.isFinite(parseFloat(pointer.x)) && parseFloat(pointer.x) > 0 && parseFloat(pointer.y) < 0, 'glass motion: pointer coordinates update the ambient light', pointer);
     check(pointer.spotlight > 0.1 && pointer.tilt !== 'none' && pointer.tilt !== 'matrix(1, 0, 0, 1, 0, 0)', 'glass motion: spotlight and hero prism respond to the pointer', { spotlight: pointer.spotlight, tilt: pointer.tilt.slice(0, 48) });
+    await gp.locator('.hero__actions .btn--primary').scrollIntoViewIfNeeded();
+    await gp.waitForTimeout(260);
+    const magBox = await gp.locator('.hero__actions .btn--primary').boundingBox();
+    await gp.mouse.move(magBox.x + magBox.width / 2 + 12, magBox.y + magBox.height / 2 + 3);
+    await gp.waitForTimeout(260);
+    const magnetic = await gp.locator('.hero__actions .btn--primary').evaluate((el) => ({
+      x: el.style.getPropertyValue('--mag-x'),
+      y: el.style.getPropertyValue('--mag-y'),
+    }));
+    check(magnetic.x !== '' && magnetic.y !== '' && Number.isFinite(parseFloat(magnetic.x)) && Number.isFinite(parseFloat(magnetic.y)), 'glass motion: primary buttons pull magnetically toward the pointer', magnetic);
+    await gp.locator('.featured-row').first().scrollIntoViewIfNeeded();
+    await gp.waitForTimeout(320);
+    const cardBox = await gp.locator('.featured-row').first().boundingBox();
+    await gp.mouse.move(cardBox.x + cardBox.width * 0.72, cardBox.y + cardBox.height * 0.32);
+    await gp.waitForTimeout(320);
+    const hoverCard = await gp.locator('.featured-row').first().evaluate((el) => ({
+      x: el.style.getPropertyValue('--card-x'),
+      y: el.style.getPropertyValue('--card-y'),
+      tiltX: el.style.getPropertyValue('--tilt-x'),
+      tiltY: el.style.getPropertyValue('--tilt-y'),
+    }));
+    check(hoverCard.x !== '' && hoverCard.y !== '' && hoverCard.tiltX !== '' && hoverCard.tiltY !== '', 'glass motion: hovered glass cards track the pointer for sheen and subtle tilt', hoverCard);
     await gp.evaluate(() => window.scrollTo({ top: 640, behavior: 'instant' }));
     await gp.waitForTimeout(450);
     const scrolled = await gp.evaluate(() => {
@@ -663,12 +707,15 @@ try {
     await go(gp, '/work/');
     const workGlass = await gp.locator('.work-card').first().evaluate((el) => {
       const style = getComputedStyle(el);
-      return { backdrop: style.backdropFilter, radius: parseFloat(style.borderTopLeftRadius), border: style.borderTopColor };
+      return { backdrop: style.backdropFilter, radius: parseFloat(style.borderTopLeftRadius), bg: style.backgroundImage, shadow: style.boxShadow };
     });
-    check(/blur\(22px\)/.test(workGlass.backdrop) && workGlass.radius >= 20 && /255, 255, 255/.test(workGlass.border), 'glass motion: work cards use frosted glass surfaces', workGlass);
+    check(/blur\(22px\)/.test(workGlass.backdrop) && workGlass.radius >= 20 && /linear-gradient/.test(workGlass.bg) && /inset/.test(workGlass.shadow), 'glass motion: work cards use thick frosted glass surfaces', { backdrop: workGlass.backdrop, radius: workGlass.radius });
     await go(gp, '/contact/');
-    const panelGlass = await gp.locator('.contact-panel').evaluate((el) => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter);
-    check(/blur\(26px\)/.test(panelGlass), 'glass motion: the contact panel uses stronger frosted glass', panelGlass);
+    const panelGlass = await gp.locator('.contact-panel').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { backdrop: style.backdropFilter || style.webkitBackdropFilter, bg: style.backgroundImage };
+    });
+    check(/blur\(22px\)/.test(panelGlass.backdrop) && /linear-gradient/.test(panelGlass.bg), 'glass motion: the contact panel uses thick frosted glass', panelGlass);
     await motionCtx.close();
   });
 
@@ -820,7 +867,7 @@ try {
       headerBackdrop: getComputedStyle(document.querySelector('.header-inner')).backdropFilter,
     }));
     check(touchPointer.fine === false && touchPointer.pointerX === '' && touchPointer.hasPointer === false, 'mobile home: fine-pointer spotlight tracking stays off on touch', touchPointer);
-    check(touchPointer.orbAnimation.includes('auroraDrift') && /blur\(22px\)/.test(touchPointer.headerBackdrop), 'mobile home: aurora drift and frosted header remain active', touchPointer);
+    check(touchPointer.orbAnimation.includes('auroraDrift') && /blur\(30px\)/.test(touchPointer.headerBackdrop), 'mobile home: aurora drift and thick frosted header remain active', touchPointer);
     check(await mp.locator('[data-menu-open]').isVisible(), 'mobile home: menu toggle is visible');
     check(!(await mp.locator('.site-nav').isVisible()), 'mobile home: desktop nav is hidden');
     const heroSize = await mp.locator('.hero__name').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));

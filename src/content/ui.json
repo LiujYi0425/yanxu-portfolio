@@ -263,7 +263,7 @@
       "rights": "All placeholder content — replace before launch.",
       "templateNote": "Template · replace copy, links, images and metrics in src/content.",
       "appearanceTitle": "Appearance",
-      "appearanceNote": "Frosted glass palette. Stored locally only.",
+      "appearanceNote": "Luminous glass palette. Stored locally only.",
       "appearanceLabel": "Choose a glass atmosphere",
       "privacyLink": "Privacy & local preferences",
       "cvLabel": "CV",
@@ -293,14 +293,14 @@
       "story": "迹"
     },
     "mood": {
-      "label": "Glass atmosphere",
+      "label": "Luminous glass",
       "note": "Preferences are stored locally.",
-      "oat": "Aurora Prism",
-      "porcelain": "Pearl Frost",
-      "clay": "Ember Dusk",
-      "oatZh": "极光",
-      "porcelainZh": "雾光",
-      "clayZh": "暮光"
+      "oat": "Prism Halo",
+      "porcelain": "Lagoon Halo",
+      "clay": "Sunset Bloom",
+      "oatZh": "棱镜",
+      "porcelainZh": "潟湖",
+      "clayZh": "霞光"
     },
     "collections": {
       "eyebrow": "Field collections",
@@ -608,7 +608,7 @@
       "rights": "全部为占位内容，上线前请替换。",
       "templateNote": "模板：请在 src/content 中替换文案、链接、图片与指标。",
       "appearanceTitle": "外观",
-      "appearanceNote": "磨砂玻璃氛围色板，仅保存在本地。",
+      "appearanceNote": "高彩光感玻璃色板，仅保存在本地。",
       "appearanceLabel": "选择玻璃氛围",
       "privacyLink": "隐私与本地偏好",
       "cvLabel": "简历",
@@ -638,14 +638,14 @@
       "story": "迹"
     },
     "mood": {
-      "label": "玻璃氛围",
+      "label": "高彩光感玻璃",
       "note": "偏好仅保存在本地。",
-      "oat": "极光棱镜",
-      "porcelain": "瓷白雾光",
-      "clay": "暮色陶光",
-      "oatZh": "极光",
-      "porcelainZh": "雾光",
-      "clayZh": "暮光"
+      "oat": "棱镜光晕",
+      "porcelain": "潟湖晨光",
+      "clay": "霞光花火",
+      "oatZh": "棱镜",
+      "porcelainZh": "潟湖",
+      "clayZh": "霞光"
     },
     "collections": {
       "eyebrow": "领域合集",

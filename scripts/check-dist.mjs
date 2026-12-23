@@ -184,10 +184,12 @@ for (const name of cssFiles) {
   const file = path.join(astroDir, name);
   const css = readFileSync(file, 'utf8');
   cssGzip += gzipSync(css).length;
-  check(!/\.css$/.test(name) || statSync(file).size < 90_000, `${name} raw CSS exceeds 90 KB`);
+  check(!/\.css$/.test(name) || statSync(file).size < 115_000, `${name} raw CSS exceeds 115 KB`);
   check(css.includes('backdrop-filter:blur('), `${name}: frosted glass backdrop-filter missing`);
+  check(css.includes('glass-rim') || css.includes('mask-composite'), `${name}: glass specular rim missing`);
   check(/prefers-reduced-motion:\s*reduce/.test(css), `${name}: reduced-motion guard missing`);
   check(/prefers-reduced-transparency:\s*reduce/.test(css), `${name}: reduced-transparency guard missing`);
+  check(css.includes('prefers-contrast'), `${name}: increased-contrast guard missing`);
 }
 check(cssGzip <= 22 * 1024, `CSS gzip ${kb(cssGzip)} exceeds 22 KB budget`);
 

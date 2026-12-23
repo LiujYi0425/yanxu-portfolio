@@ -1,143 +1,149 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" width="1600" height="1180" font-family="Arial, Helvetica, sans-serif">
   <defs>
     <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.28 0 0 0 0 0.23 0 0 0 0 0.17 0 0 0 0.22 0"/></filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#4D5878"/></marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#4B5B7E"/></marker>
+    <radialGradient id="haloA" cx="10%" cy="0%" r="70%"><stop offset="0" stop-color="#42DFFF" stop-opacity=".45"/><stop offset="1" stop-color="#42DFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haloB" cx="94%" cy="6%" r="62%"><stop offset="0" stop-color="#635BFF" stop-opacity=".4"/><stop offset="1" stop-color="#635BFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haloC" cx="52%" cy="102%" r="66%"><stop offset="0" stop-color="#FF6BCB" stop-opacity=".3"/><stop offset="1" stop-color="#FF6BCB" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1600" height="1180" fill="#EEF3FC"/>
-  <text x="64" y="82" font-family="Georgia, serif" font-size="56" fill="#10162B">PRISM — Frosted Prism, Clear Evidence</text>
-  <text x="66" y="118" font-size="14" fill="#4D5878" letter-spacing="4">MOODBOARD · THREE FROSTED GLASS ATMOSPHERES · AURORA · INK / SOFT TINT PAIRS · TYPE ROLES · MOTION RULES</text>
-  <line x1="64" y1="142" x2="1536" y2="142" stroke="#10162B" stroke-opacity=".15"/><rect x="64" y="172" width="1472" height="188" rx="26" fill="#EEF3FC" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="92" y="214" font-family="Georgia, serif" font-size="29" fill="#10162B">Aurora Prism</text>
-    <text x="92" y="238" font-size="11.5" fill="#4D5878" letter-spacing=".6">极光棱镜 · CANVAS #EEF3FC · GLASS #FAFCFF</text>
-    <rect x="92" y="260" width="250" height="70" rx="16" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="108" y="286" font-size="11" fill="#10162B" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
-    <text x="108" y="306" font-size="10" fill="#4D5878" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="222" r="25" fill="#3E9BD6"/>
-      <rect x="440" y="258" width="60" height="22" rx="11" fill="#DDF0FB"/>
-      <text x="470" y="273" text-anchor="middle" font-size="7.5" fill="#17577E" font-family="'Courier New', monospace">a1s</text>
-      <rect x="440" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="470" y="301" text-anchor="middle" font-size="7.5" fill="#17577E" font-family="'Courier New', monospace">#3E9BD6</text><circle cx="564" cy="222" r="25" fill="#7B6CF6"/>
-      <rect x="534" y="258" width="60" height="22" rx="11" fill="#E8E5FF"/>
-      <text x="564" y="273" text-anchor="middle" font-size="7.5" fill="#4032A8" font-family="'Courier New', monospace">a2s</text>
-      <rect x="534" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="564" y="301" text-anchor="middle" font-size="7.5" fill="#4032A8" font-family="'Courier New', monospace">#7B6CF6</text><circle cx="658" cy="222" r="25" fill="#D9A43B"/>
-      <rect x="628" y="258" width="60" height="22" rx="11" fill="#FBEFD2"/>
-      <text x="658" y="273" text-anchor="middle" font-size="7.5" fill="#6A4A08" font-family="'Courier New', monospace">a3s</text>
-      <rect x="628" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="658" y="301" text-anchor="middle" font-size="7.5" fill="#6A4A08" font-family="'Courier New', monospace">#D9A43B</text><circle cx="752" cy="222" r="25" fill="#2FA8A0"/>
-      <rect x="722" y="258" width="60" height="22" rx="11" fill="#D8F1EE"/>
-      <text x="752" y="273" text-anchor="middle" font-size="7.5" fill="#175752" font-family="'Courier New', monospace">a4s</text>
-      <rect x="722" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="752" y="301" text-anchor="middle" font-size="7.5" fill="#175752" font-family="'Courier New', monospace">#2FA8A0</text><circle cx="846" cy="222" r="25" fill="#E37FA3"/>
-      <rect x="816" y="258" width="60" height="22" rx="11" fill="#FBE3EC"/>
-      <text x="846" y="273" text-anchor="middle" font-size="7.5" fill="#7A2C4B" font-family="'Courier New', monospace">a5s</text>
-      <rect x="816" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="846" y="301" text-anchor="middle" font-size="7.5" fill="#7A2C4B" font-family="'Courier New', monospace">#E37FA3</text><circle cx="940" cy="222" r="25" fill="#E97F63"/>
-      <rect x="910" y="258" width="60" height="22" rx="11" fill="#FBE5DD"/>
-      <text x="940" y="273" text-anchor="middle" font-size="7.5" fill="#7A3320" font-family="'Courier New', monospace">a6s</text>
-      <rect x="910" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="940" y="301" text-anchor="middle" font-size="7.5" fill="#7A3320" font-family="'Courier New', monospace">#E97F63</text><circle cx="1034" cy="222" r="25" fill="#6FA56E"/>
-      <rect x="1004" y="258" width="60" height="22" rx="11" fill="#E0F0DF"/>
-      <text x="1034" y="273" text-anchor="middle" font-size="7.5" fill="#2B5A2C" font-family="'Courier New', monospace">a7s</text>
-      <rect x="1004" y="286" width="60" height="22" rx="11" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="1034" y="301" text-anchor="middle" font-size="7.5" fill="#2B5A2C" font-family="'Courier New', monospace">#6FA56E</text><rect x="1084" y="194" width="424" height="144" rx="20" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="1106" y="224" font-size="10" fill="#4D5878" letter-spacing="2">SAMPLE · FROSTED GLASS CARD</text>
-    <text x="1106" y="258" font-family="Georgia, serif" font-size="31" fill="#10162B">Evidence, not noise.</text>
-    <text x="1106" y="284" font-size="12.5" font-weight="600" fill="#10162B">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
-    <text x="1106" y="306" font-size="10.5" fill="#4D5878" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
-    <text x="1106" y="324" font-size="11" fill="#17577E">Focus ring #1E4FD0 · blur 22px / 32px · ink #17577E</text><rect x="64" y="384" width="1472" height="188" rx="26" fill="#F1F6FB" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="92" y="426" font-family="Georgia, serif" font-size="29" fill="#10162B">Pearl Frost</text>
-    <text x="92" y="450" font-size="11.5" fill="#4D5878" letter-spacing=".6">瓷白雾光 · CANVAS #F1F6FB · GLASS #FBFDFF</text>
-    <rect x="92" y="472" width="250" height="70" rx="16" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="108" y="498" font-size="11" fill="#10162B" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
-    <text x="108" y="518" font-size="10" fill="#4D5878" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="434" r="25" fill="#4F9DE0"/>
-      <rect x="440" y="470" width="60" height="22" rx="11" fill="#DDEEFC"/>
-      <text x="470" y="485" text-anchor="middle" font-size="7.5" fill="#1A4F80" font-family="'Courier New', monospace">a1s</text>
-      <rect x="440" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="470" y="513" text-anchor="middle" font-size="7.5" fill="#1A4F80" font-family="'Courier New', monospace">#4F9DE0</text><circle cx="564" cy="434" r="25" fill="#3DA7A0"/>
-      <rect x="534" y="470" width="60" height="22" rx="11" fill="#D9F1EF"/>
-      <text x="564" y="485" text-anchor="middle" font-size="7.5" fill="#165A57" font-family="'Courier New', monospace">a2s</text>
-      <rect x="534" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="564" y="513" text-anchor="middle" font-size="7.5" fill="#165A57" font-family="'Courier New', monospace">#3DA7A0</text><circle cx="658" cy="434" r="25" fill="#8E7EEA"/>
-      <rect x="628" y="470" width="60" height="22" rx="11" fill="#E9E4FC"/>
-      <text x="658" y="485" text-anchor="middle" font-size="7.5" fill="#40328F" font-family="'Courier New', monospace">a3s</text>
-      <rect x="628" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="658" y="513" text-anchor="middle" font-size="7.5" fill="#40328F" font-family="'Courier New', monospace">#8E7EEA</text><circle cx="752" cy="434" r="25" fill="#4EAF8E"/>
-      <rect x="722" y="470" width="60" height="22" rx="11" fill="#DCF2E9"/>
-      <text x="752" y="485" text-anchor="middle" font-size="7.5" fill="#1C5A45" font-family="'Courier New', monospace">a4s</text>
-      <rect x="722" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="752" y="513" text-anchor="middle" font-size="7.5" fill="#1C5A45" font-family="'Courier New', monospace">#4EAF8E</text><circle cx="846" cy="434" r="25" fill="#E184A6"/>
-      <rect x="816" y="470" width="60" height="22" rx="11" fill="#FBE4EC"/>
-      <text x="846" y="485" text-anchor="middle" font-size="7.5" fill="#7A2D4C" font-family="'Courier New', monospace">a5s</text>
-      <rect x="816" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="846" y="513" text-anchor="middle" font-size="7.5" fill="#7A2D4C" font-family="'Courier New', monospace">#E184A6</text><circle cx="940" cy="434" r="25" fill="#A78BE0"/>
-      <rect x="910" y="470" width="60" height="22" rx="11" fill="#ECE4FA"/>
-      <text x="940" y="485" text-anchor="middle" font-size="7.5" fill="#4B3287" font-family="'Courier New', monospace">a6s</text>
-      <rect x="910" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="940" y="513" text-anchor="middle" font-size="7.5" fill="#4B3287" font-family="'Courier New', monospace">#A78BE0</text><circle cx="1034" cy="434" r="25" fill="#D4A744"/>
-      <rect x="1004" y="470" width="60" height="22" rx="11" fill="#FAEFD2"/>
-      <text x="1034" y="485" text-anchor="middle" font-size="7.5" fill="#664908" font-family="'Courier New', monospace">a7s</text>
-      <rect x="1004" y="498" width="60" height="22" rx="11" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="1034" y="513" text-anchor="middle" font-size="7.5" fill="#664908" font-family="'Courier New', monospace">#D4A744</text><rect x="1084" y="406" width="424" height="144" rx="20" fill="#FBFDFF" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="1106" y="436" font-size="10" fill="#4D5878" letter-spacing="2">SAMPLE · FROSTED GLASS CARD</text>
-    <text x="1106" y="470" font-family="Georgia, serif" font-size="31" fill="#10162B">Evidence, not noise.</text>
-    <text x="1106" y="496" font-size="12.5" font-weight="600" fill="#10162B">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
-    <text x="1106" y="518" font-size="10.5" fill="#4D5878" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
-    <text x="1106" y="536" font-size="11" fill="#1A4F80">Focus ring #1B4FAE · blur 22px / 32px · ink #1A4F80</text><rect x="64" y="596" width="1472" height="188" rx="26" fill="#F9F1EA" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="92" y="638" font-family="Georgia, serif" font-size="29" fill="#10162B">Ember Dusk</text>
-    <text x="92" y="662" font-size="11.5" fill="#4D5878" letter-spacing=".6">暮色陶光 · CANVAS #F9F1EA · GLASS #FFFCF8</text>
-    <rect x="92" y="684" width="250" height="70" rx="16" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="108" y="710" font-size="11" fill="#10162B" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
-    <text x="108" y="730" font-size="10" fill="#4D5878" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="646" r="25" fill="#6E9E77"/>
-      <rect x="440" y="682" width="60" height="22" rx="11" fill="#E1F0E3"/>
-      <text x="470" y="697" text-anchor="middle" font-size="7.5" fill="#2B5734" font-family="'Courier New', monospace">a1s</text>
-      <rect x="440" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="470" y="725" text-anchor="middle" font-size="7.5" fill="#2B5734" font-family="'Courier New', monospace">#6E9E77</text><circle cx="564" cy="646" r="25" fill="#D9805F"/>
-      <rect x="534" y="682" width="60" height="22" rx="11" fill="#FBE5DB"/>
-      <text x="564" y="697" text-anchor="middle" font-size="7.5" fill="#7A3620" font-family="'Courier New', monospace">a2s</text>
-      <rect x="534" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="564" y="725" text-anchor="middle" font-size="7.5" fill="#7A3620" font-family="'Courier New', monospace">#D9805F</text><circle cx="658" cy="646" r="25" fill="#D8AA4B"/>
-      <rect x="628" y="682" width="60" height="22" rx="11" fill="#FAEED3"/>
-      <text x="658" y="697" text-anchor="middle" font-size="7.5" fill="#6B4B08" font-family="'Courier New', monospace">a3s</text>
-      <rect x="628" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="658" y="725" text-anchor="middle" font-size="7.5" fill="#6B4B08" font-family="'Courier New', monospace">#D8AA4B</text><circle cx="752" cy="646" r="25" fill="#7F9EC4"/>
-      <rect x="722" y="682" width="60" height="22" rx="11" fill="#E3EDF7"/>
-      <text x="752" y="697" text-anchor="middle" font-size="7.5" fill="#2E4F72" font-family="'Courier New', monospace">a4s</text>
-      <rect x="722" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="752" y="725" text-anchor="middle" font-size="7.5" fill="#2E4F72" font-family="'Courier New', monospace">#7F9EC4</text><circle cx="846" cy="646" r="25" fill="#DC8AA2"/>
-      <rect x="816" y="682" width="60" height="22" rx="11" fill="#FBE4EA"/>
-      <text x="846" y="697" text-anchor="middle" font-size="7.5" fill="#7A2F47" font-family="'Courier New', monospace">a5s</text>
-      <rect x="816" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="846" y="725" text-anchor="middle" font-size="7.5" fill="#7A2F47" font-family="'Courier New', monospace">#DC8AA2</text><circle cx="940" cy="646" r="25" fill="#A980C0"/>
-      <rect x="910" y="682" width="60" height="22" rx="11" fill="#EEE4F6"/>
-      <text x="940" y="697" text-anchor="middle" font-size="7.5" fill="#4C2E66" font-family="'Courier New', monospace">a6s</text>
-      <rect x="910" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="940" y="725" text-anchor="middle" font-size="7.5" fill="#4C2E66" font-family="'Courier New', monospace">#A980C0</text><circle cx="1034" cy="646" r="25" fill="#8C9A5C"/>
-      <rect x="1004" y="682" width="60" height="22" rx="11" fill="#EDF0DC"/>
-      <text x="1034" y="697" text-anchor="middle" font-size="7.5" fill="#3F4B18" font-family="'Courier New', monospace">a7s</text>
-      <rect x="1004" y="710" width="60" height="22" rx="11" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".12"/>
-      <text x="1034" y="725" text-anchor="middle" font-size="7.5" fill="#3F4B18" font-family="'Courier New', monospace">#8C9A5C</text><rect x="1084" y="618" width="424" height="144" rx="20" fill="#FFFCF8" stroke="#10162B" stroke-opacity=".1"/>
-    <text x="1106" y="648" font-size="10" fill="#4D5878" letter-spacing="2">SAMPLE · FROSTED GLASS CARD</text>
-    <text x="1106" y="682" font-family="Georgia, serif" font-size="31" fill="#10162B">Evidence, not noise.</text>
-    <text x="1106" y="708" font-size="12.5" font-weight="600" fill="#10162B">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
-    <text x="1106" y="730" font-size="10.5" fill="#4D5878" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
-    <text x="1106" y="748" font-size="11" fill="#2B5734">Focus ring #274BB0 · blur 22px / 32px · ink #2B5734</text><rect x="64" y="832" width="720" height="244" rx="26" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".1"/>
-  <text x="92" y="870" font-size="11" fill="#4D5878" letter-spacing="3">TYPE ROLES</text>
-  <text x="92" y="924" font-family="Georgia, serif" font-size="52" fill="#10162B">Instrument Serif</text>
-  <text x="92" y="954" font-size="12" fill="#4D5878">Display / H1–H2 / case titles / large numbers — 400 weight, tight leading</text>
-  <text x="92" y="994" font-size="24" font-weight="700" fill="#10162B">Manrope Variable — body copy, UI labels, buttons</text>
-  <text x="92" y="1022" font-family="'Courier New', monospace" font-size="13" fill="#4D5878" letter-spacing="1.5">DM MONO · EYEBROWS · METRICS · 01 / 06 COUNTS</text>
-  <text x="92" y="1052" font-family="Georgia, serif" font-size="19" fill="#10162B">中文点缀：作品集 · 光 · 作 · 藏 · 迹 · 信 · 私</text>
+  <rect width="1600" height="1180" fill="#F4F6FF"/>
+  <rect width="1600" height="1180" fill="url(#haloA)"/>
+  <rect width="1600" height="1180" fill="url(#haloB)"/>
+  <rect width="1600" height="1180" fill="url(#haloC)"/>
+  <text x="64" y="82" font-family="Georgia, serif" font-size="56" fill="#0B1736">PRISM — Luminous Glass, Clear Evidence</text>
+  <text x="66" y="118" font-size="14" fill="#4B5B7E" letter-spacing="4">MOODBOARD · THREE LUMINOUS GLASS ATMOSPHERES · AURORA MESH · INK / SOFT TINT PAIRS · TYPE ROLES · MOTION RULES</text>
+  <line x1="64" y1="142" x2="1536" y2="142" stroke="#0B1736" stroke-opacity=".15"/><rect x="64" y="172" width="1472" height="188" rx="26" fill="#F4F6FF" fill-opacity=".72" stroke="#FFFFFF" stroke-opacity=".9"/>
+    <text x="92" y="214" font-family="Georgia, serif" font-size="29" fill="#0B1736">Prism Halo</text>
+    <text x="92" y="238" font-size="11.5" fill="#4B5B7E" letter-spacing=".6">棱镜光晕 · CANVAS #F4F6FF · GLASS #FFFFFF</text>
+    <rect x="92" y="258" width="250" height="74" rx="18" fill="#FFFFFF" fill-opacity=".74" stroke="#FFFFFF" stroke-opacity=".95"/>
+    <text x="108" y="286" font-size="11" fill="#0B1736" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="308" font-size="10" fill="#4B5B7E" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="222" r="25" fill="#2AA8E8"/>
+      <rect x="440" y="258" width="60" height="22" rx="11" fill="#D6F2FE"/>
+      <text x="470" y="273" text-anchor="middle" font-size="7.5" fill="#0B4A70" font-family="'Courier New', monospace">a1s</text>
+      <rect x="440" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="470" y="301" text-anchor="middle" font-size="7.5" fill="#0B4A70" font-family="'Courier New', monospace">#2AA8E8</text><circle cx="564" cy="222" r="25" fill="#6A5AF9"/>
+      <rect x="534" y="258" width="60" height="22" rx="11" fill="#E6E1FF"/>
+      <text x="564" y="273" text-anchor="middle" font-size="7.5" fill="#3326B8" font-family="'Courier New', monospace">a2s</text>
+      <rect x="534" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="564" y="301" text-anchor="middle" font-size="7.5" fill="#3326B8" font-family="'Courier New', monospace">#6A5AF9</text><circle cx="658" cy="222" r="25" fill="#E0A21A"/>
+      <rect x="628" y="258" width="60" height="22" rx="11" fill="#FDF0C8"/>
+      <text x="658" y="273" text-anchor="middle" font-size="7.5" fill="#5A3E00" font-family="'Courier New', monospace">a3s</text>
+      <rect x="628" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="658" y="301" text-anchor="middle" font-size="7.5" fill="#5A3E00" font-family="'Courier New', monospace">#E0A21A</text><circle cx="752" cy="222" r="25" fill="#1FA6A0"/>
+      <rect x="722" y="258" width="60" height="22" rx="11" fill="#D2F3F0"/>
+      <text x="752" y="273" text-anchor="middle" font-size="7.5" fill="#0B5451" font-family="'Courier New', monospace">a4s</text>
+      <rect x="722" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="752" y="301" text-anchor="middle" font-size="7.5" fill="#0B5451" font-family="'Courier New', monospace">#1FA6A0</text><circle cx="846" cy="222" r="25" fill="#E75BA0"/>
+      <rect x="816" y="258" width="60" height="22" rx="11" fill="#FDE1EF"/>
+      <text x="846" y="273" text-anchor="middle" font-size="7.5" fill="#7A1848" font-family="'Courier New', monospace">a5s</text>
+      <rect x="816" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="846" y="301" text-anchor="middle" font-size="7.5" fill="#7A1848" font-family="'Courier New', monospace">#E75BA0</text><circle cx="940" cy="222" r="25" fill="#F07A55"/>
+      <rect x="910" y="258" width="60" height="22" rx="11" fill="#FEE5D9"/>
+      <text x="940" y="273" text-anchor="middle" font-size="7.5" fill="#7A2812" font-family="'Courier New', monospace">a6s</text>
+      <rect x="910" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="940" y="301" text-anchor="middle" font-size="7.5" fill="#7A2812" font-family="'Courier New', monospace">#F07A55</text><circle cx="1034" cy="222" r="25" fill="#3DA36A"/>
+      <rect x="1004" y="258" width="60" height="22" rx="11" fill="#DBF4E3"/>
+      <text x="1034" y="273" text-anchor="middle" font-size="7.5" fill="#164C2C" font-family="'Courier New', monospace">a7s</text>
+      <rect x="1004" y="286" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="1034" y="301" text-anchor="middle" font-size="7.5" fill="#164C2C" font-family="'Courier New', monospace">#3DA36A</text><rect x="1084" y="192" width="424" height="150" rx="22" fill="#FFFFFF" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".96"/>
+    <text x="1106" y="222" font-size="10" fill="#4B5B7E" letter-spacing="2">SAMPLE · THICK FROSTED GLASS CARD</text>
+    <text x="1106" y="256" font-family="Georgia, serif" font-size="31" fill="#0B1736">Evidence, not noise.</text>
+    <text x="1106" y="282" font-size="12.5" font-weight="600" fill="#0B1736">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="304" font-size="10.5" fill="#4B5B7E" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="326" font-size="11" fill="#0B4A70">Focus ring #1D4ED8 · blur 22px / 30px · ink #0B4A70</text><rect x="64" y="384" width="1472" height="188" rx="26" fill="#F1FAFF" fill-opacity=".72" stroke="#FFFFFF" stroke-opacity=".9"/>
+    <text x="92" y="426" font-family="Georgia, serif" font-size="29" fill="#0B1736">Lagoon Halo</text>
+    <text x="92" y="450" font-size="11.5" fill="#4B5B7E" letter-spacing=".6">潟湖晨光 · CANVAS #F1FAFF · GLASS #FFFFFF</text>
+    <rect x="92" y="470" width="250" height="74" rx="18" fill="#FFFFFF" fill-opacity=".74" stroke="#FFFFFF" stroke-opacity=".95"/>
+    <text x="108" y="498" font-size="11" fill="#0B1736" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="520" font-size="10" fill="#4B5B7E" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="434" r="25" fill="#2E9AE8"/>
+      <rect x="440" y="470" width="60" height="22" rx="11" fill="#D6EEFD"/>
+      <text x="470" y="485" text-anchor="middle" font-size="7.5" fill="#0A4870" font-family="'Courier New', monospace">a1s</text>
+      <rect x="440" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="470" y="513" text-anchor="middle" font-size="7.5" fill="#0A4870" font-family="'Courier New', monospace">#2E9AE8</text><circle cx="564" cy="434" r="25" fill="#1FA7A0"/>
+      <rect x="534" y="470" width="60" height="22" rx="11" fill="#D2F2EF"/>
+      <text x="564" y="485" text-anchor="middle" font-size="7.5" fill="#0A504B" font-family="'Courier New', monospace">a2s</text>
+      <rect x="534" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="564" y="513" text-anchor="middle" font-size="7.5" fill="#0A504B" font-family="'Courier New', monospace">#1FA7A0</text><circle cx="658" cy="434" r="25" fill="#7A6AF0"/>
+      <rect x="628" y="470" width="60" height="22" rx="11" fill="#E8E3FF"/>
+      <text x="658" y="485" text-anchor="middle" font-size="7.5" fill="#3326A0" font-family="'Courier New', monospace">a3s</text>
+      <rect x="628" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="658" y="513" text-anchor="middle" font-size="7.5" fill="#3326A0" font-family="'Courier New', monospace">#7A6AF0</text><circle cx="752" cy="434" r="25" fill="#26AE8A"/>
+      <rect x="722" y="470" width="60" height="22" rx="11" fill="#D6F4EA"/>
+      <text x="752" y="485" text-anchor="middle" font-size="7.5" fill="#0B543F" font-family="'Courier New', monospace">a4s</text>
+      <rect x="722" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="752" y="513" text-anchor="middle" font-size="7.5" fill="#0B543F" font-family="'Courier New', monospace">#26AE8A</text><circle cx="846" cy="434" r="25" fill="#E45C9C"/>
+      <rect x="816" y="470" width="60" height="22" rx="11" fill="#FDE0EE"/>
+      <text x="846" y="485" text-anchor="middle" font-size="7.5" fill="#7A1744" font-family="'Courier New', monospace">a5s</text>
+      <rect x="816" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="846" y="513" text-anchor="middle" font-size="7.5" fill="#7A1744" font-family="'Courier New', monospace">#E45C9C</text><circle cx="940" cy="434" r="25" fill="#9B7BEA"/>
+      <rect x="910" y="470" width="60" height="22" rx="11" fill="#EEE4FF"/>
+      <text x="940" y="485" text-anchor="middle" font-size="7.5" fill="#402590" font-family="'Courier New', monospace">a6s</text>
+      <rect x="910" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="940" y="513" text-anchor="middle" font-size="7.5" fill="#402590" font-family="'Courier New', monospace">#9B7BEA</text><circle cx="1034" cy="434" r="25" fill="#D9A11B"/>
+      <rect x="1004" y="470" width="60" height="22" rx="11" fill="#FAF0C8"/>
+      <text x="1034" y="485" text-anchor="middle" font-size="7.5" fill="#5A3E00" font-family="'Courier New', monospace">a7s</text>
+      <rect x="1004" y="498" width="60" height="22" rx="11" fill="#FFFFFF" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="1034" y="513" text-anchor="middle" font-size="7.5" fill="#5A3E00" font-family="'Courier New', monospace">#D9A11B</text><rect x="1084" y="404" width="424" height="150" rx="22" fill="#FFFFFF" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".96"/>
+    <text x="1106" y="434" font-size="10" fill="#4B5B7E" letter-spacing="2">SAMPLE · THICK FROSTED GLASS CARD</text>
+    <text x="1106" y="468" font-family="Georgia, serif" font-size="31" fill="#0B1736">Evidence, not noise.</text>
+    <text x="1106" y="494" font-size="12.5" font-weight="600" fill="#0B1736">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="516" font-size="10.5" fill="#4B5B7E" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="538" font-size="11" fill="#0A4870">Focus ring #1D4ED8 · blur 22px / 30px · ink #0A4870</text><rect x="64" y="596" width="1472" height="188" rx="26" fill="#FFF7F1" fill-opacity=".72" stroke="#FFFFFF" stroke-opacity=".9"/>
+    <text x="92" y="638" font-family="Georgia, serif" font-size="29" fill="#0B1736">Sunset Bloom</text>
+    <text x="92" y="662" font-size="11.5" fill="#4B5B7E" letter-spacing=".6">霞光花火 · CANVAS #FFF7F1 · GLASS #FFFEFC</text>
+    <rect x="92" y="682" width="250" height="74" rx="18" fill="#FFFFFF" fill-opacity=".74" stroke="#FFFFFF" stroke-opacity=".95"/>
+    <text x="108" y="710" font-size="11" fill="#0B1736" font-family="Georgia, serif">Sample body copy stays deep ink.</text>
+    <text x="108" y="732" font-size="10" fill="#4B5B7E" letter-spacing="1.2">GLASS · AURORA · DEEP INK</text><circle cx="470" cy="646" r="25" fill="#4FA66B"/>
+      <rect x="440" y="682" width="60" height="22" rx="11" fill="#DDF3E4"/>
+      <text x="470" y="697" text-anchor="middle" font-size="7.5" fill="#1C4D29" font-family="'Courier New', monospace">a1s</text>
+      <rect x="440" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="470" y="725" text-anchor="middle" font-size="7.5" fill="#1C4D29" font-family="'Courier New', monospace">#4FA66B</text><circle cx="564" cy="646" r="25" fill="#E86A4A"/>
+      <rect x="534" y="682" width="60" height="22" rx="11" fill="#FDE3DB"/>
+      <text x="564" y="697" text-anchor="middle" font-size="7.5" fill="#7A2510" font-family="'Courier New', monospace">a2s</text>
+      <rect x="534" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="564" y="725" text-anchor="middle" font-size="7.5" fill="#7A2510" font-family="'Courier New', monospace">#E86A4A</text><circle cx="658" cy="646" r="25" fill="#E0A61E"/>
+      <rect x="628" y="682" width="60" height="22" rx="11" fill="#FBF0CC"/>
+      <text x="658" y="697" text-anchor="middle" font-size="7.5" fill="#5C3B00" font-family="'Courier New', monospace">a3s</text>
+      <rect x="628" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="658" y="725" text-anchor="middle" font-size="7.5" fill="#5C3B00" font-family="'Courier New', monospace">#E0A61E</text><circle cx="752" cy="646" r="25" fill="#5E8EC9"/>
+      <rect x="722" y="682" width="60" height="22" rx="11" fill="#DFECFA"/>
+      <text x="752" y="697" text-anchor="middle" font-size="7.5" fill="#143C68" font-family="'Courier New', monospace">a4s</text>
+      <rect x="722" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="752" y="725" text-anchor="middle" font-size="7.5" fill="#143C68" font-family="'Courier New', monospace">#5E8EC9</text><circle cx="846" cy="646" r="25" fill="#E45C84"/>
+      <rect x="816" y="682" width="60" height="22" rx="11" fill="#FDE0E9"/>
+      <text x="846" y="697" text-anchor="middle" font-size="7.5" fill="#7A1738" font-family="'Courier New', monospace">a5s</text>
+      <rect x="816" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="846" y="725" text-anchor="middle" font-size="7.5" fill="#7A1738" font-family="'Courier New', monospace">#E45C84</text><circle cx="940" cy="646" r="25" fill="#B068D9"/>
+      <rect x="910" y="682" width="60" height="22" rx="11" fill="#F1E1FB"/>
+      <text x="940" y="697" text-anchor="middle" font-size="7.5" fill="#4C1E70" font-family="'Courier New', monospace">a6s</text>
+      <rect x="910" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="940" y="725" text-anchor="middle" font-size="7.5" fill="#4C1E70" font-family="'Courier New', monospace">#B068D9</text><circle cx="1034" cy="646" r="25" fill="#8F9D3B"/>
+      <rect x="1004" y="682" width="60" height="22" rx="11" fill="#EFF2D3"/>
+      <text x="1034" y="697" text-anchor="middle" font-size="7.5" fill="#3D4608" font-family="'Courier New', monospace">a7s</text>
+      <rect x="1004" y="710" width="60" height="22" rx="11" fill="#FFFEFC" stroke="#0B1736" stroke-opacity=".12"/>
+      <text x="1034" y="725" text-anchor="middle" font-size="7.5" fill="#3D4608" font-family="'Courier New', monospace">#8F9D3B</text><rect x="1084" y="616" width="424" height="150" rx="22" fill="#FFFEFC" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".96"/>
+    <text x="1106" y="646" font-size="10" fill="#4B5B7E" letter-spacing="2">SAMPLE · THICK FROSTED GLASS CARD</text>
+    <text x="1106" y="680" font-family="Georgia, serif" font-size="31" fill="#0B1736">Evidence, not noise.</text>
+    <text x="1106" y="706" font-size="12.5" font-weight="600" fill="#0B1736">Manrope Variable · 15–16px body / 1.68–1.78 line-height</text>
+    <text x="1106" y="728" font-size="10.5" fill="#4B5B7E" letter-spacing="1" font-family="'Courier New', monospace">DM MONO · LABELS, METRICS, COUNT / TOTAL</text>
+    <text x="1106" y="750" font-size="11" fill="#1C4D29">Focus ring #A21C5A · blur 22px / 30px · ink #1C4D29</text><rect x="64" y="832" width="720" height="244" rx="26" fill="#FFFFFF" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".96"/>
+  <text x="92" y="870" font-size="11" fill="#4B5B7E" letter-spacing="3">TYPE ROLES</text>
+  <text x="92" y="924" font-family="Georgia, serif" font-size="52" fill="#0B1736">Instrument Serif</text>
+  <text x="92" y="954" font-size="12" fill="#4B5B7E">Display / H1–H2 / case titles / large numbers — 400 weight, tight leading</text>
+  <text x="92" y="994" font-size="24" font-weight="700" fill="#0B1736">Manrope Variable — body copy, UI labels, buttons</text>
+  <text x="92" y="1022" font-family="'Courier New', monospace" font-size="13" fill="#4B5B7E" letter-spacing="1.5">DM MONO · EYEBROWS · METRICS · 01 / 06 COUNTS</text>
+  <text x="92" y="1052" font-family="Georgia, serif" font-size="19" fill="#0B1736">中文点缀：作品集 · 光 · 作 · 藏 · 迹 · 信 · 私</text>
 
-  <rect x="816" y="832" width="720" height="244" rx="26" fill="#FAFCFF" stroke="#10162B" stroke-opacity=".1"/>
-  <text x="844" y="870" font-size="11" fill="#4D5878" letter-spacing="3">MATERIAL &amp; MOTION RULES</text>
-  <text x="844" y="902" font-size="13.2" font-weight="600" fill="#10162B">1. Pastel aurora orbs, grain and soft grid sit behind every page.</text>
-  <text x="844" y="928" font-size="13.2" font-weight="600" fill="#10162B">2. Glass tiers: 38% / 56% / 74% white with 22–32px backdrop blur.</text>
-  <text x="844" y="954" font-size="13.2" font-weight="600" fill="#10162B">3. One accent pair per mood; deep indigo ink on every surface.</text>
-  <text x="844" y="980" font-size="13.2" font-weight="600" fill="#10162B">4. Rich motion: aurora drift, pointer spotlight, hover sheen, entrance.</text>
-  <text x="844" y="1006" font-size="13.2" font-weight="600" fill="#10162B">5. prefers-reduced-motion off; reduced transparency drops blur.</text>
-  <text x="844" y="1032" font-size="13.2" font-weight="600" fill="#10162B">6. Content stays visible: scroll reveal is a 620ms transform settle.</text>
-  <text x="844" y="1058" font-size="11.5" fill="#4D5878">All ink, accent and glass pairs pass the contrast unit gate (438 assertions).</text>
-  <line x1="64" y1="1114" x2="1536" y2="1114" stroke="#10162B" stroke-opacity=".12"/>
-  <text x="64" y="1144" font-size="11" fill="#4D5878" letter-spacing="2">PRISM FROSTED PRISM DESIGN BOARD · IMPORT INTO FIGMA AS EDITABLE VECTORS · ALL CONTENT IS PLACEHOLDER TEMPLATE COPY</text>
-  <rect width="1600" height="1180" filter="url(#grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+  <rect x="816" y="832" width="720" height="244" rx="26" fill="#FFFFFF" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".96"/>
+  <text x="844" y="870" font-size="11" fill="#4B5B7E" letter-spacing="3">MATERIAL &amp; MOTION RULES</text>
+  <text x="844" y="902" font-size="13.2" font-weight="600" fill="#0B1736">1. Five aurora orbs, a light beam, grid and grain sit behind every page.</text>
+  <text x="844" y="928" font-size="13.2" font-weight="600" fill="#0B1736">2. Glass tiers: 56% / 74% / 86% white, 22–30px blur, gradient specular rims.</text>
+  <text x="844" y="954" font-size="13.2" font-weight="600" fill="#0B1736">3. One accent pair per mood; deep indigo ink clears AAA on every surface.</text>
+  <text x="844" y="980" font-size="13.2" font-weight="600" fill="#0B1736">4. Motion: pointer spotlight, card tilt, sheen, parallax, magnetic CTA, riseIn.</text>
+  <text x="844" y="1006" font-size="13.2" font-weight="600" fill="#0B1736">5. prefers-reduced-motion off; reduced transparency drops blur.</text>
+  <text x="844" y="1032" font-size="13.2" font-weight="600" fill="#0B1736">6. Content stays visible: scroll reveal is a 620ms transform settle.</text>
+  <text x="844" y="1058" font-size="11.5" fill="#4B5B7E">All ink, accent and glass pairs pass the contrast unit gate (450 assertions).</text>
+  <line x1="64" y1="1114" x2="1536" y2="1114" stroke="#0B1736" stroke-opacity=".12"/>
+  <text x="64" y="1144" font-size="11" fill="#4B5B7E" letter-spacing="2">PRISM LUMINOUS GLASS DESIGN BOARD · IMPORT INTO FIGMA AS EDITABLE VECTORS · ALL CONTENT IS PLACEHOLDER TEMPLATE COPY</text>
+  <rect width="1600" height="1180" filter="url(#grain)" opacity=".42" style="mix-blend-mode:multiply"/>
 </svg>

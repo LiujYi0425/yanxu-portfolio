@@ -1,4 +1,4 @@
-/* PRISM · Frosted Prism tokens — light frosted glass, three glass atmospheres */
+/* PRISM · Luminous Glass tokens — high-chroma light canvas, thick frosted glass, deep navy ink */
 @font-face {
   font-family: 'Noto Sans SC';
   src: url('../assets/fonts/noto-sans-sc-var.woff2') format('woff2');
@@ -22,193 +22,222 @@
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --font-zh-accent: 'Noto Serif SC Accent', 'Noto Sans SC', 'Songti SC', serif;
 
-  /* Typography scale */
-  --display-md: clamp(2.2rem, 4.2vw, 3.6rem);
-  --display-lg: clamp(2.8rem, 6vw, 4.9rem);
-  --display-hero: clamp(3.5rem, 8.2vw, 7rem);
+  /* Typography */
+  --display-hero: clamp(3.7rem, 8.2vw, 7.6rem);
+  --display-lg: clamp(2.8rem, 5.8vw, 4.9rem);
+  --display-md: clamp(2.3rem, 4.4vw, 3.7rem);
+  --display-sm: clamp(1.75rem, 2.8vw, 2.35rem);
 
-  /* Spacing & radii */
+  /* Layout rhythm */
   --gutter: clamp(18px, 4vw, 40px);
   --max-w: 1280px;
-  --section-pad: clamp(58px, 7vw, 108px);
-  --pad-card: clamp(18px, 2.4vw, 28px);
-  --gap-grid: clamp(14px, 2.2vw, 22px);
+  --section-pad: clamp(64px, 8vw, 122px);
+  --pad-card: clamp(20px, 2.5vw, 30px);
+  --gap-grid: clamp(16px, 2.2vw, 26px);
+  --r-xs: 10px;
   --r-sm: 14px;
   --r-md: 20px;
   --r-lg: 28px;
   --r-xl: 36px;
+  --r-2xl: 44px;
   --r-pill: 999px;
 
-  /* Glass material (shared across atmospheres) */
-  --glass-soft: rgba(255, 255, 255, 0.38);
-  --glass: rgba(255, 255, 255, 0.56);
-  --glass-strong: rgba(255, 255, 255, 0.74);
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-border-strong: rgba(255, 255, 255, 0.94);
-  --glass-highlight: rgba(255, 255, 255, 0.96);
+  /* Glass material: thick high-white fills + gradient specular rim */
+  --glass-soft: rgba(255, 255, 255, .56);
+  --glass: rgba(255, 255, 255, .74);
+  --glass-strong: rgba(255, 255, 255, .86);
+  --glass-inset: rgba(255, 255, 255, .72);
+  --glass-border: rgba(255, 255, 255, .78);
+  --glass-border-strong: rgba(255, 255, 255, .94);
+  --glass-rim: linear-gradient(135deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .42) 26%, rgba(255, 255, 255, .86) 52%, rgba(88, 220, 255, .42) 76%, rgba(255, 118, 204, .36) 100%);
+  --glass-rim-strong: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, .58) 24%, rgba(255, 255, 255, .92) 50%, rgba(96, 228, 255, .58) 76%, rgba(255, 126, 210, .5) 100%);
+  --glass-highlight: rgba(255, 255, 255, .96);
   --glass-blur: 22px;
-  --glass-blur-strong: 32px;
-  --glass-saturate: 165%;
-  --surface-inset: rgba(255, 255, 255, 0.52);
+  --glass-blur-strong: 30px;
+  --glass-saturate: 185%;
+  --surface-inset: rgba(255, 255, 255, .72);
 
-  --line-strong: rgba(28, 42, 80, 0.22);
-  --grid-line: rgba(36, 54, 104, 0.055);
+  --line-strong: rgba(11, 23, 54, .24);
+  --grid-line: rgba(14, 35, 85, .055);
+  --grain-opacity: .32;
 
-  --shadow-soft: 0 18px 44px -22px rgba(44, 64, 120, 0.28), 0 4px 12px rgba(44, 64, 120, 0.06), inset 0 1px 0 var(--glass-highlight);
-  --shadow-lift: 0 34px 70px -30px rgba(44, 64, 120, 0.38), 0 8px 20px rgba(44, 64, 120, 0.08), inset 0 1px 0 var(--glass-highlight);
+  --shadow-soft: 0 24px 60px -30px rgba(24, 44, 120, .36), 0 8px 22px -14px rgba(24, 44, 120, .16), inset 0 1px 0 var(--glass-highlight);
+  --shadow-lift: 0 40px 86px -34px rgba(24, 44, 120, .42), 0 16px 34px -18px rgba(24, 44, 120, .2), inset 0 1px 0 #fff;
+  --shadow-contact: 0 4px 12px rgba(24, 44, 120, .1);
 
-  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
   --pointer-x: 0;
   --pointer-y: 0;
 
-  --error: #8F2C20;
-  --error-bg: #FBF2EF;
-  --error-border: #D9A99F;
+  --error: #B42318;
+  --error-bg: #FEF3F2;
+  --error-border: #FDA29B;
 }
 
-/* Aurora Prism — default glass atmosphere */
+/* Prism Halo — default high-chroma light atmosphere */
 :root,
 [data-mood='oat'] {
-  --bg: #EEF3FC;
-  --bg-deep: #E3ECFA;
-  --paper: #FAFCFF;
-  --ink: #10162B;
-  --ink-2: #2C3554;
-  --muted: #4D5878;
-  --faint: #4E5A79;
-  --focus: #1E4FD0;
-  --aurora-1: #8ED8FF;
-  --aurora-2: #B9B7FF;
-  --aurora-3: #FFE0A6;
-  --aurora-4: #A9F0DD;
-  --aurora-5: #FFD1E8;
-  --aurora-opacity: 0.72;
-  --grain-opacity: 0.2;
-  --a1: #3E9BD6;
-  --a1s: #DDF0FB;
-  --a1i: #17577E;
-  --a2: #7B6CF6;
-  --a2s: #E8E5FF;
-  --a2i: #4032A8;
-  --a3: #D9A43B;
-  --a3s: #FBEFD2;
-  --a3i: #6A4A08;
-  --a4: #2FA8A0;
-  --a4s: #D8F1EE;
-  --a4i: #175752;
-  --a5: #E37FA3;
-  --a5s: #FBE3EC;
-  --a5i: #7A2C4B;
-  --a6: #E97F63;
-  --a6s: #FBE5DD;
-  --a6i: #7A3320;
-  --a7: #6FA56E;
-  --a7s: #E0F0DF;
-  --a7i: #2B5A2C;
-  --accent: var(--a2);
-  --accent-ink: var(--a2i);
-  --accent-soft: var(--a2s);
+  --bg: #F4F6FF;
+  --bg-deep: #E7ECFF;
+  --paper: #FFFFFF;
+  --ink: #0B1736;
+  --ink-2: #263556;
+  --muted: #4B5B7E;
+  --faint: #55648A;
+  --aurora-1: #42DFFF;
+  --aurora-2: #635BFF;
+  --aurora-3: #FF6BCB;
+  --aurora-4: #FFA25E;
+  --aurora-5: #66F2C2;
+  --accent: #4338CA;
+  --accent-strong: #2F2AA8;
+  --accent-ink: #3730A3;
+  --accent-soft: #E0E7FF;
+  --focus: #1D4ED8;
+  --line: rgba(11, 23, 54, .12);
+  --line-strong: rgba(11, 23, 54, .24);
+  --grid-line: rgba(14, 35, 85, .055);
+  --mesh-opacity: .82;
+  --grain-opacity: .32;
+  --a1: #2AA8E8;
+  --a1s: #D6F2FE;
+  --a1i: #0B4A70;
+  --a2: #6A5AF9;
+  --a2s: #E6E1FF;
+  --a2i: #3326B8;
+  --a3: #E0A21A;
+  --a3s: #FDF0C8;
+  --a3i: #5A3E00;
+  --a4: #1FA6A0;
+  --a4s: #D2F3F0;
+  --a4i: #0B5451;
+  --a5: #E75BA0;
+  --a5s: #FDE1EF;
+  --a5i: #7A1848;
+  --a6: #F07A55;
+  --a6s: #FEE5D9;
+  --a6i: #7A2812;
+  --a7: #3DA36A;
+  --a7s: #DBF4E3;
+  --a7i: #164C2C;
 }
 
-/* Pearl Frost — cool pearl glass atmosphere */
+/* Lagoon Halo — aqua / cobalt / mint light atmosphere */
 [data-mood='porcelain'] {
-  --bg: #F1F6FB;
-  --bg-deep: #E6F0F9;
-  --paper: #FBFDFF;
-  --ink: #0F1626;
-  --ink-2: #2A3550;
-  --muted: #4B5877;
-  --faint: #536080;
-  --focus: #1B4FAE;
-  --aurora-1: #A8D8FF;
-  --aurora-2: #D3C8FF;
-  --aurora-3: #BDF2E8;
-  --aurora-4: #FFE3F0;
-  --aurora-5: #DCE8FF;
-  --aurora-opacity: 0.7;
-  --grain-opacity: 0.18;
-  --a1: #4F9DE0;
-  --a1s: #DDEEFC;
-  --a1i: #1A4F80;
-  --a2: #3DA7A0;
-  --a2s: #D9F1EF;
-  --a2i: #165A57;
-  --a3: #8E7EEA;
-  --a3s: #E9E4FC;
-  --a3i: #40328F;
-  --a4: #4EAF8E;
-  --a4s: #DCF2E9;
-  --a4i: #1C5A45;
-  --a5: #E184A6;
-  --a5s: #FBE4EC;
-  --a5i: #7A2D4C;
-  --a6: #A78BE0;
-  --a6s: #ECE4FA;
-  --a6i: #4B3287;
-  --a7: #D4A744;
-  --a7s: #FAEFD2;
-  --a7i: #664908;
-  --accent: var(--a2);
-  --accent-ink: var(--a2i);
-  --accent-soft: var(--a2s);
+  --bg: #F1FAFF;
+  --bg-deep: #E2F4FF;
+  --paper: #FFFFFF;
+  --ink: #07243A;
+  --ink-2: #1E3D55;
+  --muted: #40607A;
+  --faint: #496A82;
+  --aurora-1: #39D7F2;
+  --aurora-2: #3B82F6;
+  --aurora-3: #58F0B8;
+  --aurora-4: #FFE87C;
+  --aurora-5: #A78BFA;
+  --accent: #1E40AF;
+  --accent-strong: #17348F;
+  --accent-ink: #1E3A8A;
+  --accent-soft: #DBEAFE;
+  --focus: #1D4ED8;
+  --line: rgba(7, 36, 58, .12);
+  --line-strong: rgba(7, 36, 58, .24);
+  --grid-line: rgba(8, 46, 84, .055);
+  --mesh-opacity: .82;
+  --grain-opacity: .32;
+  --a1: #2E9AE8;
+  --a1s: #D6EEFD;
+  --a1i: #0A4870;
+  --a2: #1FA7A0;
+  --a2s: #D2F2EF;
+  --a2i: #0A504B;
+  --a3: #7A6AF0;
+  --a3s: #E8E3FF;
+  --a3i: #3326A0;
+  --a4: #26AE8A;
+  --a4s: #D6F4EA;
+  --a4i: #0B543F;
+  --a5: #E45C9C;
+  --a5s: #FDE0EE;
+  --a5i: #7A1744;
+  --a6: #9B7BEA;
+  --a6s: #EEE4FF;
+  --a6i: #402590;
+  --a7: #D9A11B;
+  --a7s: #FAF0C8;
+  --a7i: #5A3E00;
 }
 
-/* Ember Dusk — warm champagne glass atmosphere */
+/* Sunset Bloom — tangerine / coral / amber / violet light atmosphere */
 [data-mood='clay'] {
-  --bg: #F9F1EA;
-  --bg-deep: #F4E7DC;
-  --paper: #FFFCF8;
-  --ink: #241A1B;
-  --ink-2: #463433;
-  --muted: #634E4B;
-  --faint: #6A5552;
-  --focus: #274BB0;
-  --aurora-1: #FFC7A4;
-  --aurora-2: #FFB9CE;
-  --aurora-3: #FFE3A3;
-  --aurora-4: #CDBEFF;
-  --aurora-5: #FFE9D6;
-  --aurora-opacity: 0.72;
-  --grain-opacity: 0.2;
-  --a1: #6E9E77;
-  --a1s: #E1F0E3;
-  --a1i: #2B5734;
-  --a2: #D9805F;
-  --a2s: #FBE5DB;
-  --a2i: #7A3620;
-  --a3: #D8AA4B;
-  --a3s: #FAEED3;
-  --a3i: #6B4B08;
-  --a4: #7F9EC4;
-  --a4s: #E3EDF7;
-  --a4i: #2E4F72;
-  --a5: #DC8AA2;
-  --a5s: #FBE4EA;
-  --a5i: #7A2F47;
-  --a6: #A980C0;
-  --a6s: #EEE4F6;
-  --a6i: #4C2E66;
-  --a7: #8C9A5C;
-  --a7s: #EDF0DC;
-  --a7i: #3F4B18;
-  --accent: var(--a2);
-  --accent-ink: var(--a2i);
-  --accent-soft: var(--a2s);
+  --bg: #FFF7F1;
+  --bg-deep: #FFEDE3;
+  --paper: #FFFEFC;
+  --ink: #2B1330;
+  --ink-2: #4A2341;
+  --muted: #6A4A62;
+  --faint: #72516A;
+  --aurora-1: #FF9A5A;
+  --aurora-2: #FF5E8A;
+  --aurora-3: #FFD166;
+  --aurora-4: #C06BFF;
+  --aurora-5: #FFB38A;
+  --accent: #92235F;
+  --accent-strong: #751A4B;
+  --accent-ink: #831843;
+  --accent-soft: #FCE7F3;
+  --focus: #A21C5A;
+  --line: rgba(43, 19, 48, .12);
+  --line-strong: rgba(43, 19, 48, .24);
+  --grid-line: rgba(74, 32, 56, .055);
+  --mesh-opacity: .82;
+  --grain-opacity: .34;
+  --a1: #4FA66B;
+  --a1s: #DDF3E4;
+  --a1i: #1C4D29;
+  --a2: #E86A4A;
+  --a2s: #FDE3DB;
+  --a2i: #7A2510;
+  --a3: #E0A61E;
+  --a3s: #FBF0CC;
+  --a3i: #5C3B00;
+  --a4: #5E8EC9;
+  --a4s: #DFECFA;
+  --a4i: #143C68;
+  --a5: #E45C84;
+  --a5s: #FDE0E9;
+  --a5i: #7A1738;
+  --a6: #B068D9;
+  --a6s: #F1E1FB;
+  --a6i: #4C1E70;
+  --a7: #8F9D3B;
+  --a7s: #EFF2D3;
+  --a7i: #3D4608;
 }
 
-/* Category tones (kept muted; colour is never the only signal) */
+[data-mood] { color-scheme: light; }
+
+/* Category tones (colour never the only signal) */
 [data-category='product'] { --cat: var(--a4); --cat-ink: var(--a4i); --cat-soft: var(--a4s); }
 [data-category='web'] { --cat: var(--a1); --cat-ink: var(--a1i); --cat-soft: var(--a1s); }
 [data-category='brand'] { --cat: var(--a2); --cat-ink: var(--a2i); --cat-soft: var(--a2s); }
 [data-category='motion'] { --cat: var(--a6); --cat-ink: var(--a6i); --cat-soft: var(--a6s); }
 
-@keyframes drawerIn { from { transform: translateX(26px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sheetUp { from { transform: translateY(24px) scale(.985); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes pulseDot { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .45; transform: scale(1.4); } }
-@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-@keyframes auroraDriftA { 0%, 100% { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); } 50% { transform: translate3d(6%, 4%, 0) rotate(12deg) scale(1.12); } }
-@keyframes auroraDriftB { 0%, 100% { transform: translate3d(4%, 5%, 0) rotate(0deg) scale(1.06); } 50% { transform: translate3d(-6%, -4%, 0) rotate(-10deg) scale(.94); } }
-@keyframes auroraDriftC { 0%, 100% { transform: translate3d(2%, -4%, 0) rotate(8deg) scale(.96); } 50% { transform: translate3d(-5%, 5%, 0) rotate(-6deg) scale(1.1); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes drawerIn { from { transform: translateX(32px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(26px) scale(.975); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.45); } }
+@keyframes auroraDriftA { 0%, 100% { transform: translate3d(-5%, -4%, 0) rotate(0deg) scale(1); } 50% { transform: translate3d(7%, 5%, 0) rotate(14deg) scale(1.14); } }
+@keyframes auroraDriftB { 0%, 100% { transform: translate3d(5%, 6%, 0) rotate(0deg) scale(1.08); } 50% { transform: translate3d(-7%, -5%, 0) rotate(-12deg) scale(.94); } }
+@keyframes auroraDriftC { 0%, 100% { transform: translate3d(2%, -5%, 0) rotate(8deg) scale(.96); } 50% { transform: translate3d(-6%, 6%, 0) rotate(-8deg) scale(1.12); } }
+@keyframes beamDrift { 0%, 100% { transform: rotate(-17deg) translate3d(-3%, 0, 0); opacity: .46; } 50% { transform: rotate(-13deg) translate3d(4%, 2%, 0); opacity: .7; } }
 @keyframes prismSpin { to { transform: rotate(1turn); } }
-@keyframes sheenSweep { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(220%) skewX(-18deg); } }
+@keyframes prismSpinReverse { to { transform: rotate(-1turn); } }
+@keyframes floatY { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 9px; } }
+@keyframes glowPulse { 0%, 100% { transform: scale(1); opacity: .58; } 50% { transform: scale(1.08); opacity: .88; } }
+@keyframes sheenSweep { from { transform: translateX(-160%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }

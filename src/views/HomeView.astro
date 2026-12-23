@@ -33,7 +33,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
   description={pick(siteData.seo.description, locale)}
 >
   <section class="home-hero container" aria-labelledby="hero-title">
-    <div class="home-hero__grid">
+    <div class="home-hero__grid glass-stage">
       <div class="home-hero__main">
         <p class="eyebrow hero-kicker">
           <i class="eyebrow__dot" aria-hidden="true"></i>
@@ -57,25 +57,31 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
           <li><Icon name="globe" size={13} /> {siteData.profile.location[locale]} · {siteData.profile.timezone}</li>
           <li>{siteData.profile.status[locale]}</li>
         </ul>
-        <nav class="hero__fields" aria-label={t.collections.eyebrow}>
-          <span class="mini-label">{t.collections.exploreLabel}</span>
-          <ul>
-            {collections.map((collection) => (
-              <li>
-                <a href={localizedPath(locale, `/collections/${collection.id}/`)} data-category={collection.id}>
-                  <span>{collection.index}</span>
-                  {collection.title[locale]}
-                  <Icon name="arrow-up-right" size={13} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
-      <div class="hero__side" aria-hidden="true">
-        <span class="glyph" lang="zh-Hans">{t.accents.hero}</span>
+      <div class="hero__side hero-prism" aria-hidden="true">
+        <span class="hero-prism__halo"></span>
+        <span class="hero-prism__ring hero-prism__ring--a"></span>
+        <span class="hero-prism__ring hero-prism__ring--b"></span>
+        <span class="hero-prism__shard hero-prism__shard--a"></span>
+        <span class="hero-prism__shard hero-prism__shard--b"></span>
+        <span class="hero-prism__core"><span class="glyph" lang="zh-Hans">{t.accents.hero}</span></span>
+        <span class="hero-prism__glint"></span>
         <small>{t.work.eyebrow} · {siteData.profile.location[locale]}</small>
       </div>
+      <nav class="hero__fields" aria-label={t.collections.eyebrow}>
+        <span class="mini-label">{t.collections.exploreLabel}</span>
+        <ul>
+          {collections.map((collection) => (
+            <li>
+              <a href={localizedPath(locale, `/collections/${collection.id}/`)} data-category={collection.id}>
+                <span class="hero__fields-index">{collection.index}</span>
+                  <span class="hero__fields-name">{collection.title[locale]}</span>
+                  <Icon name="arrow-up-right" size={13} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 
@@ -217,7 +223,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
           decoding="async"
         />
       </div>
-      <div class="about-teaser__body">
+      <div class="about-teaser__body glass-card">
         <p>{t.home.aboutLead}</p>
         <p>{aboutData.lead[locale]}</p>
         <ul class="principle-list">
@@ -251,7 +257,7 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
       id="evidence-title"
     />
     <div class="evidence-grid">
-      <div class="evidence-proof" aria-label={t.home.proofLabel}>
+      <div class="evidence-proof glass-card" aria-label={t.home.proofLabel}>
         <p class="mini-label">{t.home.proofLabel}</p>
         <ul class="proof">
           {siteData.proof.map((item) => (

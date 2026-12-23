@@ -4,7 +4,7 @@ import { copyText } from '../lib/clipboard';
 const MOOD_KEY = 'prism:mood';
 const moods = ['oat', 'porcelain', 'clay'] as const;
 type Mood = (typeof moods)[number];
-const themeColors: Record<Mood, string> = { oat: '#EEF3FC', porcelain: '#F1F6FB', clay: '#F9F1EA' };
+const themeColors: Record<Mood, string> = { oat: '#F4F6FF', porcelain: '#F1FAFF', clay: '#FFF7F1' };
 
 function isMood(value: unknown): value is Mood {
   return typeof value === 'string' && (moods as readonly string[]).includes(value);
