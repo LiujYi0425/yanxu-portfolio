@@ -125,3 +125,54 @@
   .header-cta { padding: 0 11px; }
   .site-status { bottom: 12px; width: calc(100vw - 24px); }
 }
+
+/* PRISM v4 integration: responsive rules for new modules */
+@media (max-width: 1080px) {
+  .engage-grid,
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collection-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collection-strip--other { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 880px) {
+  .evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .evidence-proof .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .collection-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collab-summary-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .toolbar-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .filter-group--format,
+  .filter-group--collection { width: 100%; }
+  .archive-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evidence-proof .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collab-summary-list,
+  .collaborate-checklist,
+  .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .collection-section .section-head,
+  .collaborate-section .section-head { margin-bottom: 16px; }
+  .case-layout--note .case-section { padding: 15px; }
+}
+
+@media (max-width: 560px) {
+  .hero__fields a { min-height: 38px; padding-inline: 10px; }
+  .archive-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .archive-strip__card { padding: 8px; }
+  .archive-strip__body strong { font-size: 1.05rem; }
+  .collection-strip,
+  .collection-strip--other,
+  .engage-grid,
+  .process-grid,
+  .collection-archive-grid { grid-template-columns: minmax(0, 1fr); }
+  .collection-card { padding: 13px; }
+  .collection-archive-card__frame { width: 72px; }
+  .evidence-proof { padding: 16px; }
+  .evidence-proof .proof { gap: 14px 12px; }
+  .collection-section,
+  .collaborate-section { padding-block: 26px; }
+  .engage-card,
+  .faq-item { padding: 14px; }
+  .collaborate-status { align-items: flex-start; }
+}

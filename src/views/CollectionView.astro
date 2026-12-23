@@ -1,0 +1,147 @@
+---
+import type { CollectionId, Locale } from '../types';
+import { collectionArchiveItems, collectionBySlug, collectionWorks, collectionsData, getUi, siteData } from '../lib/content';
+import { localizedPath, withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; slug: CollectionId; }
+const { locale, slug } = Astro.props;
+const collection = collectionBySlug(slug);
+if (!collection) throw new Error(`Unknown collection: ${slug}`);
+const t = getUi(locale);
+const works = collectionWorks(collection.id);
+const archive = collectionArchiveItems(collection);
+const otherCollections = collectionsData.items.filter((item) => item.id !== collection.id);
+const homePath = localizedPath(locale, '/');
+const workPath = localizedPath(locale, '/work/');
+const archivePath = localizedPath(locale, '/archive/');
+const contactPath = localizedPath(locale, '/contact/');
+const collaboratePath = localizedPath(locale, '/collaborate/');
+const imageSrc = (item: (typeof archive)[number]) => withBase(item.kind === 'video' ? item.poster ?? item.src : item.src);
+---
+<BaseLayout
+  locale={locale}
+  logicalPath={`/collections/${collection.id}/`}
+  title={`${collection.title[locale]} — ${siteData.brand.mark}`}
+  description={collection.lead[locale]}
+>
+  <div class="collection-page container" data-category={collection.id}>
+    <nav class="breadcrumbs" aria-label={t.case.breadcrumbLabel}>
+      <a href={homePath}>{t.nav.home}</a>
+      <span aria-hidden="true">/</span>
+      <a href={workPath}>{t.case.backToWork}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{collection.title[locale]}</span>
+    </nav>
+
+    <header class="page-head collection-hero">
+      <p class="eyebrow">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {t.collections.eyebrow} {collection.index}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.work}</span>
+      </p>
+      <h1 class="page-head__title">{collection.title[locale]}</h1>
+      <p class="page-head__lead">{collection.lead[locale]}</p>
+      <p class="collection-hero__meta">
+        <span class="pill pill--tone">{collection.summary[locale]}</span>
+        <span class="count">{String(works.length).padStart(2, '0')} {t.collections.projectUnit}</span>
+        <span class="count" aria-hidden="true">·</span>
+        <span class="count">{String(archive.length).padStart(2, '0')} {t.collections.assetUnit}</span>
+      </p>
+    </header>
+
+    <section class="collection-section" aria-labelledby="collection-works-title">
+      <SectionHeading
+        eyebrow={t.collections.exploreLabel}
+        title={t.collections.worksTitle}
+        lead={t.collections.worksLead}
+        glyph={t.accents.work}
+        id="collection-works-title"
+      />
+      <div class="work-grid">
+        {works.map((work) => <ProjectCard work={work} locale={locale} />)}
+      </div>
+      <p class="section-action">
+        <a class="btn btn--glass" href={`${workPath}?category=${collection.id}`}>
+          {t.collections.exploreWorks}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </p>
+    </section>
+
+    <section class="collection-section" aria-labelledby="collection-archive-title">
+      <SectionHeading
+        eyebrow={t.archive.eyebrow}
+        title={t.collections.archiveTitle}
+        lead={t.collections.archiveLead}
+        glyph={t.accents.archive}
+        id="collection-archive-title"
+      />
+      <div class="collection-archive-grid" data-category={collection.id}>
+        {archive.map((item) => (
+          <a class="collection-archive-card" href={`${archivePath}#${item.id}`}>
+            <span class="collection-archive-card__frame">
+              <img
+                src={imageSrc(item)}
+                alt={item.alt[locale]}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="collection-archive-card__body">
+              <strong>{item.title[locale]}</strong>
+              <small>{item.medium[locale]} · {item.year}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p class="section-action">
+        <a class="btn btn--glass" href={archivePath}>
+          {t.collections.exploreArchive}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </p>
+    </section>
+
+    <section class="collection-section" aria-labelledby="collection-other-title">
+      <SectionHeading
+        eyebrow={t.collections.eyebrow}
+        title={t.collections.otherTitle}
+        lead={t.collections.otherLead}
+        glyph={t.accents.folio}
+        id="collection-other-title"
+      />
+      <div class="collection-strip collection-strip--other">
+        {otherCollections.map((item) => <CollectionCard collection={item} locale={locale} />)}
+      </div>
+    </section>
+
+    <section class="collection-section collection-cta" aria-labelledby="collection-cta-title">
+      <div class="contact-cta">
+        <div class="contact-cta__copy">
+          <p class="eyebrow">
+            <i class="eyebrow__dot" aria-hidden="true"></i>
+            {t.nav.contact}
+            <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+          </p>
+          <h2 id="collection-cta-title">{t.collections.contactTitle}</h2>
+          <p>{t.collections.contactLead}</p>
+        </div>
+        <div class="contact-cta__actions">
+          <a class="btn btn--primary btn--lg" href={collaboratePath}>
+            {t.collections.collaborateCta}
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="btn btn--glass btn--lg" href={contactPath}>{t.collections.contactCta}</a>
+          <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

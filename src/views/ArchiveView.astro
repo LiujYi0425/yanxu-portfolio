@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../types';
-import { archiveData, getUi, siteData } from '../lib/content';
+import { archiveData, collectionsData, getUi, siteData } from '../lib/content';
 import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveTile from '../components/ArchiveTile.astro';
@@ -11,6 +11,14 @@ const { locale } = Astro.props;
 const t = getUi(locale);
 const total = archiveData.categories.reduce((sum, category) => sum + category.items.length, 0);
 const pad = (value: number) => String(value).padStart(2, '0');
+const collectionLabel = (id: string) => collectionsData.items.find((item) => item.id === id)?.title[locale] ?? id;
+const collectionOptions = collectionsData.items.map((collection) => ({
+  ...collection,
+  count: archiveData.categories.reduce(
+    (sum, category) => sum + category.items.filter((item) => item.collection === collection.id).length,
+    0,
+  ),
+}));
 
 const payload = archiveData.categories.flatMap((category) =>
   category.items.map((item) => ({
@@ -23,6 +31,7 @@ const payload = archiveData.categories.flatMap((category) =>
     width: item.width,
     height: item.height,
     year: item.year,
+    added: item.added,
     medium: item.medium[locale],
     size: item.size,
     duration: item.duration ?? null,
@@ -30,6 +39,11 @@ const payload = archiveData.categories.flatMap((category) =>
     note: item.note[locale],
     tags: item.tags,
     categoryTitle: category.title[locale],
+    collection: item.collection,
+    collectionTitle: collectionLabel(item.collection),
+    tools: item.tools[locale],
+    provenance: item.provenance[locale],
+    license: item.license[locale],
   })),
 );
 const dialogLabels = {
@@ -46,6 +60,11 @@ const dialogLabels = {
   duration: t.archive.duration,
   palette: t.archive.palette,
   note: t.archive.note,
+  collection: t.archive.collection,
+  added: t.archive.added,
+  tools: t.archive.tools,
+  provenance: t.archive.provenance,
+  license: t.archive.license,
 };
 ---
 
@@ -68,25 +87,39 @@ const dialogLabels = {
 
     <div data-archive>
       <noscript><style>.work-toolbar { display: none; }</style></noscript>
-      <div class="work-toolbar">
-        <div class="filter-group" role="group" aria-label={t.archive.filterLabel}>
-          <button type="button" class="filter-chip is-active" data-type-filter="all" aria-pressed="true">
-            {t.archive.all}
+      <div class="work-toolbar archive-toolbar">
+        <div class="toolbar-row">
+          <div class="filter-group" role="group" aria-label={t.archive.filterLabel}>
+            <button type="button" class="filter-chip is-active" data-type-filter="all" aria-pressed="true">
+              {t.archive.all}
+              <span class="filter-chip__count">{pad(total)}</span>
+            </button>
+            {archiveData.categories.map((category) => (
+              <button type="button" class="filter-chip" data-type-filter={category.id} aria-pressed="false">
+                {category.title[locale]}
+                <span class="filter-chip__count">{pad(category.items.length)}</span>
+              </button>
+            ))}
+          </div>
+          <p class="toolbar-count" aria-live="polite">
+            <span
+              data-archive-count
+              data-template={`{n} / {total} ${t.archive.itemsUnit}`}
+            >{`${pad(total)} / ${pad(total)} ${t.archive.itemsUnit}`}</span>
+          </p>
+        </div>
+        <div class="filter-group filter-group--collection" role="group" aria-label={t.archive.collectionLabel}>
+          <button type="button" class="filter-chip is-active" data-collection-filter="all" aria-pressed="true">
+            {t.archive.collectionAll}
             <span class="filter-chip__count">{pad(total)}</span>
           </button>
-          {archiveData.categories.map((category) => (
-            <button type="button" class="filter-chip" data-type-filter={category.id} aria-pressed="false">
-              {category.title[locale]}
-              <span class="filter-chip__count">{pad(category.items.length)}</span>
+          {collectionOptions.map((collection) => (
+            <button type="button" class="filter-chip" data-collection-filter={collection.id} aria-pressed="false">
+              {collection.title[locale]}
+              <span class="filter-chip__count">{pad(collection.count)}</span>
             </button>
           ))}
         </div>
-        <p class="toolbar-count" aria-live="polite">
-          <span
-            data-archive-count
-            data-template={`{n} / {total} ${t.archive.itemsUnit}`}
-          >{`${pad(total)} / ${pad(total)} ${t.archive.itemsUnit}`}</span>
-        </p>
       </div>
 
       <div class="archive-groups">
@@ -105,6 +138,7 @@ const dialogLabels = {
           </section>
         ))}
       </div>
+      <p class="work-empty archive-empty" data-archive-empty hidden>{t.archive.empty}</p>
     </div>
   </div>
 

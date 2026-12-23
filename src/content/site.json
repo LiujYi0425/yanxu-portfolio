@@ -177,13 +177,13 @@
     "topics": [
       {
         "id": "work",
-        "zh": "全职机会",
-        "en": "Full-time role"
+        "zh": "委托与授权",
+        "en": "Commission & licensing"
       },
       {
         "id": "project",
         "zh": "项目合作",
-        "en": "Project brief"
+        "en": "Project collaboration"
       },
       {
         "id": "hello",
@@ -192,8 +192,8 @@
       },
       {
         "id": "press",
-        "zh": "媒体 / 分享",
-        "en": "Press / talk"
+        "zh": "媒体与分享",
+        "en": "Press & sharing"
       }
     ],
     "socials": [

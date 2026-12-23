@@ -1,0 +1,15 @@
+---
+import { collectionsData } from '../../../lib/content';
+import type { CollectionId } from '../../../types';
+import CollectionView from '../../../views/CollectionView.astro';
+
+export function getStaticPaths() {
+  return collectionsData.items.map((collection) => ({
+    params: { slug: collection.id },
+    props: { slug: collection.id as CollectionId },
+  }));
+}
+
+const { slug } = Astro.props as { slug: CollectionId };
+---
+<CollectionView locale="zh" slug={slug} />

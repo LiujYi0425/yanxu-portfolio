@@ -1,0 +1,88 @@
+{
+  "intro": {
+    "en": "[ Four field collections gather selected projects, archive picks and a direct route into each area. Replace this guide with how you want visitors to move across your fields. ]",
+    "zh": "[ 四个领域合集聚合了精选项目、归档素材与各领域的直达入口。替换这段导览，说明你希望访客如何浏览你的不同领域。 ]"
+  },
+  "items": [
+    {
+      "id": "product",
+      "index": "01",
+      "title": {
+        "en": "[ Product & UI systems ]",
+        "zh": "[ 产品与界面系统 ]"
+      },
+      "summary": {
+        "en": "[ Interfaces, design systems and product work. ]",
+        "zh": "[ 界面、设计系统与产品项目。 ]"
+      },
+      "lead": {
+        "en": "[ Two lines on how you approach product and systems work, and what outcomes you aim for. ]",
+        "zh": "[ 用两行说明你如何做产品与系统类项目，以及你追求的结果。 ]"
+      },
+      "archiveIds": [
+        "image-01",
+        "image-02"
+      ]
+    },
+    {
+      "id": "web",
+      "index": "02",
+      "title": {
+        "en": "[ Web & Apps ]",
+        "zh": "[ 网站与应用 ]"
+      },
+      "summary": {
+        "en": "[ Sites, tools, experiments and the web as a medium. ]",
+        "zh": "[ 网站、工具、实验，以及作为媒介的网页。 ]"
+      },
+      "lead": {
+        "en": "[ Two lines on the web work you take on: performance, interaction, content or tooling. ]",
+        "zh": "[ 用两行说明你关注的网页工作：性能、交互、内容或工具。 ]"
+      },
+      "archiveIds": [
+        "image-03",
+        "image-04"
+      ]
+    },
+    {
+      "id": "brand",
+      "index": "03",
+      "title": {
+        "en": "[ Brand & Visual ]",
+        "zh": "[ 品牌与视觉 ]"
+      },
+      "summary": {
+        "en": "[ Identity, illustration, characters and visual direction. ]",
+        "zh": "[ 品牌识别、插画、角色与视觉方向。 ]"
+      },
+      "lead": {
+        "en": "[ Two lines on the visual worlds you build and how they connect to products or stories. ]",
+        "zh": "[ 用两行说明你构建的视觉世界，以及它们如何连接到产品或叙事。 ]"
+      },
+      "archiveIds": [
+        "ip-01",
+        "ip-02"
+      ]
+    },
+    {
+      "id": "motion",
+      "index": "04",
+      "title": {
+        "en": "[ Motion & Lab ]",
+        "zh": "[ 动效与实验 ]"
+      },
+      "summary": {
+        "en": "[ Motion studies, prototypes and open-ended experiments. ]",
+        "zh": "[ 动态研究、原型与开放式实验。 ]"
+      },
+      "lead": {
+        "en": "[ Two lines on the motion and lab work you share: tests, loops, notes and what you learn from them. ]",
+        "zh": "[ 用两行说明你分享的动态与实验：测试、循环、笔记与收获。 ]"
+      },
+      "archiveIds": [
+        "video-01",
+        "video-02"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../types';
-import { aboutData, archiveData, flagshipWorks, getUi, pick, siteData, worksData } from '../lib/content';
+import { aboutData, collectionsData, flagshipWorks, getUi, recentArchiveItems, pick, siteData, worksData } from '../lib/content';
 import { localizedPath, withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -13,14 +13,16 @@ const t = getUi(locale);
 const works = flagshipWorks();
 const workPath = localizedPath(locale, '/work/');
 const aboutPath = localizedPath(locale, '/about/');
-const contactPath = localizedPath(locale, '/contact/');
 const archivePath = localizedPath(locale, '/archive/');
-const archivePreview = archiveData.categories.find((category) => category.id === 'images')?.items.slice(0, 3) ?? [];
+const collaboratePath = localizedPath(locale, '/collaborate/');
+const collections = collectionsData.items;
+const recentArchive = recentArchiveItems(4);
 const recognitionPreview = aboutData.recognition.slice(0, 4);
 const categoryLabel = (categoryId: string) => {
   const category = worksData.categories.find((item) => item.id === categoryId);
   return category ? (locale === 'zh' ? category.zh : category.en) : categoryId;
 };
+const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kind === 'video' ? item.poster ?? item.src : item.src);
 ---
 
 <BaseLayout
@@ -55,23 +57,26 @@ const categoryLabel = (categoryId: string) => {
           <li><Icon name="globe" size={13} /> {siteData.profile.location[locale]} · {siteData.profile.timezone}</li>
           <li>{siteData.profile.status[locale]}</li>
         </ul>
+        <nav class="hero__fields" aria-label={t.collections.eyebrow}>
+          <span class="mini-label">{t.collections.exploreLabel}</span>
+          <ul>
+            {collections.map((collection) => (
+              <li>
+                <a href={localizedPath(locale, `/collections/${collection.id}/`)} data-category={collection.id}>
+                  <span>{collection.index}</span>
+                  {collection.title[locale]}
+                  <Icon name="arrow-up-right" size={13} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div class="hero__side" aria-hidden="true">
         <span class="glyph" lang="zh-Hans">{t.accents.hero}</span>
         <small>{t.work.eyebrow} · {siteData.profile.location[locale]}</small>
       </div>
     </div>
-  </section>
-
-  <section class="container" aria-label={t.home.proofLabel}>
-    <ul class="proof">
-      {siteData.proof.map((item) => (
-        <li class="proof__item">
-          <strong class="proof__value">{item.value}</strong>
-          <span class="proof__label">{item.label[locale]}</span>
-        </li>
-      ))}
-    </ul>
   </section>
 
   <section class="section container" aria-labelledby="selected-title">
@@ -130,6 +135,42 @@ const categoryLabel = (categoryId: string) => {
     <div class="section-action">
       <a class="btn btn--glass" href={workPath}>
         {t.home.selectedAll}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </section>
+
+  <section class="section container archive-recent" aria-labelledby="recent-archive-title">
+    <SectionHeading
+      eyebrow={t.home.recentArchiveEyebrow}
+      title={t.home.recentArchiveTitle}
+      lead={t.home.recentArchiveLead}
+      glyph={t.accents.archive}
+      id="recent-archive-title"
+    />
+    <div class="archive-strip">
+      {recentArchive.map((item) => (
+        <a class="archive-strip__card" href={`${archivePath}#${item.id}`}>
+          <span class="archive-strip__frame">
+            <img
+              src={archiveImage(item)}
+              alt={item.alt[locale]}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="archive-strip__body">
+            <strong>{item.title[locale]}</strong>
+            <small>{item.medium[locale]} · {item.year}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="section-action">
+      <a class="btn btn--glass" href={archivePath}>
+        {t.home.recentArchiveAll}
         <Icon name="arrow-right" size={15} />
       </a>
     </div>
@@ -201,11 +242,29 @@ const categoryLabel = (categoryId: string) => {
     </div>
   </section>
 
-  <section class="section container" aria-label={`${t.home.recognitionTitle} · ${t.home.archiveTitle}`}>
-    <div class="teaser-split">
-      <article class="teaser-card" aria-labelledby="recognition-preview-title">
+  <section class="section container evidence-section" aria-labelledby="evidence-title">
+    <SectionHeading
+      eyebrow={t.home.evidenceEyebrow}
+      title={t.home.evidenceTitle}
+      lead={t.home.evidenceLead}
+      glyph={t.accents.honor}
+      id="evidence-title"
+    />
+    <div class="evidence-grid">
+      <div class="evidence-proof" aria-label={t.home.proofLabel}>
+        <p class="mini-label">{t.home.proofLabel}</p>
+        <ul class="proof">
+          {siteData.proof.map((item) => (
+            <li class="proof__item">
+              <strong class="proof__value">{item.value}</strong>
+              <span class="proof__label">{item.label[locale]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <article class="teaser-card evidence-recognition" aria-labelledby="recognition-preview-title">
         <p class="mini-label">{t.home.recognitionEyebrow}</p>
-        <h2 id="recognition-preview-title">{t.home.recognitionTitle}</h2>
+        <h3 id="recognition-preview-title">{t.home.recognitionTitle}</h3>
         <ul class="recog-mini">
           {recognitionPreview.map((item) => (
             <li>
@@ -219,32 +278,6 @@ const categoryLabel = (categoryId: string) => {
         </ul>
         <a class="link-arrow" href={`${aboutPath}#recognition`}>
           {t.home.recognitionAll}
-          <Icon name="arrow-right" size={14} />
-        </a>
-      </article>
-      <article class="teaser-card" aria-labelledby="archive-preview-title">
-        <p class="mini-label">{t.home.archiveEyebrow}</p>
-        <h2 id="archive-preview-title">{t.home.archiveTitle}</h2>
-        <p class="teaser-card__lead">{archiveData.intro[locale]}</p>
-        <div class="archive-mini-grid">
-          {archivePreview.map((item) => (
-            <a
-              href={`${archivePath}#${item.id}`}
-              aria-label={`${t.archive.openAsset}: ${item.title[locale]}`}
-            >
-              <img
-                src={withBase(item.src)}
-                alt={item.alt[locale]}
-                width={item.width}
-                height={item.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-          ))}
-        </div>
-        <a class="link-arrow" href={archivePath}>
-          {t.home.archiveAll}
           <Icon name="arrow-right" size={14} />
         </a>
       </article>
@@ -263,8 +296,8 @@ const categoryLabel = (categoryId: string) => {
         <p>{t.home.contactLead}</p>
       </div>
       <div class="contact-cta__actions">
-        <a class="btn btn--primary btn--lg" href={contactPath}>
-          {t.home.contactCta}
+        <a class="btn btn--primary btn--lg" href={collaboratePath}>
+          {t.home.collaborateCta}
           <Icon name="arrow-right" size={16} />
         </a>
         <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>

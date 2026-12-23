@@ -38,6 +38,7 @@ const aboutPath = localizedPath(locale, '/about/');
             {siteData.nav.map((item) => (
               <li><a href={localizedPath(locale, item.href)}>{locale === 'zh' ? item.zh : item.en}</a></li>
             ))}
+            <li><a href={localizedPath(locale, '/collaborate/')}>{t.footer.collaborate}</a></li>
             <li><a href={`${aboutPath}#experience`}>{t.about.experienceTitle}</a></li>
             <li><a href={`${aboutPath}#recognition`}>{t.about.recognitionTitle}</a></li>
             <li><a href={localizedPath(locale, '/contact/')}>{t.nav.contact}</a></li>

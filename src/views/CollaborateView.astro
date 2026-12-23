@@ -1,0 +1,134 @@
+---
+import type { Locale } from '../types';
+import { collaborateData, getUi, siteData } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getUi(locale);
+const contactPath = localizedPath(locale, '/contact/');
+const aboutPath = localizedPath(locale, '/about/');
+const workPath = localizedPath(locale, '/work/');
+---
+<BaseLayout
+  locale={locale}
+  logicalPath="/collaborate/"
+  title={`${collaborateData.title[locale]} — ${siteData.brand.mark}`}
+  description={collaborateData.lead[locale]}
+>
+  <div class="collaborate-page container">
+    <header class="page-head collaborate-hero">
+      <p class="eyebrow">
+        <i class="eyebrow__dot" aria-hidden="true"></i>
+        {collaborateData.eyebrow[locale]}
+        <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+      </p>
+      <h1 class="page-head__title">{collaborateData.title[locale]}</h1>
+      <p class="page-head__lead">{collaborateData.lead[locale]}</p>
+      <p class="collaborate-status">
+        <span class="mini-label">{t.collaborate.statusLabel}</span>
+        <span class="pill">{collaborateData.status[locale]}</span>
+      </p>
+    </header>
+
+    <section class="collaborate-section" aria-labelledby="engagements-title">
+      <SectionHeading
+        eyebrow={t.collaborate.engagementsLabel}
+        title={t.collaborate.engagementsTitle}
+        lead={t.collaborate.engagementsLead}
+        glyph={t.accents.cap}
+        id="engagements-title"
+      />
+      <ol class="engage-grid">
+        {collaborateData.engagements.map((item) => (
+          <li class="engage-card">
+            <span class="engage-card__index">{item.index}</span>
+            <h3>{item.title[locale]}</h3>
+            <p>{item.summary[locale]}</p>
+            <small>{item.output[locale]}</small>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="collaborate-section" aria-labelledby="process-title">
+      <SectionHeading
+        eyebrow={t.collaborate.processLabel}
+        title={t.collaborate.processTitle}
+        lead={t.collaborate.processLead}
+        glyph={t.accents.story}
+        id="process-title"
+      />
+      <ol class="process-grid">
+        {collaborateData.process.map((step) => (
+          <li class="process-step">
+            <span class="process-step__index">{step.index}</span>
+            <h3>{step.title[locale]}</h3>
+            <p>{step.desc[locale]}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="collaborate-section" aria-labelledby="checklist-title">
+      <SectionHeading
+        eyebrow={t.collaborate.checklistLabel}
+        title={collaborateData.prepareTitle[locale]}
+        lead={collaborateData.prepareLead[locale]}
+        glyph={t.accents.work}
+        id="checklist-title"
+      />
+      <ul class="collaborate-checklist">
+        {collaborateData.checklist.map((item) => <li>{item[locale]}</li>)}
+      </ul>
+    </section>
+
+    <section class="collaborate-section" aria-labelledby="faq-title">
+      <SectionHeading
+        eyebrow={t.collaborate.faqLabel}
+        title={t.collaborate.faqTitle}
+        lead={t.collaborate.faqLead}
+        glyph={t.accents.honor}
+        id="faq-title"
+      />
+      <div class="faq-grid">
+        {collaborateData.faqs.map((item) => (
+          <article class="faq-item">
+            <h3>{item.question[locale]}</h3>
+            <p>{item.answer[locale]}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section collaborate-cta" aria-labelledby="collaborate-cta-title">
+      <div class="contact-cta">
+        <div class="contact-cta__copy">
+          <p class="eyebrow">
+            <i class="eyebrow__dot" aria-hidden="true"></i>
+            {collaborateData.eyebrow[locale]}
+            <span class="glyph" lang="zh-Hans" aria-hidden="true">{t.accents.contact}</span>
+          </p>
+          <h2 id="collaborate-cta-title">{collaborateData.ctaTitle[locale]}</h2>
+          <p>{collaborateData.ctaLead[locale]}</p>
+        </div>
+        <div class="contact-cta__actions">
+          <a class="btn btn--primary btn--lg" href={contactPath}>
+            {t.collaborate.contactCta}
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="contact-cta__email" href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
+        </div>
+      </div>
+      <p class="collaborate-cta__note">{collaborateData.ctaNote[locale]}</p>
+      <p class="no-js-hint">
+        <a class="link-arrow" href={aboutPath}>{t.collaborate.backAbout} <Icon name="arrow-right" size={14} /></a>
+        <span aria-hidden="true"> · </span>
+        <a class="link-arrow" href={workPath}>{t.collaborate.workCta} <Icon name="arrow-right" size={14} /></a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

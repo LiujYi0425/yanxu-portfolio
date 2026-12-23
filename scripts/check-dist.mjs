@@ -23,13 +23,17 @@ if (!existsSync(DIST)) {
 }
 
 const works = JSON.parse(readFileSync(path.join(ROOT, 'src/content/works.json'), 'utf8'));
+const collections = JSON.parse(readFileSync(path.join(ROOT, 'src/content/collections.json'), 'utf8'));
 const slugs = works.items.map((work) => work.slug);
+const collectionIds = collections.items.map((item) => item.id);
 const enRoutes = [
   { url: '/', file: 'index.html', lang: 'en', h1: 1 },
   { url: '/work/', file: 'work/index.html', lang: 'en', h1: 1 },
   ...slugs.map((slug) => ({ url: `/work/${slug}/`, file: `work/${slug}/index.html`, lang: 'en', h1: 1 })),
   { url: '/archive/', file: 'archive/index.html', lang: 'en', h1: 1 },
   { url: '/about/', file: 'about/index.html', lang: 'en', h1: 1 },
+  { url: '/collaborate/', file: 'collaborate/index.html', lang: 'en', h1: 1 },
+  ...collectionIds.map((id) => ({ url: `/collections/${id}/`, file: `collections/${id}/index.html`, lang: 'en', h1: 1 })),
   { url: '/contact/', file: 'contact/index.html', lang: 'en', h1: 1 },
   { url: '/privacy/', file: 'privacy/index.html', lang: 'en', h1: 1 },
 ];
@@ -39,6 +43,8 @@ const zhRoutes = [
   ...slugs.map((slug) => ({ url: `/zh/work/${slug}/`, file: `zh/work/${slug}/index.html`, lang: 'zh-CN', h1: 1 })),
   { url: '/zh/archive/', file: 'zh/archive/index.html', lang: 'zh-CN', h1: 1 },
   { url: '/zh/about/', file: 'zh/about/index.html', lang: 'zh-CN', h1: 1 },
+  { url: '/zh/collaborate/', file: 'zh/collaborate/index.html', lang: 'zh-CN', h1: 1 },
+  ...collectionIds.map((id) => ({ url: `/zh/collections/${id}/`, file: `zh/collections/${id}/index.html`, lang: 'zh-CN', h1: 1 })),
   { url: '/zh/contact/', file: 'zh/contact/index.html', lang: 'zh-CN', h1: 1 },
   { url: '/zh/privacy/', file: 'zh/privacy/index.html', lang: 'zh-CN', h1: 1 },
 ];
@@ -152,6 +158,9 @@ const budgets = [
   ['/zh/contact/', 90 * 1024],
   ['/about/', 0],
   ['/work/project-01/', 0],
+  ['/collaborate/', 0],
+  ['/zh/collaborate/', 0],
+  ...collectionIds.flatMap((id) => [[`/collections/${id}/`, 0], [`/zh/collections/${id}/`, 0]]),
 ];
 for (const [url, budget] of budgets) {
   const route = [...enRoutes, ...zhRoutes].find((item) => item.url === url);
@@ -211,7 +220,7 @@ for (const og of ['og-default.jpg', ...slugs.map((_, index) => `og-project-0${in
   check(size > 15_000 && size < 150 * 1024, `OG /og/${og} size ${kb(size)} outside 15–150 KB`);
 }
 for (const map of readdirSync(astroDir).filter((name) => name.endsWith('.map'))) errors.push(`unexpected sourcemap in dist: ${map}`);
-const crawlers = readdirSync(DIST).filter((name) => /^(?:index\.html|404\.html|sitemap-index\.xml|sitemap-0\.xml|robots\.txt|favicon\.svg|site\.webmanifest|_astro|zh|work|archive|about|contact|privacy|assets|art|og|cv|icons|works)$/.test(name));
+const crawlers = readdirSync(DIST).filter((name) => /^(?:index\.html|404\.html|sitemap-index\.xml|sitemap-0\.xml|robots\.txt|favicon\.svg|site\.webmanifest|_astro|zh|work|archive|about|contact|privacy|collaborate|collections|assets|art|og|cv|icons|works)$/.test(name));
 const stray = readdirSync(DIST).filter((name) => !crawlers.includes(name));
 if (stray.length) errors.push(`unexpected root entries in dist: ${stray.join(', ')}`);
 

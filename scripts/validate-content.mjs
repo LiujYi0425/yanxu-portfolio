@@ -50,7 +50,10 @@ const site = read('src/content/site.json');
 const works = read('src/content/works.json');
 const about = read('src/content/about.json');
 const archive = read('src/content/archive.json');
+const collections = read('src/content/collections.json');
+const collaborate = read('src/content/collaborate.json');
 const ui = read('src/content/ui.json');
+const collectionIds = ['product', 'web', 'brand', 'motion'];
 
 /* site */
 for (const key of ['title', 'description']) checkLocalized(site.seo?.[key], `site.seo.${key}`);
@@ -146,6 +149,7 @@ else { checkLocalized(about.now.title, 'about.now.title'); about.now.items.forEa
 checkLocalized(archive.intro, 'archive.intro');
 const expectedArchive = { images: 4, motion: 2, ip: 2 };
 const expectedRatios = { images: '4 / 5', motion: '16 / 9', ip: '1 / 1' };
+const archiveIdsAll = new Set();
 if (!Array.isArray(archive.categories) || archive.categories.map((c) => c.id).join(',') !== 'images,motion,ip') {
   errors.push('archive.categories must be images/motion/ip');
 } else {
@@ -158,9 +162,13 @@ if (!Array.isArray(archive.categories) || archive.categories.map((c) => c.id).jo
     (cat.items ?? []).forEach((it, i) => {
       if (ids.has(it.id)) errors.push(`archive.${cat.id}[${i}]: duplicate id`);
       ids.add(it.id);
+      archiveIdsAll.add(it.id);
       const kind = cat.id === 'motion' ? 'video' : cat.id === 'ip' ? 'ip' : 'image';
       if (it.kind !== kind) errors.push(`archive.${it.id}: kind should be ${kind}`);
       for (const k of ['title', 'alt', 'medium', 'note']) checkLocalized(it[k], `archive.${it.id}.${k}`);
+      if (!collectionIds.includes(it.collection)) errors.push(`archive.${it.id}.collection: must be product/web/brand/motion`);
+      checkString(it.added, `archive.${it.id}.added`);
+      for (const k of ['tools', 'provenance', 'license']) checkLocalized(it[k], `archive.${it.id}.${k}`);
       if (!it.width || !it.height) errors.push(`archive.${it.id}: width/height required`);
       checkFile(it.src, `archive.${it.id}.src`, 800);
       if (it.kind === 'video') {
@@ -171,6 +179,78 @@ if (!Array.isArray(archive.categories) || archive.categories.map((c) => c.id).jo
       if (!Array.isArray(it.tags) || it.tags.length < 2) errors.push(`archive.${it.id}.tags: 2+ expected`);
     });
   });
+}
+
+/* collections (field hubs) */
+if (!collections || typeof collections !== 'object') errors.push('collections.json: must be an object');
+else {
+  checkLocalized(collections.intro, 'collections.intro');
+  if (!Array.isArray(collections.items) || collections.items.length !== 4) errors.push('collections.items: expected 4 field collections');
+  else {
+    const ids = new Set();
+    const indexes = new Set();
+    const referenced = new Set();
+    collections.items.forEach((item, i) => {
+      if (!collectionIds.includes(item.id)) errors.push(`collections[${i}].id: must be one of product/web/brand/motion`);
+      if (ids.has(item.id)) errors.push(`collections[${i}].id: duplicate`);
+      ids.add(item.id);
+      if (!/^\d{2}$/.test(item.index ?? '')) errors.push(`collections[${i}].index: two digits required`);
+      if (indexes.has(item.index)) errors.push(`collections[${i}].index: duplicate`);
+      indexes.add(item.index);
+      for (const k of ['title', 'summary', 'lead']) checkLocalized(item[k], `collections[${item.id}].${k}`);
+      if (!Array.isArray(item.archiveIds) || item.archiveIds.length < 1) errors.push(`collections[${item.id}].archiveIds: at least one archive asset required`);
+      else item.archiveIds.forEach((archiveId, j) => {
+        if (!archiveIdsAll.has(archiveId)) errors.push(`collections[${item.id}].archiveIds[${j}]: unknown archive id ${archiveId}`);
+        const inCollection = archive?.categories?.some?.((cat) => cat.items.some((it) => it.id === archiveId && it.collection === item.id));
+        if (!inCollection) errors.push(`collections[${item.id}].archiveIds[${j}]: ${archiveId} must carry collection=${item.id}`);
+        referenced.add(archiveId);
+      });
+    });
+    if (collectionIds.some((id) => !ids.has(id))) errors.push('collections.items: must cover all four work categories');
+    for (const archiveId of archiveIdsAll) if (!referenced.has(archiveId)) errors.push(`archive.${archiveId}: not referenced by a field collection`);
+    // each archive item's collection must reference it from collections.archiveIds (caught above), and each category has works
+    if (!Array.isArray(worksItems) || !collectionIds.every((id) => worksItems.some((w) => w.category === id))) errors.push('collections: every work category must have at least one work');
+  }
+}
+
+/* collaborate (services / collaboration page) */
+if (!collaborate || typeof collaborate !== 'object') errors.push('collaborate.json: must be an object');
+else {
+  for (const key of ['eyebrow', 'title', 'lead', 'status', 'prepareTitle', 'prepareLead', 'ctaTitle', 'ctaLead', 'ctaNote']) {
+    checkLocalized(collaborate[key], `collaborate.${key}`);
+  }
+  const listCheck = (key, length, fields) => {
+    if (!Array.isArray(collaborate[key]) || collaborate[key].length !== length) {
+      errors.push(`collaborate.${key}: expected ${length} items`);
+      return;
+    }
+    const ids = new Set();
+    collaborate[key].forEach((entry, i) => {
+      if (entry.id !== undefined) {
+        if (!entry.id || ids.has(entry.id)) errors.push(`collaborate.${key}[${i}].id: missing or duplicate`);
+        ids.add(entry.id);
+      }
+      if (entry.index !== undefined && !/^\d{2}$/.test(entry.index)) errors.push(`collaborate.${key}[${i}].index: two digits required`);
+      for (const field of fields) {
+        if (Array.isArray(entry[field])) entry[field].forEach((line, j) => checkLocalized(line, `collaborate.${key}[${i}].${field}[${j}]`));
+        else checkLocalized(entry[field], `collaborate.${key}[${i}].${field}`);
+      }
+    });
+  };
+  if (!Array.isArray(collaborate.engagements) || collaborate.engagements.length !== 4) errors.push('collaborate.engagements: expected 4 items');
+  else {
+    const ids = new Set();
+    collaborate.engagements.forEach((entry, i) => {
+      if (!entry.id || ids.has(entry.id)) errors.push(`collaborate.engagements[${i}].id: missing or duplicate`);
+      ids.add(entry.id);
+      if (!/^\d{2}$/.test(entry.index ?? '')) errors.push(`collaborate.engagements[${i}].index: two digits required`);
+      for (const field of ['title', 'summary', 'output']) checkLocalized(entry[field], `collaborate.engagements[${i}].${field}`);
+    });
+  }
+  listCheck('process', 4, ['title', 'desc']);
+  if (!Array.isArray(collaborate.checklist) || collaborate.checklist.length !== 4) errors.push('collaborate.checklist: expected 4 items');
+  else collaborate.checklist.forEach((item, i) => checkLocalized(item, `collaborate.checklist[${i}]`));
+  listCheck('faqs', 4, ['question', 'answer']);
 }
 
 /* UI dictionary parity */
@@ -217,4 +297,4 @@ if (errors.length) {
   if (errors.length > 60) console.error(` ... and ${errors.length - 60} more`);
   process.exit(1);
 }
-console.log(`Content OK: ${worksItems.length} works (3 flagship, 3 compact), ${about.recognition.length} recognition entries, 8 archive items, ${flatEn.size} UI strings, placeholders ${allowPlaceholders ? 'allowed (template)' : 'forbidden (strict)'}`);
+console.log(`Content OK: ${worksItems.length} works (3 flagship, 3 compact), ${about.recognition.length} recognition entries, 8 archive items, ${collections?.items?.length ?? 0} field collections, ${collaborate?.engagements?.length ?? 0} collaboration types, ${flatEn.size} UI strings, placeholders ${allowPlaceholders ? 'allowed (template)' : 'forbidden (strict)'}`);

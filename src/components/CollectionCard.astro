@@ -1,0 +1,21 @@
+---
+import type { CollectionItem, Locale } from '../types';
+import { collectionArchiveItems, collectionWorks, getUi } from '../lib/content';
+import { localizedPath } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props { collection: CollectionItem; locale: Locale; }
+const { collection, locale } = Astro.props;
+const t = getUi(locale);
+const href = localizedPath(locale, `/collections/${collection.id}/`);
+const shows = collectionWorks(collection.id);
+const archive = collectionArchiveItems(collection);
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+<a class="collection-card" href={href} data-category={collection.id}>
+  <span class="collection-card__index">{collection.index}</span>
+  <h3>{collection.title[locale]}</h3>
+  <p class="collection-card__summary">{collection.summary[locale]}</p>
+  <p class="collection-card__stats">{pad(shows.length)} {t.collections.projectUnit} · {pad(archive.length)} {t.collections.assetUnit}</p>
+  <span class="collection-card__open">{t.collections.exploreLabel} <Icon name="arrow-right" size={14} /></span>
+</a>

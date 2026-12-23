@@ -44,7 +44,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "product",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         },
         {
           "id": "image-02",
@@ -73,7 +87,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "product",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         },
         {
           "id": "image-03",
@@ -102,7 +130,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "web",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         },
         {
           "id": "image-04",
@@ -131,7 +173,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "web",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         }
       ]
     },
@@ -177,7 +233,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "motion",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         },
         {
           "id": "video-02",
@@ -208,7 +278,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "motion",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         }
       ]
     },
@@ -258,7 +342,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "brand",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         },
         {
           "id": "ip-02",
@@ -293,7 +391,21 @@
           "tags": [
             "[ 标签 01 ]",
             "[ 标签 02 ]"
-          ]
+          ],
+          "collection": "brand",
+          "added": "[ YYYY-MM ]",
+          "tools": {
+            "en": "[ Tools, process or AI involvement placeholder ]",
+            "zh": "[ 工具、流程或 AI 参与方式占位 ]"
+          },
+          "provenance": {
+            "en": "[ Origin / ownership placeholder ]",
+            "zh": "[ 来源 / 原创归属占位 ]"
+          },
+          "license": {
+            "en": "[ Usage / licensing placeholder ]",
+            "zh": "[ 使用许可 / 授权范围占位 ]"
+          }
         }
       ]
     }

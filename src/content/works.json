@@ -1,7 +1,7 @@
 {
   "intro": {
-    "zh": "所有项目默认可见。前三个是完整案例，后三个是紧凑案例；筛选条件会同步到 URL，方便分享与返回。",
-    "en": "Every project is visible by default. The first three are flagship case studies; the last three are compact cases. Filters stay in the URL for sharing and back-button support."
+    "en": "Every project is visible by default. The first three are case studies; the last three are project notes. Filter by field and format — choices stay in the URL for sharing and back-button support.",
+    "zh": "所有项目默认可见。前三个是完整案例，后三个是项目笔记。可按领域与形式组合筛选，条件会保留在 URL 中，方便分享与返回。"
   },
   "categories": [
     {
