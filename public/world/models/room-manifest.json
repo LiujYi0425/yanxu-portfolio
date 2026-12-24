@@ -1,0 +1,4912 @@
+{
+  "name": "拾光棱室 · 云海枕星",
+  "version": "1.0.0",
+  "coordinateSystem": "Three.js Y-up right-handed. Blender authored via (x_three, -z_three, y_three).",
+  "modelFile": "/world/models/room.glb",
+  "roomGlbBytes": 5741732,
+  "roomGlbMB": 5.476,
+  "drawCalls": 183,
+  "primitiveCount": 183,
+  "triangleCount": 138417,
+  "drawCallBudget": 190,
+  "roomBounds": {
+    "indoor": {
+      "minX": -4.5,
+      "maxX": 4.5,
+      "minZ": -4,
+      "maxZ": 4,
+      "height": 4.8
+    },
+    "terrace": {
+      "minX": 4.5,
+      "maxX": 8.5,
+      "minZ": -0.5,
+      "maxZ": 4.5,
+      "height": 0
+    }
+  },
+  "defaultCamera": {
+    "position": [
+      3.5,
+      6.8,
+      5.5
+    ],
+    "target": [
+      0.3,
+      1,
+      -0.6
+    ],
+    "fov": 36,
+    "note": "South-east interior elevated fixed third-person camera verified by raycast to keep bed, desk, fireplace, mezzanine, reading nook and central floor unobstructed."
+  },
+  "anchors": {
+    "anchor.bed": {
+      "pos": [
+        -2.05,
+        0,
+        -1.2
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sleepSpot": {
+        "pos": [
+          -3.35,
+          0.54,
+          -1.2
+        ],
+        "facingAxis": "x",
+        "headDir": [
+          -1,
+          0,
+          0
+        ]
+      },
+      "bedEdge": {
+        "pos": [
+          -2.42,
+          0.54,
+          -1.2
+        ],
+        "seatHeightWorld": 0.54
+      }
+    },
+    "anchor.desk": {
+      "pos": [
+        3.22,
+        0,
+        -3.05
+      ],
+      "facing": [
+        1,
+        0
+      ],
+      "chairSpot": {
+        "pos": [
+          3.22,
+          0.44,
+          -3.05
+        ],
+        "seatHeight": 0.44,
+        "facing": [
+          1,
+          0
+        ]
+      },
+      "approach": [
+        2.62,
+        0,
+        -3.05
+      ],
+      "writeSurface": [
+        4,
+        0.745,
+        -3.05
+      ],
+      "cupPad": [
+        3.95,
+        0.745,
+        -2.82
+      ],
+      "penPad": [
+        4.12,
+        0.745,
+        -2.95
+      ]
+    },
+    "anchor.read": {
+      "pos": [
+        1.85,
+        0,
+        -0.65
+      ],
+      "facing": [
+        0,
+        -1
+      ],
+      "chairSpot": {
+        "pos": [
+          1.85,
+          0.43,
+          -1.25
+        ],
+        "seatHeight": 0.43,
+        "facing": [
+          -0.2,
+          -1
+        ]
+      },
+      "approach": [
+        1.85,
+        0,
+        -0.65
+      ]
+    },
+    "anchor.water_cup": {
+      "pos": [
+        2.7,
+        0.52,
+        -0.9
+      ],
+      "node": "water_cup_home",
+      "cupHome": [
+        2.7,
+        0.52,
+        -0.9
+      ]
+    },
+    "anchor.bookshelf": {
+      "pos": [
+        0.9,
+        0,
+        3
+      ],
+      "facing": [
+        0,
+        1
+      ]
+    },
+    "anchor.wardrobe": {
+      "pos": [
+        -3.25,
+        0,
+        2.15
+      ],
+      "facing": [
+        -1,
+        0
+      ]
+    },
+    "anchor.lamp": {
+      "pos": [
+        3,
+        0,
+        -3.45
+      ],
+      "switchPoint": [
+        4.12,
+        0.98,
+        -3.58
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "anchor.window_main": {
+      "pos": [
+        3.85,
+        0,
+        2.95
+      ],
+      "facing": [
+        0.7,
+        0.7
+      ]
+    },
+    "anchor.window_rain": {
+      "pos": [
+        3.45,
+        0,
+        3.15
+      ],
+      "facing": [
+        0.6,
+        0.8
+      ]
+    },
+    "anchor.window_snow": {
+      "pos": [
+        3.95,
+        0,
+        3.3
+      ],
+      "facing": [
+        0.6,
+        0.8
+      ]
+    },
+    "anchor.window_stars": {
+      "pos": [
+        3.6,
+        0,
+        2.65
+      ],
+      "facing": [
+        0.75,
+        0.66
+      ]
+    },
+    "anchor.terrace_door": {
+      "pos": [
+        3.85,
+        0,
+        0.9
+      ],
+      "inside": [
+        3.85,
+        0,
+        0.9
+      ],
+      "outside": [
+        5.1,
+        0,
+        0.9
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "anchor.terrace_table": {
+      "pos": [
+        5.35,
+        0,
+        2.15
+      ],
+      "teaSpot": [
+        5.55,
+        0,
+        2.15
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "anchor.terrace_chair_1": {
+      "pos": [
+        6.2,
+        0,
+        1.05
+      ],
+      "seatPos": [
+        6.2,
+        0.43,
+        1.05
+      ],
+      "seatHeight": 0.43,
+      "facing": [
+        0,
+        1
+      ]
+    },
+    "anchor.terrace_chair_2": {
+      "pos": [
+        6.2,
+        0,
+        3.25
+      ],
+      "seatPos": [
+        6.2,
+        0.43,
+        3.25
+      ],
+      "seatHeight": 0.43,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "anchor.water_basin": {
+      "pos": [
+        6.85,
+        0,
+        0.05
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "anchor.fireplace": {
+      "pos": [
+        1.62,
+        0,
+        -2.42
+      ],
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "anchor.mezz": {
+      "pos": [
+        1.65,
+        2.55,
+        -2.85
+      ],
+      "stairsBottom": [
+        0.025,
+        0,
+        1.85
+      ],
+      "stairsTop": [
+        0.025,
+        2.55,
+        -2.45
+      ],
+      "cushionSpot": {
+        "pos": [
+          0.8,
+          2.55,
+          -3.58
+        ],
+        "seatSurfaceY": 2.71,
+        "seatHeight": 0.16,
+        "facing": [
+          0,
+          1
+        ]
+      },
+      "mezzStand": [
+        1.65,
+        2.55,
+        -2.85
+      ]
+    }
+  },
+  "stairPath": [
+    [
+      0.025,
+      0,
+      1.85
+    ],
+    [
+      0.025,
+      0,
+      1.62
+    ],
+    [
+      0.025,
+      0.17,
+      1.48
+    ],
+    [
+      0.025,
+      0.34,
+      1.2
+    ],
+    [
+      0.025,
+      0.51,
+      0.92
+    ],
+    [
+      0.025,
+      0.68,
+      0.64
+    ],
+    [
+      0.025,
+      0.85,
+      0.36
+    ],
+    [
+      0.025,
+      1.02,
+      0.08
+    ],
+    [
+      0.025,
+      1.19,
+      -0.2
+    ],
+    [
+      0.025,
+      1.36,
+      -0.48
+    ],
+    [
+      0.025,
+      1.53,
+      -0.76
+    ],
+    [
+      0.025,
+      1.7,
+      -1.04
+    ],
+    [
+      0.025,
+      1.87,
+      -1.32
+    ],
+    [
+      0.025,
+      2.04,
+      -1.6
+    ],
+    [
+      0.025,
+      2.21,
+      -1.88
+    ],
+    [
+      0.025,
+      2.38,
+      -2.16
+    ],
+    [
+      0.025,
+      2.55,
+      -2.45
+    ],
+    [
+      0.025,
+      2.55,
+      -2.65
+    ],
+    [
+      0.8,
+      2.55,
+      -2.95
+    ]
+  ],
+  "stairSpec": {
+    "risers": 15,
+    "riserHeight": 0.17,
+    "going": 0.28,
+    "width": 0.85,
+    "bottomEdgeZ": 1.62,
+    "topLandingZ": -2.3,
+    "topLandingY": 2.55,
+    "treadCentersZ": [
+      1.48,
+      1.2,
+      0.92,
+      0.64,
+      0.36,
+      0.08,
+      -0.2,
+      -0.48,
+      -0.76,
+      -1.04,
+      -1.32,
+      -1.6,
+      -1.88,
+      -2.16
+    ],
+    "rampHeightAtZ": "y(t)=2.55*clamp((1.62-z)/3.92,0,1)"
+  },
+  "lights": {
+    "marker_light_ceiling": [
+      0,
+      4.25,
+      -2.6
+    ],
+    "marker_light_bed": [
+      -3.3,
+      1.15,
+      -1.2
+    ],
+    "marker_light_desk": [
+      4.05,
+      1.18,
+      -3.35
+    ],
+    "marker_light_floor": [
+      2.28,
+      1.44,
+      -1.72
+    ],
+    "marker_light_starLamp": [
+      2.56,
+      0.67,
+      -1.02
+    ],
+    "marker_light_terrace": [
+      6.5,
+      2.8,
+      2
+    ],
+    "marker_light_fireplace": [
+      1.77,
+      0.46,
+      -3.4
+    ],
+    "marker_light_mezz": [
+      1.3,
+      2.31,
+      -2.32
+    ],
+    "marker_light_mirror": [
+      -2.45,
+      1.45,
+      3.45
+    ],
+    "marker_light_bedside_n": [
+      -4.24,
+      0.78,
+      -2.38
+    ],
+    "marker_light_bedside_s": [
+      -4.26,
+      0.78,
+      -0.02
+    ],
+    "groups": {
+      "ceiling": [
+        "marker_light_ceiling"
+      ],
+      "bed": [
+        "marker_light_bed",
+        "marker_light_bedside_n",
+        "marker_light_bedside_s"
+      ],
+      "desk": [
+        "marker_light_desk"
+      ],
+      "floor": [
+        "marker_light_floor"
+      ],
+      "starLamp": [
+        "marker_light_starLamp"
+      ],
+      "terrace": [
+        "marker_light_terrace"
+      ],
+      "fireplace": [
+        "marker_light_fireplace"
+      ],
+      "mezz": [
+        "marker_light_mezz"
+      ],
+      "mirror": [
+        "marker_light_mirror"
+      ]
+    }
+  },
+  "lightMaterials": {
+    "ceiling": [
+      "Mat_LightStrip"
+    ],
+    "cove": [
+      "Mat_LightStrip"
+    ],
+    "mezz": [
+      "Mat_LightStrip"
+    ],
+    "bedStrip": [
+      "Mat_LightStrip"
+    ],
+    "wardrobe": [
+      "Mat_LightStrip"
+    ],
+    "stair": [
+      "Mat_LightStrip"
+    ],
+    "bed": [
+      "Mat_BedsideGlow",
+      "Mat_SconceGlow"
+    ],
+    "bedside": [
+      "Mat_BedsideGlow"
+    ],
+    "sconce": [
+      "Mat_SconceGlow"
+    ],
+    "desk": [
+      "Mat_DeskLampGlow"
+    ],
+    "floor": [
+      "Mat_FloorLampGlow"
+    ],
+    "starLamp": [
+      "Mat_StarLampGlow"
+    ],
+    "pendant": [
+      "Mat_PendantGlow"
+    ],
+    "terrace": [
+      "Mat_AmberGlow"
+    ],
+    "fireplace": [
+      "Mat_Flame",
+      "Mat_Embers"
+    ],
+    "heater": [
+      "Mat_HeaterGlow"
+    ],
+    "projector": [
+      "Mat_StarScreen",
+      "Mat_ProjectorBeam"
+    ],
+    "portal": [
+      "Mat_PortalVeil"
+    ],
+    "arch": [
+      "Mat_ArchGlow"
+    ],
+    "star": [
+      "Mat_StarLampGlow",
+      "Mat_SconceGlow"
+    ]
+  },
+  "lightNodeGroups": {
+    "cove": [
+      "ceiling_cove",
+      "mezz_cove_glow",
+      "static_lightstrip_batch"
+    ],
+    "bed": [
+      "bed_under_glow",
+      "bedside_lamp_glow",
+      "bedside_lamp_glow_s",
+      "wall_sconce_bed_1",
+      "wall_sconce_bed_2"
+    ],
+    "wardrobe": [
+      "wardrobe_inner_glow"
+    ],
+    "stair": [
+      "stair_glow"
+    ],
+    "desk": [
+      "desk_lamp_glow"
+    ],
+    "floor": [
+      "lamp_floor_glow"
+    ],
+    "starLamp": [
+      "star_lamp_glow"
+    ],
+    "pendant": [
+      "pendant_lamp_1",
+      "pendant_lamp_2"
+    ],
+    "terrace": [
+      "amber_string_lights"
+    ],
+    "fireplace": [
+      "fireplace_flame",
+      "fireplace_embers"
+    ],
+    "heater": [
+      "heater_glow"
+    ],
+    "projector": [
+      "projector_screen",
+      "projector_beam"
+    ],
+    "portal": [
+      "portal_veil"
+    ],
+    "arch": [
+      "arch_study",
+      "arch_garden",
+      "arch_workshop"
+    ]
+  },
+  "doorSign": {
+    "door_main_leaf": 1,
+    "wardrobe_door_1": 1,
+    "wardrobe_door_2": -1,
+    "wardrobe_door_3": 1,
+    "wardrobe_door_4": -1
+  },
+  "defaultHiddenNodes": [
+    "art_01",
+    "art_02",
+    "art_03",
+    "art_04",
+    "wardrobe_inner_glow",
+    "projector_beam"
+  ],
+  "seasonalNodes": {
+    "winter": [
+      "winter_heater",
+      "heater_glow",
+      "winter_blanket_extra",
+      "snow_globe"
+    ],
+    "snow": [
+      "winter_heater",
+      "heater_glow",
+      "winter_blanket_extra",
+      "snow_globe"
+    ],
+    "summer": [
+      "summer_fan",
+      "summer_fan_blades"
+    ],
+    "spring": [
+      "spring_vase_flowers"
+    ],
+    "autumn": [
+      "autumn_leaf_branch"
+    ],
+    "allSeason": []
+  },
+  "seasonalVisibilityNote": "All seasonal props are exported visible. Engine must hide seasonalAllHiddenGroups not matching active season/weather at startup.",
+  "seasonalVisibilityRules": {
+    "default": [
+      "winter_heater",
+      "heater_glow",
+      "winter_blanket_extra",
+      "snow_globe",
+      "summer_fan",
+      "summer_fan_blades",
+      "spring_vase_flowers",
+      "autumn_leaf_branch"
+    ]
+  },
+  "seats": {
+    "desk_chair": {
+      "seatHeight": 0.44,
+      "worldSeatY": 0.44,
+      "facing": [
+        1,
+        0
+      ],
+      "facingDir": [
+        1,
+        0,
+        0
+      ],
+      "swivelNode": "desk_chair_swivel",
+      "pivot": [
+        3.22,
+        0.43,
+        -3.05
+      ]
+    },
+    "read_chair": {
+      "seatHeight": 0.43,
+      "worldSeatY": 0.43,
+      "facing": [
+        -0.2,
+        -1
+      ],
+      "facingDir": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "mezz_cushion": {
+      "seatHeight": 0.16,
+      "worldSeatY": 2.71,
+      "facing": [
+        0,
+        1
+      ],
+      "facingDir": [
+        0,
+        0,
+        1
+      ]
+    },
+    "terrace_chair_1": {
+      "seatHeight": 0.43,
+      "worldSeatY": 0.43,
+      "facing": [
+        0,
+        1
+      ],
+      "facingDir": [
+        0,
+        0,
+        1
+      ]
+    },
+    "terrace_chair_2": {
+      "seatHeight": 0.43,
+      "worldSeatY": 0.43,
+      "facing": [
+        0,
+        -1
+      ],
+      "facingDir": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "pouf_1": {
+      "seatHeight": 0.31,
+      "worldSeatY": 0.31,
+      "facing": [
+        0.5,
+        -1
+      ],
+      "facingDir": [
+        0.45,
+        0,
+        -0.89
+      ]
+    },
+    "pouf_2": {
+      "seatHeight": 0.31,
+      "worldSeatY": 0.31,
+      "facing": [
+        -0.4,
+        -1
+      ],
+      "facingDir": [
+        -0.37,
+        0,
+        -0.93
+      ]
+    }
+  },
+  "teaSteamPos": [
+    6.2,
+    0.84,
+    2.15
+  ],
+  "teaSet": {
+    "trayNode": "tea_set",
+    "teapot": "teapot",
+    "cups": [
+      "tea_cup_1",
+      "tea_cup_2"
+    ],
+    "cupSurfaceY": 0.692
+  },
+  "cupHome": [
+    2.7,
+    0.52,
+    -0.9
+  ],
+  "waterBasin": {
+    "basinNode": "water_basin",
+    "surfaceNode": "water_surface",
+    "center": [
+      7.75,
+      0.53,
+      0.05
+    ],
+    "radius": 0.44
+  },
+  "curtains": {
+    "curtain_sheer_1": {
+      "mode": "translate",
+      "closeOffsetThree": [
+        -0.24,
+        0,
+        0.66
+      ],
+      "axis": "worldXZ",
+      "closedBy": "position + t * closeOffsetThree (t=0 open gathered, t=1 closed)"
+    },
+    "curtain_sheer_2": {
+      "mode": "translate",
+      "closeOffsetThree": [
+        0.68,
+        0,
+        -0.25
+      ],
+      "axis": "worldXZ",
+      "closedBy": "position + t * closeOffsetThree (t=0 open gathered, t=1 closed)"
+    }
+  },
+  "animations": {
+    "convention": "All angles in radians in Three.js local object space. rotation.y follows right-hand rule about local +Y.",
+    "door_main_leaf": {
+      "kind": "hinge",
+      "axisLocal": [
+        0,
+        1,
+        0
+      ],
+      "openAngleY": 1.5708,
+      "openAngleRange": [
+        0,
+        1.5708
+      ],
+      "closedEuler": [
+        0,
+        0,
+        0
+      ],
+      "openEuler": [
+        0,
+        1.5708,
+        0
+      ],
+      "explain": "Leaf extends local +X; Ry(+90deg) rotates +X to -Z (room interior)."
+    },
+    "wardrobe_doors": {
+      "kind": "hinge",
+      "axisLocal": [
+        0,
+        1,
+        0
+      ],
+      "angles": {
+        "wardrobe_door_1": 1.13,
+        "wardrobe_door_2": -1.13,
+        "wardrobe_door_3": 1.13,
+        "wardrobe_door_4": -1.13
+      },
+      "explain": "Positive doorSign rotates +1.13 rad about local +Y; doorSign -1 rotates -1.13 rad. All swing +X into room."
+    },
+    "door_terrace_leaves": {
+      "kind": "slide",
+      "axisLocal": [
+        0,
+        0,
+        1
+      ],
+      "door_terrace_leaf_1": {
+        "closedZ": 0.15,
+        "openZ": -1.3,
+        "offsetZ": -1.45
+      },
+      "door_terrace_leaf_2": {
+        "closedZ": 1.65,
+        "openZ": 3.1,
+        "offsetZ": 1.45
+      }
+    },
+    "drawers": {
+      "nightstand_s_drawer": {
+        "kind": "slide",
+        "axisLocal": [
+          1,
+          0,
+          0
+        ],
+        "offset": [
+          0.22,
+          0,
+          0
+        ]
+      },
+      "desk_drawer_1": {
+        "kind": "slide",
+        "axisLocal": [
+          -1,
+          0,
+          0
+        ],
+        "offset": [
+          -0.24,
+          0,
+          0
+        ]
+      },
+      "desk_drawer_2": {
+        "kind": "slide",
+        "axisLocal": [
+          -1,
+          0,
+          0
+        ],
+        "offset": [
+          -0.24,
+          0,
+          0
+        ]
+      }
+    },
+    "books": {
+      "namesPattern": "book_01..book_24",
+      "kind": "slide",
+      "axisLocal": [
+        0,
+        0,
+        -1
+      ],
+      "offset": [
+        0,
+        0,
+        -0.18
+      ],
+      "pullDirWorld": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "curtains": "See manifest.curtains (world-XZ translation toward bay center to close).",
+    "summer_fan_blades": {
+      "kind": "spin",
+      "axisLocal": [
+        1,
+        0,
+        0
+      ],
+      "eulerKey": "rotation.x",
+      "speedRadPerSec": 9,
+      "sign": 1
+    },
+    "wind_chime_swing": {
+      "kind": "pendulum",
+      "axesLocal": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "eulerKeys": [
+        "rotation.x",
+        "rotation.z"
+      ],
+      "ampRad": 0.12,
+      "freqHz": 0.55
+    },
+    "desk_chair_swivel": {
+      "kind": "spin",
+      "axisLocal": [
+        0,
+        1,
+        0
+      ],
+      "eulerKey": "rotation.y"
+    },
+    "projector_head": {
+      "kind": "aimYawPitch",
+      "axesLocal": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "brand_crystal": {
+      "kind": "floatSpin",
+      "axisLocal": [
+        0,
+        1,
+        0
+      ],
+      "bobAmp": 0.04
+    }
+  },
+  "interactiveNodes": [
+    "amber_string_lights",
+    "arch_garden",
+    "arch_study",
+    "arch_workshop",
+    "art_01",
+    "art_02",
+    "art_03",
+    "art_04",
+    "autumn_leaf_branch",
+    "bed",
+    "bed_duvet",
+    "bed_mattress",
+    "bed_pillow_1",
+    "bed_pillow_2",
+    "bed_under_glow",
+    "bedside_lamp_glow",
+    "bedside_lamp_glow_s",
+    "book_01",
+    "book_02",
+    "book_03",
+    "book_04",
+    "book_05",
+    "book_06",
+    "book_07",
+    "book_08",
+    "book_09",
+    "book_10",
+    "book_11",
+    "book_12",
+    "book_13",
+    "book_14",
+    "book_15",
+    "book_16",
+    "book_17",
+    "book_18",
+    "book_19",
+    "book_20",
+    "book_21",
+    "book_22",
+    "book_23",
+    "book_24",
+    "books_static_batch",
+    "bookshelf_main",
+    "brand_crystal",
+    "brand_pedestal",
+    "ceiling_cove",
+    "curtain_sheer_1",
+    "curtain_sheer_2",
+    "desk",
+    "desk_astrolabe",
+    "desk_chair",
+    "desk_chair_swivel",
+    "desk_drawer_1",
+    "desk_drawer_2",
+    "desk_lamp",
+    "desk_lamp_glow",
+    "door_main",
+    "door_main_leaf",
+    "door_terrace",
+    "door_terrace_leaf_1",
+    "door_terrace_leaf_2",
+    "east_fixed_glass",
+    "fireplace",
+    "fireplace_embers",
+    "fireplace_flame",
+    "frame_slot_01",
+    "frame_slot_02",
+    "frame_slot_03",
+    "frame_slot_04",
+    "heater_glow",
+    "lamp_floor_glow",
+    "lamp_floor_read",
+    "mezz_astrolabe",
+    "mezz_bookshelf",
+    "mezz_cove_glow",
+    "mezz_cushion",
+    "mezz_lowtable",
+    "mezz_rail_s",
+    "mezz_slab",
+    "mezz_vine",
+    "mirror_floor",
+    "mirror_surface",
+    "nightstand_n",
+    "nightstand_s",
+    "nightstand_s_drawer",
+    "paper_sheet",
+    "pendant_lamp_1",
+    "pendant_lamp_2",
+    "plant_01",
+    "plant_02",
+    "portal_frame",
+    "portal_veil",
+    "pouf_1",
+    "pouf_2",
+    "product_podium",
+    "projector",
+    "projector_beam",
+    "projector_head",
+    "projector_lens",
+    "projector_screen",
+    "read_chair",
+    "rug_main",
+    "snow_globe",
+    "spring_vase_flowers",
+    "stair_glow",
+    "stair_zone",
+    "star_lamp",
+    "star_lamp_glow",
+    "static_brass_batch",
+    "static_ceramic_batch",
+    "static_lightstrip_batch",
+    "static_soft_batch",
+    "static_trim_batch",
+    "static_walnut_batch",
+    "summer_fan",
+    "summer_fan_blades",
+    "table_side_read",
+    "tea_cup_1",
+    "tea_cup_2",
+    "tea_set",
+    "teapot",
+    "terrace_canopy",
+    "terrace_chair_1",
+    "terrace_chair_2",
+    "terrace_garden_border",
+    "terrace_railing",
+    "terrace_table",
+    "wall_north",
+    "wall_sconce_bed_1",
+    "wall_sconce_bed_2",
+    "wall_shelf_crystal",
+    "wall_shelf_desk",
+    "wall_south_cut",
+    "wall_west",
+    "wardrobe",
+    "wardrobe_clothes",
+    "wardrobe_door_1",
+    "wardrobe_door_2",
+    "wardrobe_door_3",
+    "wardrobe_door_4",
+    "wardrobe_inner_glow",
+    "water_basin",
+    "water_cup_home",
+    "water_surface",
+    "wind_chime",
+    "wind_chime_swing",
+    "window_curtain_wall",
+    "winter_blanket_extra",
+    "winter_heater"
+  ],
+  "interactiveNodesByType": {
+    "floor": [
+      "floor_main",
+      "terrace_floor"
+    ],
+    "decor": [
+      "wall_north",
+      "wall_west",
+      "wall_south_cut",
+      "mezz_slab",
+      "mezz_rail_s",
+      "east_fixed_glass",
+      "terrace_railing",
+      "terrace_canopy",
+      "paper_sheet",
+      "wall_shelf_crystal",
+      "water_cup_home",
+      "rug_main",
+      "brand_pedestal",
+      "mezz_astrolabe",
+      "desk_astrolabe",
+      "static_walnut_batch",
+      "static_brass_batch",
+      "static_ceramic_batch",
+      "static_trim_batch",
+      "static_soft_batch"
+    ],
+    "light": [
+      "mezz_cove_glow",
+      "stair_glow",
+      "ceiling_cove",
+      "amber_string_lights",
+      "bed_under_glow",
+      "bedside_lamp_glow",
+      "bedside_lamp_glow_s",
+      "wardrobe_inner_glow",
+      "desk_lamp",
+      "desk_lamp_glow",
+      "heater_glow",
+      "lamp_floor_read",
+      "lamp_floor_glow",
+      "star_lamp",
+      "star_lamp_glow",
+      "pendant_lamp_1",
+      "pendant_lamp_2",
+      "wall_sconce_bed_1",
+      "wall_sconce_bed_2",
+      "static_lightstrip_batch"
+    ],
+    "stairs": [
+      "stair_zone"
+    ],
+    "door": [
+      "door_main",
+      "door_main_leaf",
+      "door_terrace",
+      "door_terrace_leaf_1",
+      "door_terrace_leaf_2"
+    ],
+    "window": [
+      "window_curtain_wall"
+    ],
+    "curtain": [
+      "curtain_sheer_1",
+      "curtain_sheer_2"
+    ],
+    "plant": [
+      "terrace_garden_border",
+      "plant_01",
+      "plant_02",
+      "mezz_vine"
+    ],
+    "bookshelf": [
+      "bookshelf_main",
+      "mezz_bookshelf"
+    ],
+    "book": [
+      "book_01",
+      "book_02",
+      "book_03",
+      "book_04",
+      "book_05",
+      "book_06",
+      "book_07",
+      "book_08",
+      "book_09",
+      "book_10",
+      "book_11",
+      "book_12",
+      "book_13",
+      "book_14",
+      "book_15",
+      "book_16",
+      "book_17",
+      "book_18",
+      "book_19",
+      "book_20",
+      "book_21",
+      "book_22",
+      "book_23",
+      "book_24",
+      "books_static_batch"
+    ],
+    "frame": [
+      "frame_slot_01",
+      "frame_slot_02",
+      "frame_slot_03",
+      "frame_slot_04"
+    ],
+    "art": [
+      "art_01",
+      "art_02",
+      "art_03",
+      "art_04"
+    ],
+    "arch": [
+      "arch_study",
+      "arch_garden",
+      "arch_workshop"
+    ],
+    "portal": [
+      "portal_frame",
+      "portal_veil",
+      "product_podium",
+      "brand_crystal"
+    ],
+    "bed": [
+      "bed",
+      "bed_mattress",
+      "bed_pillow_1",
+      "bed_pillow_2",
+      "bed_duvet"
+    ],
+    "appliance": [
+      "winter_blanket_extra",
+      "summer_fan",
+      "summer_fan_blades",
+      "autumn_leaf_branch",
+      "snow_globe",
+      "winter_heater",
+      "spring_vase_flowers"
+    ],
+    "wardrobe": [
+      "nightstand_n",
+      "nightstand_s",
+      "wardrobe",
+      "wardrobe_clothes",
+      "wardrobe_door_1",
+      "wardrobe_door_2",
+      "wardrobe_door_3",
+      "wardrobe_door_4"
+    ],
+    "drawer": [
+      "nightstand_s_drawer",
+      "desk_drawer_1",
+      "desk_drawer_2"
+    ],
+    "mirror": [
+      "mirror_floor",
+      "mirror_surface"
+    ],
+    "desk": [
+      "desk"
+    ],
+    "shelf": [
+      "wall_shelf_desk"
+    ],
+    "chair": [
+      "desk_chair",
+      "desk_chair_swivel",
+      "read_chair",
+      "mezz_cushion",
+      "terrace_chair_1",
+      "terrace_chair_2",
+      "pouf_1",
+      "pouf_2"
+    ],
+    "fireplace": [
+      "fireplace",
+      "fireplace_embers",
+      "fireplace_flame"
+    ],
+    "table": [
+      "table_side_read",
+      "mezz_lowtable",
+      "terrace_table"
+    ],
+    "projector": [
+      "projector",
+      "projector_head",
+      "projector_lens",
+      "projector_screen",
+      "projector_beam"
+    ],
+    "tea": [
+      "tea_set",
+      "teapot",
+      "tea_cup_1",
+      "tea_cup_2"
+    ],
+    "water": [
+      "water_basin",
+      "water_surface"
+    ],
+    "windchime": [
+      "wind_chime",
+      "wind_chime_swing"
+    ]
+  },
+  "interactionTypes": {
+    "floor_main": "floor",
+    "wall_north": "decor",
+    "wall_west": "decor",
+    "wall_south_cut": "decor",
+    "mezz_slab": "decor",
+    "mezz_cove_glow": "light",
+    "mezz_rail_s": "decor",
+    "stair_zone": "stairs",
+    "stair_glow": "light",
+    "door_main": "door",
+    "door_main_leaf": "door",
+    "door_terrace": "door",
+    "door_terrace_leaf_1": "door",
+    "door_terrace_leaf_2": "door",
+    "east_fixed_glass": "decor",
+    "window_curtain_wall": "window",
+    "curtain_sheer_1": "curtain",
+    "curtain_sheer_2": "curtain",
+    "ceiling_cove": "light",
+    "terrace_floor": "floor",
+    "terrace_garden_border": "plant",
+    "terrace_railing": "decor",
+    "terrace_canopy": "decor",
+    "amber_string_lights": "light",
+    "bookshelf_main": "bookshelf",
+    "book_01": "book",
+    "book_02": "book",
+    "book_03": "book",
+    "book_04": "book",
+    "book_05": "book",
+    "book_06": "book",
+    "book_07": "book",
+    "book_08": "book",
+    "book_09": "book",
+    "book_10": "book",
+    "book_11": "book",
+    "book_12": "book",
+    "book_13": "book",
+    "book_14": "book",
+    "book_15": "book",
+    "book_16": "book",
+    "book_17": "book",
+    "book_18": "book",
+    "book_19": "book",
+    "book_20": "book",
+    "book_21": "book",
+    "book_22": "book",
+    "book_23": "book",
+    "book_24": "book",
+    "frame_slot_01": "frame",
+    "art_01": "art",
+    "frame_slot_02": "frame",
+    "art_02": "art",
+    "frame_slot_03": "frame",
+    "art_03": "art",
+    "frame_slot_04": "frame",
+    "art_04": "art",
+    "arch_study": "arch",
+    "arch_garden": "arch",
+    "arch_workshop": "arch",
+    "portal_frame": "portal",
+    "portal_veil": "portal",
+    "bed": "bed",
+    "bed_mattress": "bed",
+    "bed_under_glow": "light",
+    "bed_pillow_1": "bed",
+    "bed_pillow_2": "bed",
+    "bed_duvet": "bed",
+    "winter_blanket_extra": "appliance",
+    "nightstand_n": "wardrobe",
+    "nightstand_s": "wardrobe",
+    "nightstand_s_drawer": "drawer",
+    "bedside_lamp_glow": "light",
+    "bedside_lamp_glow_s": "light",
+    "summer_fan": "appliance",
+    "summer_fan_blades": "appliance",
+    "autumn_leaf_branch": "appliance",
+    "wardrobe": "wardrobe",
+    "wardrobe_inner_glow": "light",
+    "wardrobe_clothes": "wardrobe",
+    "wardrobe_door_1": "wardrobe",
+    "wardrobe_door_2": "wardrobe",
+    "wardrobe_door_3": "wardrobe",
+    "wardrobe_door_4": "wardrobe",
+    "mirror_floor": "mirror",
+    "mirror_surface": "mirror",
+    "desk": "desk",
+    "desk_drawer_1": "drawer",
+    "desk_drawer_2": "drawer",
+    "paper_sheet": "decor",
+    "desk_lamp": "light",
+    "desk_lamp_glow": "light",
+    "product_podium": "portal",
+    "snow_globe": "appliance",
+    "wall_shelf_desk": "shelf",
+    "wall_shelf_crystal": "decor",
+    "desk_chair": "chair",
+    "desk_chair_swivel": "chair",
+    "fireplace": "fireplace",
+    "fireplace_embers": "fireplace",
+    "fireplace_flame": "fireplace",
+    "winter_heater": "appliance",
+    "heater_glow": "light",
+    "read_chair": "chair",
+    "lamp_floor_read": "light",
+    "lamp_floor_glow": "light",
+    "table_side_read": "table",
+    "star_lamp": "light",
+    "star_lamp_glow": "light",
+    "water_cup_home": "decor",
+    "spring_vase_flowers": "appliance",
+    "rug_main": "decor",
+    "brand_pedestal": "decor",
+    "brand_crystal": "portal",
+    "plant_01": "plant",
+    "plant_02": "plant",
+    "projector": "projector",
+    "projector_head": "projector",
+    "projector_lens": "projector",
+    "projector_screen": "projector",
+    "projector_beam": "projector",
+    "mezz_bookshelf": "bookshelf",
+    "mezz_astrolabe": "decor",
+    "desk_astrolabe": "decor",
+    "mezz_vine": "plant",
+    "mezz_cushion": "chair",
+    "mezz_lowtable": "table",
+    "terrace_table": "table",
+    "tea_set": "tea",
+    "teapot": "tea",
+    "tea_cup_1": "tea",
+    "tea_cup_2": "tea",
+    "terrace_chair_1": "chair",
+    "terrace_chair_2": "chair",
+    "pouf_1": "chair",
+    "pouf_2": "chair",
+    "water_basin": "water",
+    "water_surface": "water",
+    "wind_chime": "windchime",
+    "wind_chime_swing": "windchime",
+    "pendant_lamp_1": "light",
+    "pendant_lamp_2": "light",
+    "wall_sconce_bed_1": "light",
+    "wall_sconce_bed_2": "light",
+    "static_walnut_batch": "decor",
+    "static_brass_batch": "decor",
+    "static_ceramic_batch": "decor",
+    "static_trim_batch": "decor",
+    "static_soft_batch": "decor",
+    "books_static_batch": "book",
+    "static_lightstrip_batch": "light"
+  },
+  "interactions": {
+    "floor_main": {
+      "type": "floor",
+      "indoor": true
+    },
+    "wall_north": {
+      "type": "decor"
+    },
+    "wall_west": {
+      "type": "decor"
+    },
+    "wall_south_cut": {
+      "type": "decor"
+    },
+    "mezz_slab": {
+      "type": "decor",
+      "size": [
+        3.6,
+        0.18,
+        1.7
+      ],
+      "topY": 2.55
+    },
+    "mezz_cove_glow": {
+      "type": "light",
+      "material": "Mat_LightStrip"
+    },
+    "mezz_rail_s": {
+      "type": "decor",
+      "size": [
+        2.75,
+        1.1,
+        0.03
+      ]
+    },
+    "stair_zone": {
+      "type": "stairs",
+      "stepCount": 15,
+      "riser": 0.17,
+      "going": 0.28,
+      "width": 0.85
+    },
+    "stair_glow": {
+      "type": "light",
+      "material": "Mat_LightStrip"
+    },
+    "door_main": {
+      "type": "door",
+      "opening": [
+        -1.48,
+        -0.52
+      ],
+      "height": 2.2
+    },
+    "door_main_leaf": {
+      "type": "door",
+      "pivot": [
+        -1.45,
+        0,
+        3.96
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "openAngle": 1.5708,
+      "direction": "inward -z"
+    },
+    "door_terrace": {
+      "type": "door",
+      "openingZ": [
+        -0.6,
+        2.4
+      ],
+      "height": 2.2
+    },
+    "door_terrace_leaf_1": {
+      "type": "door",
+      "pivot": [
+        4.5,
+        0,
+        0.15
+      ],
+      "slideAxis": [
+        0,
+        0,
+        1
+      ],
+      "openOffset": -1.45,
+      "closedZ": 0.15
+    },
+    "door_terrace_leaf_2": {
+      "type": "door",
+      "pivot": [
+        4.5,
+        0,
+        1.65
+      ],
+      "slideAxis": [
+        0,
+        0,
+        1
+      ],
+      "openOffset": 1.45,
+      "closedZ": 1.65
+    },
+    "east_fixed_glass": {
+      "type": "decor"
+    },
+    "window_curtain_wall": {
+      "type": "window",
+      "arcCenter": [
+        3,
+        2.5
+      ],
+      "radius": 1.5
+    },
+    "curtain_sheer_1": {
+      "type": "curtain",
+      "pleatsPerMeter": 9.5,
+      "defaultState": "gathered-open"
+    },
+    "curtain_sheer_2": {
+      "type": "curtain",
+      "pleatsPerMeter": 9.5,
+      "defaultState": "gathered-open"
+    },
+    "ceiling_cove": {
+      "type": "light",
+      "material": "Mat_LightStrip",
+      "groups": [
+        "ceiling",
+        "cove"
+      ]
+    },
+    "terrace_floor": {
+      "type": "floor"
+    },
+    "terrace_garden_border": {
+      "type": "plant"
+    },
+    "terrace_railing": {
+      "type": "decor"
+    },
+    "terrace_canopy": {
+      "type": "decor"
+    },
+    "amber_string_lights": {
+      "type": "light",
+      "material": "Mat_AmberGlow",
+      "groups": [
+        "terrace"
+      ]
+    },
+    "bookshelf_main": {
+      "type": "bookshelf",
+      "size": [
+        2.4,
+        2.2,
+        0.38
+      ],
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "book_01": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_02": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_03": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_04": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_05": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_06": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_07": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_08": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_09": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_10": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "book_11": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "book_12": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "book_13": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_14": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_15": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 0,
+      "spineOut": true
+    },
+    "book_16": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_17": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_18": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 1,
+      "spineOut": true
+    },
+    "book_19": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_20": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_21": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 2,
+      "spineOut": true
+    },
+    "book_22": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "book_23": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "book_24": {
+      "type": "book",
+      "pullDirection": [
+        0,
+        0,
+        -1
+      ],
+      "pullDistance": 0.18,
+      "shelfIndex": 3,
+      "spineOut": true
+    },
+    "frame_slot_01": {
+      "type": "frame",
+      "slot": 1,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "art_01": {
+      "type": "art",
+      "slot": 1,
+      "defaultHidden": true,
+      "textureFile": "/world/textures/art/art-01.jpg"
+    },
+    "frame_slot_02": {
+      "type": "frame",
+      "slot": 2,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "art_02": {
+      "type": "art",
+      "slot": 2,
+      "defaultHidden": true,
+      "textureFile": "/world/textures/art/art-02.jpg"
+    },
+    "frame_slot_03": {
+      "type": "frame",
+      "slot": 3,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "art_03": {
+      "type": "art",
+      "slot": 3,
+      "defaultHidden": true,
+      "textureFile": "/world/textures/art/art-03.jpg"
+    },
+    "frame_slot_04": {
+      "type": "frame",
+      "slot": 4,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "art_04": {
+      "type": "art",
+      "slot": 4,
+      "defaultHidden": true,
+      "textureFile": "/world/textures/art/art-04.jpg"
+    },
+    "arch_study": {
+      "type": "arch",
+      "unlockHint": true,
+      "thickness": 0.02
+    },
+    "arch_garden": {
+      "type": "arch",
+      "unlockHint": true,
+      "thickness": 0.02
+    },
+    "arch_workshop": {
+      "type": "arch",
+      "unlockHint": true,
+      "thickness": 0.02
+    },
+    "portal_frame": {
+      "type": "portal",
+      "unlockHint": true
+    },
+    "portal_veil": {
+      "type": "portal",
+      "material": "Mat_PortalVeil",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "bed": {
+      "type": "bed",
+      "size": [
+        2.2,
+        1.05,
+        2
+      ],
+      "mattressY": 0.54,
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "bed_mattress": {
+      "type": "bed",
+      "role": "mattress",
+      "topY": 0.54
+    },
+    "bed_under_glow": {
+      "type": "light",
+      "material": "Mat_LightStrip",
+      "groups": [
+        "bed"
+      ]
+    },
+    "bed_pillow_1": {
+      "type": "bed",
+      "role": "pillow"
+    },
+    "bed_pillow_2": {
+      "type": "bed",
+      "role": "pillow"
+    },
+    "bed_duvet": {
+      "type": "bed",
+      "role": "duvet"
+    },
+    "winter_blanket_extra": {
+      "type": "appliance",
+      "season": [
+        "winter",
+        "snow",
+        "polarNight"
+      ],
+      "surface": "bedThrow"
+    },
+    "nightstand_n": {
+      "type": "wardrobe",
+      "kind": "nightstand",
+      "size": [
+        0.46,
+        0.56,
+        0.44
+      ]
+    },
+    "nightstand_s": {
+      "type": "wardrobe",
+      "kind": "nightstand",
+      "size": [
+        0.46,
+        0.56,
+        0.44
+      ]
+    },
+    "nightstand_s_drawer": {
+      "type": "drawer",
+      "slideAxis": [
+        1,
+        0,
+        0
+      ],
+      "openOffset": 0.22
+    },
+    "bedside_lamp_glow": {
+      "type": "light",
+      "material": "Mat_BedsideGlow",
+      "groups": [
+        "bed",
+        "bedside"
+      ]
+    },
+    "bedside_lamp_glow_s": {
+      "type": "light",
+      "material": "Mat_BedsideGlow",
+      "groups": [
+        "bed",
+        "bedside"
+      ]
+    },
+    "summer_fan": {
+      "type": "appliance",
+      "season": [
+        "summer"
+      ]
+    },
+    "summer_fan_blades": {
+      "type": "appliance",
+      "role": "fanBlades",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "speedRadPerSec": 9
+    },
+    "autumn_leaf_branch": {
+      "type": "appliance",
+      "season": [
+        "autumn"
+      ]
+    },
+    "wardrobe": {
+      "type": "wardrobe",
+      "size": [
+        0.6,
+        2.4,
+        2.4
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "wardrobe_inner_glow": {
+      "type": "light",
+      "material": "Mat_LightStrip",
+      "defaultHidden": true,
+      "groups": [
+        "wardrobe"
+      ]
+    },
+    "wardrobe_clothes": {
+      "type": "wardrobe",
+      "role": "clothes"
+    },
+    "wardrobe_door_1": {
+      "type": "wardrobe",
+      "hinge": [
+        -3.88,
+        0,
+        1.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "doorSign": 1,
+      "openAngle": 1.13
+    },
+    "wardrobe_door_2": {
+      "type": "wardrobe",
+      "hinge": [
+        -3.88,
+        0,
+        2.695
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "doorSign": -1,
+      "openAngle": -1.13
+    },
+    "wardrobe_door_3": {
+      "type": "wardrobe",
+      "hinge": [
+        -3.88,
+        0,
+        2.705
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "doorSign": 1,
+      "openAngle": 1.13
+    },
+    "wardrobe_door_4": {
+      "type": "wardrobe",
+      "hinge": [
+        -3.88,
+        0,
+        3.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "doorSign": -1,
+      "openAngle": -1.13
+    },
+    "mirror_floor": {
+      "type": "mirror",
+      "size": [
+        0.68,
+        1.75,
+        0.08
+      ],
+      "tiltDeg": 4.87,
+      "facing": [
+        0,
+        -1
+      ]
+    },
+    "mirror_surface": {
+      "type": "mirror",
+      "material": "Mat_Mirror"
+    },
+    "desk": {
+      "type": "desk",
+      "size": [
+        0.8,
+        0.74,
+        1.6
+      ],
+      "topY": 0.74,
+      "facing": [
+        1,
+        0
+      ]
+    },
+    "desk_drawer_1": {
+      "type": "drawer",
+      "slideAxis": [
+        -1,
+        0,
+        0
+      ],
+      "openOffset": -0.24
+    },
+    "desk_drawer_2": {
+      "type": "drawer",
+      "slideAxis": [
+        -1,
+        0,
+        0
+      ],
+      "openOffset": -0.24
+    },
+    "paper_sheet": {
+      "type": "decor",
+      "role": "writingPaper",
+      "size": [
+        0.22,
+        0.002,
+        0.3
+      ]
+    },
+    "desk_lamp": {
+      "type": "light",
+      "switchPos": [
+        4.12,
+        0.98,
+        -3.58
+      ]
+    },
+    "desk_lamp_glow": {
+      "type": "light",
+      "material": "Mat_DeskLampGlow",
+      "groups": [
+        "desk"
+      ]
+    },
+    "product_podium": {
+      "type": "portal",
+      "role": "productHolopad",
+      "topY": 0.85
+    },
+    "snow_globe": {
+      "type": "appliance",
+      "season": [
+        "winter",
+        "snow"
+      ],
+      "kind": "snowGlobe"
+    },
+    "wall_shelf_desk": {
+      "type": "shelf",
+      "center": [
+        4.37,
+        1.62,
+        -3.05
+      ],
+      "shelfTops": [
+        1.22,
+        1.56,
+        1.9
+      ]
+    },
+    "wall_shelf_crystal": {
+      "type": "decor",
+      "role": "crystalDecor"
+    },
+    "desk_chair": {
+      "type": "chair",
+      "seatHeight": 0.44,
+      "facing": [
+        1,
+        0
+      ],
+      "seatSurface": [
+        3.22,
+        0.44,
+        -3.05
+      ]
+    },
+    "desk_chair_swivel": {
+      "type": "chair",
+      "role": "swivelSeat",
+      "pivot": [
+        3.22,
+        0.43,
+        -3.05
+      ],
+      "seatHeight": 0.44
+    },
+    "fireplace": {
+      "type": "fireplace",
+      "size": [
+        0.88,
+        0.95,
+        0.4
+      ],
+      "opening": [
+        0.62,
+        0.4
+      ]
+    },
+    "fireplace_embers": {
+      "type": "fireplace",
+      "material": "Mat_Embers"
+    },
+    "fireplace_flame": {
+      "type": "fireplace",
+      "material": "Mat_Flame"
+    },
+    "winter_heater": {
+      "type": "appliance",
+      "season": [
+        "winter"
+      ],
+      "size": [
+        0.32,
+        0.42,
+        0.18
+      ]
+    },
+    "heater_glow": {
+      "type": "light",
+      "material": "Mat_HeaterGlow",
+      "defaultHidden": false,
+      "groups": [
+        "heater",
+        "winter"
+      ]
+    },
+    "read_chair": {
+      "type": "chair",
+      "seatHeight": 0.43,
+      "facing": [
+        0,
+        -1
+      ],
+      "facingDir": [
+        0,
+        0,
+        -1
+      ],
+      "seatSurface": [
+        1.85,
+        0.43,
+        -1.25
+      ]
+    },
+    "lamp_floor_read": {
+      "type": "light",
+      "height": 1.58,
+      "switchPos": [
+        2.5,
+        1.1,
+        -1.72
+      ]
+    },
+    "lamp_floor_glow": {
+      "type": "light",
+      "material": "Mat_FloorLampGlow",
+      "groups": [
+        "floor",
+        "readLamp"
+      ]
+    },
+    "table_side_read": {
+      "type": "table",
+      "size": [
+        0.44,
+        0.52,
+        0.44
+      ],
+      "topY": 0.52
+    },
+    "star_lamp": {
+      "type": "light",
+      "kind": "starLamp",
+      "height": 0.24
+    },
+    "star_lamp_glow": {
+      "type": "light",
+      "material": "Mat_StarLampGlow",
+      "groups": [
+        "starLamp"
+      ]
+    },
+    "water_cup_home": {
+      "type": "decor",
+      "role": "waterCup",
+      "home": [
+        2.7,
+        0.52,
+        -0.9
+      ],
+      "capacity": "warmTea"
+    },
+    "spring_vase_flowers": {
+      "type": "appliance",
+      "season": [
+        "spring"
+      ]
+    },
+    "rug_main": {
+      "type": "decor",
+      "role": "rug",
+      "size": [
+        3.2,
+        0.018,
+        2.8
+      ]
+    },
+    "brand_pedestal": {
+      "type": "decor",
+      "kind": "brandPodium",
+      "topY": 0.82
+    },
+    "brand_crystal": {
+      "type": "portal",
+      "role": "brandCrystal",
+      "spin": true,
+      "unlockShowcase": true
+    },
+    "plant_01": {
+      "type": "plant",
+      "radius": 0.29,
+      "height": 1.38,
+      "species": "rubberTree"
+    },
+    "plant_02": {
+      "type": "plant",
+      "radius": 0.24,
+      "height": 0.96,
+      "species": "fiddleFig"
+    },
+    "projector": {
+      "type": "projector",
+      "role": "housing"
+    },
+    "projector_head": {
+      "type": "projector",
+      "role": "head",
+      "aimAt": [
+        -4.46,
+        1.72,
+        -1.2
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "projector_lens": {
+      "type": "projector",
+      "role": "lens"
+    },
+    "projector_screen": {
+      "type": "projector",
+      "material": "Mat_StarScreen",
+      "size": [
+        1.9,
+        1
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    "projector_beam": {
+      "type": "projector",
+      "material": "Mat_ProjectorBeam",
+      "role": "beam",
+      "defaultHidden": true
+    },
+    "mezz_bookshelf": {
+      "type": "bookshelf",
+      "size": [
+        1.45,
+        0.85,
+        0.28
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "topY": 3.4
+    },
+    "mezz_astrolabe": {
+      "type": "decor",
+      "role": "scultaAstrolabe",
+      "source": "Sculta room-astrolabe.sculta"
+    },
+    "desk_astrolabe": {
+      "type": "decor",
+      "role": "scultaAstrolabe",
+      "source": "Sculta room-astrolabe.sculta"
+    },
+    "mezz_vine": {
+      "type": "plant",
+      "role": "trailingPothos"
+    },
+    "mezz_cushion": {
+      "type": "chair",
+      "kind": "floorCushion",
+      "seatHeight": 0.16,
+      "seatSurfaceY": 2.71,
+      "seatHeightWorld": 2.71,
+      "facing": [
+        0,
+        1
+      ]
+    },
+    "mezz_lowtable": {
+      "type": "table",
+      "topY": 2.83,
+      "size": [
+        0.52,
+        0.28,
+        0.52
+      ]
+    },
+    "terrace_table": {
+      "type": "table",
+      "topY": 0.68,
+      "diameter": 0.72
+    },
+    "tea_set": {
+      "type": "tea",
+      "trayTopY": 0.692,
+      "steamPos": [
+        6.2,
+        0.84,
+        2.15
+      ]
+    },
+    "teapot": {
+      "type": "tea",
+      "kind": "teapot",
+      "lidTopY": 0.82,
+      "steamPos": [
+        6.2,
+        0.84,
+        2.15
+      ]
+    },
+    "tea_cup_1": {
+      "type": "tea",
+      "kind": "teacup"
+    },
+    "tea_cup_2": {
+      "type": "tea",
+      "kind": "teacup"
+    },
+    "terrace_chair_1": {
+      "type": "chair",
+      "seatHeight": 0.43,
+      "facing": [
+        0,
+        1
+      ],
+      "facingDir": [
+        0,
+        0,
+        1
+      ],
+      "seatSurface": [
+        6.2,
+        0.43,
+        1.05
+      ]
+    },
+    "terrace_chair_2": {
+      "type": "chair",
+      "seatHeight": 0.43,
+      "facing": [
+        0,
+        -1
+      ],
+      "facingDir": [
+        0,
+        0,
+        -1
+      ],
+      "seatSurface": [
+        6.2,
+        0.43,
+        3.25
+      ]
+    },
+    "pouf_1": {
+      "type": "chair",
+      "kind": "pouf",
+      "seatHeight": 0.31,
+      "radius": 0.28
+    },
+    "pouf_2": {
+      "type": "chair",
+      "kind": "pouf",
+      "seatHeight": 0.31,
+      "radius": 0.28
+    },
+    "water_basin": {
+      "type": "water",
+      "radius": 0.48,
+      "height": 0.55
+    },
+    "water_surface": {
+      "type": "water",
+      "material": "Mat_Water",
+      "radius": 0.44,
+      "surfaceY": 0.53
+    },
+    "wind_chime": {
+      "type": "windchime",
+      "pivot": [
+        4.95,
+        2.25,
+        2.55
+      ]
+    },
+    "wind_chime_swing": {
+      "type": "windchime",
+      "pivot": [
+        4.95,
+        2.25,
+        2.55
+      ],
+      "axis": "bothXZ",
+      "swingAxis1": [
+        1,
+        0,
+        0
+      ],
+      "swingAxis2": [
+        0,
+        0,
+        1
+      ],
+      "swingAmpRad": 0.12
+    },
+    "pendant_lamp_1": {
+      "type": "light",
+      "material": "Mat_PendantGlow",
+      "groups": [
+        "pendant",
+        "cove"
+      ]
+    },
+    "pendant_lamp_2": {
+      "type": "light",
+      "material": "Mat_PendantGlow",
+      "groups": [
+        "pendant",
+        "cove"
+      ]
+    },
+    "wall_sconce_bed_1": {
+      "type": "light",
+      "material": "Mat_SconceGlow",
+      "groups": [
+        "bed",
+        "sconce"
+      ]
+    },
+    "wall_sconce_bed_2": {
+      "type": "light",
+      "material": "Mat_SconceGlow",
+      "groups": [
+        "bed",
+        "sconce"
+      ]
+    },
+    "static_walnut_batch": {
+      "type": "decor",
+      "role": "staticBatch"
+    },
+    "static_brass_batch": {
+      "type": "decor",
+      "role": "staticBatch"
+    },
+    "static_ceramic_batch": {
+      "type": "decor",
+      "role": "staticBatch"
+    },
+    "static_trim_batch": {
+      "type": "decor",
+      "role": "staticBatch"
+    },
+    "static_soft_batch": {
+      "type": "decor",
+      "role": "staticBatch"
+    },
+    "books_static_batch": {
+      "type": "book",
+      "role": "staticBatch"
+    },
+    "static_lightstrip_batch": {
+      "type": "light",
+      "role": "staticBatch"
+    }
+  },
+  "expectedNodePositions": {
+    "mezz_slab": [
+      1.4,
+      2.46,
+      -3.15
+    ],
+    "door_main": [
+      -1,
+      0,
+      3.98
+    ],
+    "door_main_leaf": [
+      -1.45,
+      0,
+      3.96
+    ],
+    "door_terrace": [
+      4.5,
+      0,
+      0.9
+    ],
+    "door_terrace_leaf_1": [
+      4.5,
+      0,
+      0.15
+    ],
+    "door_terrace_leaf_2": [
+      4.5,
+      0,
+      1.65
+    ],
+    "window_curtain_wall": [
+      3.75,
+      0,
+      3.25
+    ],
+    "curtain_sheer_1": [
+      4.410620593726186,
+      0,
+      2.6629402975190026
+    ],
+    "curtain_sheer_2": [
+      3.1629402975190026,
+      0,
+      3.910620593726186
+    ],
+    "ceiling_cove": [
+      -1.4,
+      4.3,
+      -3.5
+    ],
+    "amber_string_lights": [
+      6.6,
+      2.85,
+      2
+    ],
+    "bookshelf_main": [
+      0.9,
+      0,
+      3.8
+    ],
+    "book_01": [
+      -0.225,
+      0.1,
+      3.745
+    ],
+    "book_02": [
+      -0.165,
+      0.1,
+      3.745
+    ],
+    "book_03": [
+      -0.105,
+      0.1,
+      3.745
+    ],
+    "book_04": [
+      -0.225,
+      0.52,
+      3.745
+    ],
+    "book_05": [
+      -0.165,
+      0.52,
+      3.745
+    ],
+    "book_06": [
+      -0.105,
+      0.52,
+      3.745
+    ],
+    "book_07": [
+      -0.225,
+      0.94,
+      3.745
+    ],
+    "book_08": [
+      -0.165,
+      0.94,
+      3.745
+    ],
+    "book_09": [
+      -0.105,
+      0.94,
+      3.745
+    ],
+    "book_10": [
+      -0.225,
+      1.36,
+      3.745
+    ],
+    "book_11": [
+      -0.165,
+      1.36,
+      3.745
+    ],
+    "book_12": [
+      -0.105,
+      1.36,
+      3.745
+    ],
+    "book_13": [
+      1.85,
+      0.1,
+      3.745
+    ],
+    "book_14": [
+      1.915,
+      0.1,
+      3.745
+    ],
+    "book_15": [
+      1.98,
+      0.1,
+      3.745
+    ],
+    "book_16": [
+      1.85,
+      0.52,
+      3.745
+    ],
+    "book_17": [
+      1.915,
+      0.52,
+      3.745
+    ],
+    "book_18": [
+      1.98,
+      0.52,
+      3.745
+    ],
+    "book_19": [
+      1.85,
+      0.94,
+      3.745
+    ],
+    "book_20": [
+      1.915,
+      0.94,
+      3.745
+    ],
+    "book_21": [
+      1.98,
+      0.94,
+      3.745
+    ],
+    "book_22": [
+      1.85,
+      1.36,
+      3.745
+    ],
+    "book_23": [
+      1.915,
+      1.36,
+      3.745
+    ],
+    "book_24": [
+      1.98,
+      1.36,
+      3.745
+    ],
+    "frame_slot_01": [
+      0.42,
+      1.15,
+      3.59
+    ],
+    "art_01": [
+      0.42,
+      1.15,
+      3.585
+    ],
+    "frame_slot_02": [
+      1.38,
+      1.15,
+      3.59
+    ],
+    "art_02": [
+      1.38,
+      1.15,
+      3.585
+    ],
+    "frame_slot_03": [
+      0.42,
+      1.85,
+      3.59
+    ],
+    "art_03": [
+      0.42,
+      1.85,
+      3.585
+    ],
+    "frame_slot_04": [
+      1.38,
+      1.85,
+      3.59
+    ],
+    "art_04": [
+      1.38,
+      1.85,
+      3.585
+    ],
+    "arch_study": [
+      -2.55,
+      0,
+      -3.985
+    ],
+    "arch_garden": [
+      0.7,
+      0,
+      -3.985
+    ],
+    "arch_workshop": [
+      2.85,
+      0,
+      -3.985
+    ],
+    "portal_frame": [
+      0.9,
+      3.05,
+      3.96
+    ],
+    "portal_veil": [
+      0.9,
+      3.05,
+      3.972
+    ],
+    "bed": [
+      -3.38,
+      0,
+      -1.2
+    ],
+    "bed_mattress": [
+      -3.31,
+      0.39,
+      -1.2
+    ],
+    "bed_under_glow": [
+      -3.38,
+      0.118,
+      -1.2
+    ],
+    "bed_pillow_1": [
+      -4.12,
+      0.695,
+      -1.72
+    ],
+    "bed_pillow_2": [
+      -4.12,
+      0.695,
+      -0.68
+    ],
+    "bed_duvet": [
+      -3.1,
+      0.56,
+      -1.2
+    ],
+    "winter_blanket_extra": [
+      -2.42,
+      0.56,
+      -1.2
+    ],
+    "nightstand_n": [
+      -4.2,
+      0,
+      -2.52
+    ],
+    "nightstand_s": [
+      -4.2,
+      0,
+      0.12
+    ],
+    "nightstand_s_drawer": [
+      -4.19,
+      0.34,
+      0.12
+    ],
+    "bedside_lamp_glow": [
+      -4.26,
+      0.56,
+      -2.38
+    ],
+    "bedside_lamp_glow_s": [
+      -4.28,
+      0.56,
+      -0.02
+    ],
+    "summer_fan": [
+      -4.12,
+      0.56,
+      0.22
+    ],
+    "summer_fan_blades": [
+      -4.055,
+      0.74,
+      0.22
+    ],
+    "autumn_leaf_branch": [
+      -4.2,
+      0.56,
+      -2.62
+    ],
+    "wardrobe": [
+      -4.18,
+      0,
+      2.7
+    ],
+    "wardrobe_door_1": [
+      -3.88,
+      0,
+      1.5
+    ],
+    "wardrobe_door_2": [
+      -3.88,
+      0,
+      2.695
+    ],
+    "wardrobe_door_3": [
+      -3.88,
+      0,
+      2.705
+    ],
+    "wardrobe_door_4": [
+      -3.88,
+      0,
+      3.9
+    ],
+    "mirror_floor": [
+      -2.55,
+      0,
+      3.85
+    ],
+    "mirror_surface": [
+      -2.55,
+      0,
+      3.85
+    ],
+    "desk": [
+      4.05,
+      0,
+      -3.05
+    ],
+    "desk_drawer_1": [
+      4.23,
+      0.595,
+      -3.48
+    ],
+    "desk_drawer_2": [
+      4.23,
+      0.595,
+      -2.62
+    ],
+    "paper_sheet": [
+      4,
+      0.745,
+      -3.05
+    ],
+    "desk_lamp": [
+      4.18,
+      0.74,
+      -3.62
+    ],
+    "desk_lamp_glow": [
+      4.12,
+      1,
+      -3.62
+    ],
+    "product_podium": [
+      4.05,
+      0.74,
+      -2.5
+    ],
+    "snow_globe": [
+      4.16,
+      0.74,
+      -3.36
+    ],
+    "wall_shelf_desk": [
+      4.37,
+      1.62,
+      -3.05
+    ],
+    "wall_shelf_crystal": [
+      4.3,
+      1.56,
+      -2.47
+    ],
+    "desk_chair": [
+      3.22,
+      0,
+      -3.05
+    ],
+    "desk_chair_swivel": [
+      3.22,
+      0.43,
+      -3.05
+    ],
+    "fireplace": [
+      1.77,
+      0,
+      -3.62
+    ],
+    "fireplace_embers": [
+      1.77,
+      0.25,
+      -3.58
+    ],
+    "fireplace_flame": [
+      1.77,
+      0.28,
+      -3.57
+    ],
+    "winter_heater": [
+      2.62,
+      0,
+      -3.52
+    ],
+    "heater_glow": [
+      2.62,
+      0.23,
+      -3.432
+    ],
+    "read_chair": [
+      1.85,
+      0,
+      -1.25
+    ],
+    "lamp_floor_read": [
+      2.56,
+      0,
+      -1.72
+    ],
+    "lamp_floor_glow": [
+      2.28,
+      1.47,
+      -1.72
+    ],
+    "table_side_read": [
+      2.62,
+      0,
+      -0.98
+    ],
+    "star_lamp": [
+      2.56,
+      0.52,
+      -1.02
+    ],
+    "star_lamp_glow": [
+      2.56,
+      0.665,
+      -1.02
+    ],
+    "water_cup_home": [
+      2.7,
+      0.52,
+      -0.9
+    ],
+    "spring_vase_flowers": [
+      2.5,
+      0.52,
+      -1.08
+    ],
+    "rug_main": [
+      2.15,
+      0.008,
+      1.05
+    ],
+    "brand_pedestal": [
+      3.25,
+      0,
+      0.25
+    ],
+    "brand_crystal": [
+      3.25,
+      0.82,
+      0.25
+    ],
+    "plant_01": [
+      4.12,
+      0,
+      -1.35
+    ],
+    "plant_02": [
+      -0.82,
+      0,
+      1.05
+    ],
+    "projector": [
+      0.1,
+      2.26,
+      -1.2
+    ],
+    "projector_head": [
+      0.1,
+      2.22,
+      -1.2
+    ],
+    "projector_lens": [
+      0.02842729538679123,
+      2.212167501449585,
+      -1.2000000476837158
+    ],
+    "projector_screen": [
+      -4.46,
+      1.72,
+      -1.2
+    ],
+    "projector_beam": [
+      0.013516314327716827,
+      2.210535764694214,
+      -1.2000000476837158
+    ],
+    "mezz_bookshelf": [
+      2.3,
+      2.55,
+      -3.86
+    ],
+    "mezz_astrolabe": [
+      2.62,
+      3.4,
+      -3.83
+    ],
+    "desk_astrolabe": [
+      4.28,
+      0.74,
+      -2.92
+    ],
+    "mezz_cushion": [
+      0.8,
+      2.55,
+      -3.58
+    ],
+    "mezz_lowtable": [
+      0.8,
+      2.55,
+      -2.82
+    ],
+    "terrace_table": [
+      6.2,
+      0,
+      2.15
+    ],
+    "tea_set": [
+      6.2,
+      0.68,
+      2.15
+    ],
+    "teapot": [
+      6.2,
+      0.692,
+      2.15
+    ],
+    "tea_cup_1": [
+      6.05,
+      0.692,
+      2.05
+    ],
+    "tea_cup_2": [
+      6.37,
+      0.692,
+      2.27
+    ],
+    "terrace_chair_1": [
+      6.2,
+      0,
+      1.05
+    ],
+    "terrace_chair_2": [
+      6.2,
+      0,
+      3.25
+    ],
+    "pouf_1": [
+      5.45,
+      0,
+      3.55
+    ],
+    "pouf_2": [
+      7.45,
+      0,
+      3.45
+    ],
+    "water_basin": [
+      7.75,
+      0,
+      0.05
+    ],
+    "water_surface": [
+      7.75,
+      0.53,
+      0.05
+    ],
+    "wind_chime": [
+      4.95,
+      2.25,
+      2.55
+    ],
+    "wind_chime_swing": [
+      4.95,
+      2.25,
+      2.55
+    ],
+    "pendant_lamp_1": [
+      2.9,
+      2.85,
+      -0.55
+    ],
+    "pendant_lamp_2": [
+      3.3,
+      3.05,
+      -0.85
+    ],
+    "wall_sconce_bed_1": [
+      -4.44,
+      1.55,
+      -2.25
+    ],
+    "wall_sconce_bed_2": [
+      -4.44,
+      1.55,
+      -0.15
+    ]
+  },
+  "measuredNodePositions": {
+    "floor_main": [
+      0,
+      0,
+      0
+    ],
+    "wall_north": [
+      0,
+      0,
+      -4.06
+    ],
+    "wall_west": [
+      -4.56,
+      0,
+      0
+    ],
+    "wall_south_cut": [
+      0,
+      0,
+      4.06
+    ],
+    "mezz_slab": [
+      1.4,
+      2.46,
+      -3.15
+    ],
+    "mezz_cove_glow": [
+      1.4,
+      2.365,
+      -2.33
+    ],
+    "mezz_rail_s": [
+      1.825,
+      2.55,
+      -2.3
+    ],
+    "stair_zone": [
+      0.025,
+      0,
+      -0.34
+    ],
+    "stair_glow": [
+      0.025,
+      0.13,
+      1.48
+    ],
+    "door_main": [
+      -1,
+      0,
+      3.98
+    ],
+    "door_main_leaf": [
+      -1.45,
+      0,
+      3.96
+    ],
+    "door_terrace": [
+      4.5,
+      0,
+      0.9
+    ],
+    "door_terrace_leaf_1": [
+      4.5,
+      0,
+      0.15
+    ],
+    "door_terrace_leaf_2": [
+      4.5,
+      0,
+      1.65
+    ],
+    "east_fixed_glass": [
+      4.56,
+      0,
+      0
+    ],
+    "window_curtain_wall": [
+      3.75,
+      0,
+      3.25
+    ],
+    "curtain_sheer_1": [
+      4.41062,
+      0,
+      2.66294
+    ],
+    "curtain_sheer_2": [
+      3.16294,
+      0,
+      3.91062
+    ],
+    "ceiling_cove": [
+      -1.4,
+      4.3,
+      -3.5
+    ],
+    "terrace_floor": [
+      6.5,
+      0,
+      2
+    ],
+    "terrace_garden_border": [
+      7,
+      0,
+      4.2
+    ],
+    "terrace_railing": [
+      8.5,
+      0,
+      2
+    ],
+    "terrace_canopy": [
+      6.8,
+      3.2,
+      2
+    ],
+    "amber_string_lights": [
+      6.6,
+      2.85,
+      2
+    ],
+    "bookshelf_main": [
+      0.9,
+      0,
+      3.8
+    ],
+    "book_01": [
+      -0.225,
+      0.1,
+      3.745
+    ],
+    "book_02": [
+      -0.165,
+      0.1,
+      3.745
+    ],
+    "book_03": [
+      -0.105,
+      0.1,
+      3.745
+    ],
+    "book_04": [
+      -0.225,
+      0.52,
+      3.745
+    ],
+    "book_05": [
+      -0.165,
+      0.52,
+      3.745
+    ],
+    "book_06": [
+      -0.105,
+      0.52,
+      3.745
+    ],
+    "book_07": [
+      -0.225,
+      0.94,
+      3.745
+    ],
+    "book_08": [
+      -0.165,
+      0.94,
+      3.745
+    ],
+    "book_09": [
+      -0.105,
+      0.94,
+      3.745
+    ],
+    "book_10": [
+      -0.225,
+      1.36,
+      3.745
+    ],
+    "book_11": [
+      -0.165,
+      1.36,
+      3.745
+    ],
+    "book_12": [
+      -0.105,
+      1.36,
+      3.745
+    ],
+    "book_13": [
+      1.85,
+      0.1,
+      3.745
+    ],
+    "book_14": [
+      1.915,
+      0.1,
+      3.745
+    ],
+    "book_15": [
+      1.98,
+      0.1,
+      3.745
+    ],
+    "book_16": [
+      1.85,
+      0.52,
+      3.745
+    ],
+    "book_17": [
+      1.915,
+      0.52,
+      3.745
+    ],
+    "book_18": [
+      1.98,
+      0.52,
+      3.745
+    ],
+    "book_19": [
+      1.85,
+      0.94,
+      3.745
+    ],
+    "book_20": [
+      1.915,
+      0.94,
+      3.745
+    ],
+    "book_21": [
+      1.98,
+      0.94,
+      3.745
+    ],
+    "book_22": [
+      1.85,
+      1.36,
+      3.745
+    ],
+    "book_23": [
+      1.915,
+      1.36,
+      3.745
+    ],
+    "book_24": [
+      1.98,
+      1.36,
+      3.745
+    ],
+    "frame_slot_01": [
+      0.42,
+      1.15,
+      3.59
+    ],
+    "art_01": [
+      0.42,
+      1.15,
+      3.585
+    ],
+    "frame_slot_02": [
+      1.38,
+      1.15,
+      3.59
+    ],
+    "art_02": [
+      1.38,
+      1.15,
+      3.585
+    ],
+    "frame_slot_03": [
+      0.42,
+      1.85,
+      3.59
+    ],
+    "art_03": [
+      0.42,
+      1.85,
+      3.585
+    ],
+    "frame_slot_04": [
+      1.38,
+      1.85,
+      3.59
+    ],
+    "art_04": [
+      1.38,
+      1.85,
+      3.585
+    ],
+    "arch_study": [
+      -2.55,
+      0,
+      -3.985
+    ],
+    "arch_garden": [
+      0.7,
+      0,
+      -3.985
+    ],
+    "arch_workshop": [
+      2.85,
+      0,
+      -3.985
+    ],
+    "portal_frame": [
+      0.9,
+      3.05,
+      3.96
+    ],
+    "portal_veil": [
+      0.9,
+      3.05,
+      3.972
+    ],
+    "bed": [
+      -3.38,
+      0,
+      -1.2
+    ],
+    "bed_mattress": [
+      -3.31,
+      0.39,
+      -1.2
+    ],
+    "bed_under_glow": [
+      -3.38,
+      0.118,
+      -1.2
+    ],
+    "bed_pillow_1": [
+      -4.12,
+      0.695,
+      -1.72
+    ],
+    "bed_pillow_2": [
+      -4.12,
+      0.695,
+      -0.68
+    ],
+    "bed_duvet": [
+      -3.1,
+      0.56,
+      -1.2
+    ],
+    "winter_blanket_extra": [
+      -2.42,
+      0.56,
+      -1.2
+    ],
+    "nightstand_n": [
+      -4.2,
+      0,
+      -2.52
+    ],
+    "nightstand_s": [
+      -4.2,
+      0,
+      0.12
+    ],
+    "nightstand_s_drawer": [
+      -4.19,
+      0.34,
+      0.12
+    ],
+    "bedside_lamp_glow": [
+      -4.26,
+      0.56,
+      -2.38
+    ],
+    "bedside_lamp_glow_s": [
+      -4.28,
+      0.56,
+      -0.02
+    ],
+    "summer_fan": [
+      -4.12,
+      0.56,
+      0.22
+    ],
+    "summer_fan_blades": [
+      -4.055,
+      0.74,
+      0.22
+    ],
+    "autumn_leaf_branch": [
+      -4.2,
+      0.56,
+      -2.62
+    ],
+    "wardrobe": [
+      -4.18,
+      0,
+      2.7
+    ],
+    "wardrobe_inner_glow": [
+      -4.16,
+      1.62,
+      2.7
+    ],
+    "wardrobe_clothes": [
+      -4.16,
+      0,
+      2.7
+    ],
+    "wardrobe_door_1": [
+      -3.88,
+      0,
+      1.5
+    ],
+    "wardrobe_door_2": [
+      -3.88,
+      0,
+      2.695
+    ],
+    "wardrobe_door_3": [
+      -3.88,
+      0,
+      2.705
+    ],
+    "wardrobe_door_4": [
+      -3.88,
+      0,
+      3.9
+    ],
+    "mirror_floor": [
+      -2.55,
+      0,
+      3.85
+    ],
+    "mirror_surface": [
+      -2.55,
+      0,
+      3.85
+    ],
+    "desk": [
+      4.05,
+      0,
+      -3.05
+    ],
+    "desk_drawer_1": [
+      4.23,
+      0.595,
+      -3.48
+    ],
+    "desk_drawer_2": [
+      4.23,
+      0.595,
+      -2.62
+    ],
+    "paper_sheet": [
+      4,
+      0.745,
+      -3.05
+    ],
+    "desk_lamp": [
+      4.18,
+      0.74,
+      -3.62
+    ],
+    "desk_lamp_glow": [
+      4.12,
+      1,
+      -3.62
+    ],
+    "product_podium": [
+      4.05,
+      0.74,
+      -2.5
+    ],
+    "snow_globe": [
+      4.16,
+      0.74,
+      -3.36
+    ],
+    "wall_shelf_desk": [
+      4.37,
+      1.62,
+      -3.05
+    ],
+    "wall_shelf_crystal": [
+      4.3,
+      1.56,
+      -2.47
+    ],
+    "desk_chair": [
+      3.22,
+      0,
+      -3.05
+    ],
+    "desk_chair_swivel": [
+      3.22,
+      0.43,
+      -3.05
+    ],
+    "fireplace": [
+      1.77,
+      0,
+      -3.62
+    ],
+    "fireplace_embers": [
+      1.77,
+      0.25,
+      -3.58
+    ],
+    "fireplace_flame": [
+      1.77,
+      0.28,
+      -3.57
+    ],
+    "winter_heater": [
+      2.62,
+      0,
+      -3.52
+    ],
+    "heater_glow": [
+      2.62,
+      0.23,
+      -3.432
+    ],
+    "read_chair": [
+      1.85,
+      0,
+      -1.25
+    ],
+    "lamp_floor_read": [
+      2.56,
+      0,
+      -1.72
+    ],
+    "lamp_floor_glow": [
+      2.28,
+      1.47,
+      -1.72
+    ],
+    "table_side_read": [
+      2.62,
+      0,
+      -0.98
+    ],
+    "star_lamp": [
+      2.56,
+      0.52,
+      -1.02
+    ],
+    "star_lamp_glow": [
+      2.56,
+      0.665,
+      -1.02
+    ],
+    "water_cup_home": [
+      2.7,
+      0.52,
+      -0.9
+    ],
+    "spring_vase_flowers": [
+      2.5,
+      0.52,
+      -1.08
+    ],
+    "rug_main": [
+      2.15,
+      0.008,
+      1.05
+    ],
+    "brand_pedestal": [
+      3.25,
+      0,
+      0.25
+    ],
+    "brand_crystal": [
+      3.25,
+      0.82,
+      0.25
+    ],
+    "plant_01": [
+      4.12,
+      0,
+      -1.35
+    ],
+    "plant_02": [
+      -0.82,
+      0,
+      1.05
+    ],
+    "projector": [
+      0.1,
+      2.26,
+      -1.2
+    ],
+    "projector_head": [
+      0.1,
+      2.22,
+      -1.2
+    ],
+    "projector_lens": [
+      0.02843,
+      2.21217,
+      -1.2
+    ],
+    "projector_screen": [
+      -4.46,
+      1.72,
+      -1.2
+    ],
+    "projector_beam": [
+      0.01352,
+      2.21054,
+      -1.2
+    ],
+    "mezz_bookshelf": [
+      2.3,
+      2.55,
+      -3.86
+    ],
+    "mezz_astrolabe": [
+      2.62,
+      3.4,
+      -3.83
+    ],
+    "desk_astrolabe": [
+      4.28,
+      0.74,
+      -2.92
+    ],
+    "mezz_vine": [
+      1.88,
+      3.4,
+      -3.85
+    ],
+    "mezz_cushion": [
+      0.8,
+      2.55,
+      -3.58
+    ],
+    "mezz_lowtable": [
+      0.8,
+      2.55,
+      -2.82
+    ],
+    "terrace_table": [
+      6.2,
+      0,
+      2.15
+    ],
+    "tea_set": [
+      6.2,
+      0.68,
+      2.15
+    ],
+    "teapot": [
+      6.2,
+      0.692,
+      2.15
+    ],
+    "tea_cup_1": [
+      6.05,
+      0.692,
+      2.05
+    ],
+    "tea_cup_2": [
+      6.37,
+      0.692,
+      2.27
+    ],
+    "terrace_chair_1": [
+      6.2,
+      0,
+      1.05
+    ],
+    "terrace_chair_2": [
+      6.2,
+      0,
+      3.25
+    ],
+    "pouf_1": [
+      5.45,
+      0,
+      3.55
+    ],
+    "pouf_2": [
+      7.45,
+      0,
+      3.45
+    ],
+    "water_basin": [
+      7.75,
+      0,
+      0.05
+    ],
+    "water_surface": [
+      7.75,
+      0.53,
+      0.05
+    ],
+    "wind_chime": [
+      4.95,
+      2.25,
+      2.55
+    ],
+    "wind_chime_swing": [
+      4.95,
+      2.25,
+      2.55
+    ],
+    "pendant_lamp_1": [
+      2.9,
+      2.85,
+      -0.55
+    ],
+    "pendant_lamp_2": [
+      3.3,
+      3.05,
+      -0.85
+    ],
+    "wall_sconce_bed_1": [
+      -4.44,
+      1.55,
+      -2.25
+    ],
+    "wall_sconce_bed_2": [
+      -4.44,
+      1.55,
+      -0.15
+    ],
+    "static_walnut_batch": [
+      0,
+      0,
+      0
+    ],
+    "static_brass_batch": [
+      0,
+      0,
+      0
+    ],
+    "static_ceramic_batch": [
+      0,
+      0,
+      0
+    ],
+    "static_trim_batch": [
+      0,
+      0,
+      0
+    ],
+    "static_soft_batch": [
+      0,
+      0,
+      0
+    ],
+    "books_static_batch": [
+      0,
+      0,
+      0
+    ],
+    "static_lightstrip_batch": [
+      0,
+      0,
+      0
+    ]
+  },
+  "extraObstacles": [
+    {
+      "node": "plant_01",
+      "min": [
+        3.84,
+        0,
+        -1.64
+      ],
+      "max": [
+        4.4,
+        1.4,
+        -1.06
+      ]
+    },
+    {
+      "node": "plant_02",
+      "min": [
+        -1.06,
+        0,
+        0.81
+      ],
+      "max": [
+        -0.58,
+        1,
+        1.29
+      ]
+    },
+    {
+      "node": "brand_pedestal",
+      "min": [
+        3.01,
+        0,
+        0.01
+      ],
+      "max": [
+        3.49,
+        0.85,
+        0.49
+      ]
+    },
+    {
+      "node": "winter_heater",
+      "min": [
+        2.46,
+        0,
+        -3.62
+      ],
+      "max": [
+        2.78,
+        0.43,
+        -3.42
+      ],
+      "seasonal": "winter"
+    },
+    {
+      "node": "pouf_1",
+      "min": [
+        5.17,
+        0,
+        3.27
+      ],
+      "max": [
+        5.73,
+        0.32,
+        3.83
+      ]
+    },
+    {
+      "node": "pouf_2",
+      "min": [
+        7.17,
+        0,
+        3.17
+      ],
+      "max": [
+        7.73,
+        0.32,
+        3.73
+      ]
+    }
+  ],
+  "nonBlockingProps": [
+    "rug_main",
+    "curtain_sheer_1",
+    "curtain_sheer_2",
+    "window_curtain_wall",
+    "arch_study",
+    "arch_garden",
+    "arch_workshop",
+    "portal_frame",
+    "portal_veil",
+    "projector",
+    "projector_screen",
+    "projector_beam",
+    "wind_chime",
+    "wind_chime_swing",
+    "pendant_lamp_1",
+    "pendant_lamp_2",
+    "amber_string_lights",
+    "wall_sconce_bed_1",
+    "wall_sconce_bed_2",
+    "art_01",
+    "art_02",
+    "art_03",
+    "art_04",
+    "frame_slot_01",
+    "frame_slot_02",
+    "frame_slot_03",
+    "frame_slot_04"
+  ],
+  "furnitureAABBs": {
+    "bed": {
+      "min": [
+        -4.495,
+        0.12,
+        -2.21
+      ],
+      "max": [
+        -2.28,
+        1.12,
+        -0.19
+      ]
+    },
+    "nightstand_n": {
+      "min": [
+        -4.43,
+        0,
+        -2.743
+      ],
+      "max": [
+        -3.97,
+        0.56,
+        -2.297
+      ]
+    },
+    "nightstand_s": {
+      "min": [
+        -4.43,
+        0,
+        -0.103
+      ],
+      "max": [
+        -3.97,
+        0.56,
+        0.343
+      ]
+    },
+    "wardrobe": {
+      "min": [
+        -4.48,
+        0,
+        1.5
+      ],
+      "max": [
+        -3.88,
+        2.4,
+        3.9
+      ]
+    },
+    "mirror_floor": {
+      "min": [
+        -2.908,
+        -0.004,
+        3.815
+      ],
+      "max": [
+        -2.192,
+        1.765,
+        4.045
+      ]
+    },
+    "desk": {
+      "min": [
+        3.664,
+        0,
+        -3.843
+      ],
+      "max": [
+        4.455,
+        0.74,
+        -2.263
+      ]
+    },
+    "desk_chair": {
+      "min": [
+        3.003,
+        0,
+        -3.3
+      ],
+      "max": [
+        3.482,
+        0.38,
+        -2.8
+      ]
+    },
+    "fireplace": {
+      "min": [
+        1.33,
+        0,
+        -3.82
+      ],
+      "max": [
+        2.21,
+        0.95,
+        -3.406
+      ]
+    },
+    "read_chair": {
+      "min": [
+        1.475,
+        0.1,
+        -1.62
+      ],
+      "max": [
+        2.225,
+        0.852,
+        -0.88
+      ]
+    },
+    "lamp_floor_read": {
+      "min": [
+        2.16,
+        0,
+        -1.87
+      ],
+      "max": [
+        2.71,
+        1.577,
+        -1.57
+      ]
+    },
+    "table_side_read": {
+      "min": [
+        2.4,
+        0,
+        -1.2
+      ],
+      "max": [
+        2.84,
+        0.52,
+        -0.76
+      ]
+    },
+    "bookshelf_main": {
+      "min": [
+        -0.3,
+        0,
+        3.57
+      ],
+      "max": [
+        2.1,
+        2.205,
+        3.99
+      ]
+    },
+    "brand_pedestal": {
+      "min": [
+        3.02,
+        0,
+        0.02
+      ],
+      "max": [
+        3.48,
+        0.82,
+        0.48
+      ]
+    },
+    "plant_01": {
+      "min": [
+        3.595,
+        0,
+        -1.797
+      ],
+      "max": [
+        4.619,
+        1.35,
+        -0.805
+      ]
+    },
+    "plant_02": {
+      "min": [
+        -1.303,
+        0,
+        0.684
+      ],
+      "max": [
+        -0.372,
+        1.023,
+        1.465
+      ]
+    },
+    "winter_heater": {
+      "min": [
+        2.46,
+        0,
+        -3.605
+      ],
+      "max": [
+        2.78,
+        0.42,
+        -3.435
+      ]
+    },
+    "terrace_table": {
+      "min": [
+        5.84,
+        -0.001,
+        1.79
+      ],
+      "max": [
+        6.56,
+        0.68,
+        2.51
+      ]
+    },
+    "terrace_chair_1": {
+      "min": [
+        5.92,
+        0,
+        0.75
+      ],
+      "max": [
+        6.48,
+        0.795,
+        1.33
+      ]
+    },
+    "terrace_chair_2": {
+      "min": [
+        5.92,
+        0,
+        2.97
+      ],
+      "max": [
+        6.48,
+        0.795,
+        3.55
+      ]
+    },
+    "pouf_1": {
+      "min": [
+        5.15,
+        0,
+        3.25
+      ],
+      "max": [
+        5.75,
+        0.305,
+        3.85
+      ]
+    },
+    "pouf_2": {
+      "min": [
+        7.15,
+        0,
+        3.15
+      ],
+      "max": [
+        7.75,
+        0.305,
+        3.75
+      ]
+    },
+    "water_basin": {
+      "min": [
+        7.27,
+        0,
+        -0.43
+      ],
+      "max": [
+        8.23,
+        0.604,
+        0.53
+      ]
+    },
+    "mezz_bookshelf": {
+      "min": [
+        1.575,
+        2.55,
+        -4
+      ],
+      "max": [
+        3.025,
+        3.4,
+        -3.72
+      ]
+    },
+    "mezz_lowtable": {
+      "min": [
+        0.54,
+        2.549,
+        -3.08
+      ],
+      "max": [
+        1.06,
+        2.83,
+        -2.56
+      ]
+    }
+  },
+  "nodes": {
+    "floor_main": true,
+    "wall_north": true,
+    "wall_west": true,
+    "wall_south_cut": true,
+    "mezz_slab": true,
+    "mezz_cove_glow": true,
+    "mezz_rail_s": true,
+    "stair_zone": true,
+    "stair_glow": true,
+    "door_main": true,
+    "door_main_leaf": true,
+    "door_terrace": true,
+    "door_terrace_leaf_1": true,
+    "door_terrace_leaf_2": true,
+    "east_fixed_glass": true,
+    "window_curtain_wall": true,
+    "curtain_sheer_1": true,
+    "curtain_sheer_2": true,
+    "ceiling_cove": true,
+    "terrace_floor": true,
+    "terrace_garden_border": true,
+    "terrace_railing": true,
+    "terrace_canopy": true,
+    "amber_string_lights": true,
+    "bookshelf_main": true,
+    "book_01": true,
+    "book_02": true,
+    "book_03": true,
+    "book_04": true,
+    "book_05": true,
+    "book_06": true,
+    "book_07": true,
+    "book_08": true,
+    "book_09": true,
+    "book_10": true,
+    "book_11": true,
+    "book_12": true,
+    "book_13": true,
+    "book_14": true,
+    "book_15": true,
+    "book_16": true,
+    "book_17": true,
+    "book_18": true,
+    "book_19": true,
+    "book_20": true,
+    "book_21": true,
+    "book_22": true,
+    "book_23": true,
+    "book_24": true,
+    "frame_slot_01": true,
+    "art_01": true,
+    "frame_slot_02": true,
+    "art_02": true,
+    "frame_slot_03": true,
+    "art_03": true,
+    "frame_slot_04": true,
+    "art_04": true,
+    "arch_study": true,
+    "arch_garden": true,
+    "arch_workshop": true,
+    "portal_frame": true,
+    "portal_veil": true,
+    "bed": true,
+    "bed_mattress": true,
+    "bed_under_glow": true,
+    "bed_pillow_1": true,
+    "bed_pillow_2": true,
+    "bed_duvet": true,
+    "winter_blanket_extra": true,
+    "nightstand_n": true,
+    "nightstand_s": true,
+    "nightstand_s_drawer": true,
+    "bedside_lamp_glow": true,
+    "bedside_lamp_glow_s": true,
+    "summer_fan": true,
+    "summer_fan_blades": true,
+    "autumn_leaf_branch": true,
+    "wardrobe": true,
+    "wardrobe_inner_glow": true,
+    "wardrobe_clothes": true,
+    "wardrobe_door_1": true,
+    "wardrobe_door_2": true,
+    "wardrobe_door_3": true,
+    "wardrobe_door_4": true,
+    "mirror_floor": true,
+    "mirror_surface": true,
+    "desk": true,
+    "desk_drawer_1": true,
+    "desk_drawer_2": true,
+    "paper_sheet": true,
+    "desk_lamp": true,
+    "desk_lamp_glow": true,
+    "product_podium": true,
+    "snow_globe": true,
+    "wall_shelf_desk": true,
+    "wall_shelf_crystal": true,
+    "desk_chair": true,
+    "desk_chair_swivel": true,
+    "fireplace": true,
+    "fireplace_embers": true,
+    "fireplace_flame": true,
+    "winter_heater": true,
+    "heater_glow": true,
+    "read_chair": true,
+    "lamp_floor_read": true,
+    "lamp_floor_glow": true,
+    "table_side_read": true,
+    "star_lamp": true,
+    "star_lamp_glow": true,
+    "water_cup_home": true,
+    "spring_vase_flowers": true,
+    "rug_main": true,
+    "brand_pedestal": true,
+    "brand_crystal": true,
+    "plant_01": true,
+    "plant_02": true,
+    "projector": true,
+    "projector_head": true,
+    "projector_lens": true,
+    "projector_screen": true,
+    "projector_beam": true,
+    "mezz_bookshelf": true,
+    "mezz_astrolabe": true,
+    "desk_astrolabe": true,
+    "mezz_vine": true,
+    "mezz_cushion": true,
+    "mezz_lowtable": true,
+    "terrace_table": true,
+    "tea_set": true,
+    "teapot": true,
+    "tea_cup_1": true,
+    "tea_cup_2": true,
+    "terrace_chair_1": true,
+    "terrace_chair_2": true,
+    "pouf_1": true,
+    "pouf_2": true,
+    "water_basin": true,
+    "water_surface": true,
+    "wind_chime": true,
+    "wind_chime_swing": true,
+    "pendant_lamp_1": true,
+    "pendant_lamp_2": true,
+    "wall_sconce_bed_1": true,
+    "wall_sconce_bed_2": true,
+    "static_walnut_batch": true,
+    "static_brass_batch": true,
+    "static_ceramic_batch": true,
+    "static_trim_batch": true,
+    "static_soft_batch": true,
+    "books_static_batch": true,
+    "static_lightstrip_batch": true
+  },
+  "materialNames": [
+    "Mat_AmberGlow",
+    "Mat_ArchGlow",
+    "Mat_ArtPlaceholder",
+    "Mat_BedsideGlow",
+    "Mat_BlossomPink",
+    "Mat_BookNavy",
+    "Mat_BookOchre",
+    "Mat_BookSage",
+    "Mat_BookWine",
+    "Mat_Brass",
+    "Mat_CharcoalSteel",
+    "Mat_CreamLacquer",
+    "Mat_Crystal",
+    "Mat_CurtainSheer",
+    "Mat_DeskLampGlow",
+    "Mat_DuvetLinen",
+    "Mat_Embers",
+    "Mat_FabricRose",
+    "Mat_FanMint",
+    "Mat_Flame",
+    "Mat_FloorLampGlow",
+    "Mat_FloorWood",
+    "Mat_Glass",
+    "Mat_HeaterGlow",
+    "Mat_KnitOat",
+    "Mat_LeafGreen",
+    "Mat_LightStrip",
+    "Mat_LinenCream",
+    "Mat_MapleAmber",
+    "Mat_Marble",
+    "Mat_Mirror",
+    "Mat_PendantGlow",
+    "Mat_PorcelainCup",
+    "Mat_PortalVeil",
+    "Mat_ProjectorBeam",
+    "Mat_RattanWeave",
+    "Mat_RugCream",
+    "Mat_RugLilac",
+    "Mat_SconceGlow",
+    "Mat_SlateGreen",
+    "Mat_StarLampGlow",
+    "Mat_StarScreen",
+    "Mat_TerraceStone",
+    "Mat_Terracotta",
+    "Mat_VelvetLilac",
+    "Mat_Wall",
+    "Mat_Walnut",
+    "Mat_Water"
+  ],
+  "textureCountEmbedded": 15,
+  "artGallery": {
+    "basePath": "/world/textures/art/",
+    "ledger": "/world/textures/art/art-ledger.json",
+    "files": [
+      "art-01.jpg",
+      "art-02.jpg",
+      "art-03.jpg",
+      "art-04.jpg",
+      "art-05.jpg",
+      "art-06.jpg",
+      "art-07.jpg",
+      "art-08.jpg"
+    ],
+    "mappedSlots": {
+      "art_01": 1,
+      "art_02": 2,
+      "art_03": 3,
+      "art_04": 4
+    },
+    "unlockPool": [
+      "art-05.jpg",
+      "art-06.jpg",
+      "art-07.jpg",
+      "art-08.jpg"
+    ]
+  },
+  "cc0Credits": [
+    {
+      "asset": "american_walnut_veneer / knitted_fleece / beige_wall_001",
+      "source": "Poly Haven CC0 1.0"
+    },
+    {
+      "asset": "brass_vase_03 / antique_ceramic_vase_01",
+      "authors": "Poly Haven contributors (CC0 1.0), see docs/world-lab/cc0-ledger.json"
+    }
+  ],
+  "scultaParts": [
+    {
+      "file": "world-src/sculta/room-crystals.sculta",
+      "usedIn": [
+        "brand_crystal",
+        "wall_shelf_crystal"
+      ]
+    },
+    {
+      "file": "world-src/sculta/room-astrolabe.sculta",
+      "usedIn": [
+        "mezz_astrolabe",
+        "desk_astrolabe"
+      ]
+    },
+    {
+      "file": "world-src/sculta/room-portal-crest.sculta",
+      "usedIn": [
+        "inspiration geometry verified via Sculta; final portal crest integrated in Blender"
+      ]
+    }
+  ]
+}

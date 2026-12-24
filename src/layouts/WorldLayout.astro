@@ -1,0 +1,81 @@
+---
+import '../styles/index.css';
+import '../styles/world.css';
+import sansUrl from '../assets/fonts/noto-sans-sc-var.woff2?url';
+import accentUrl from '../assets/fonts/noto-serif-sc-accents.woff2?url';
+import { withBase } from '../lib/url';
+
+interface Props {
+  pathname: string;
+  title: string;
+  description: string;
+}
+const { pathname, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://example.com/');
+const origin = new URL(site).origin;
+const canonical = new URL(withBase(pathname), origin).toString();
+const rootUrl = new URL(withBase('/'), origin).toString();
+const enUrl = new URL(withBase('/classic/'), origin).toString();
+const zhUrl = new URL(withBase('/zh/'), origin).toString();
+const ogUrl = new URL(withBase('/og/og-default.jpg'), origin).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'PRISM',
+    alternateName: '拾光棱室',
+    description,
+    url: canonical,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': '3DModel',
+    name: '拾光棱室 · 云海枕星',
+    description: '可交互自由探索的三维个人卧室与云端露台作品集秘境',
+    url: canonical,
+    inLanguage: 'zh-CN',
+  },
+];
+---
+<!doctype html>
+<html lang="zh-CN" data-world="true" data-mood="oat">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#241D3D" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={rootUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/icons/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PRISM" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={accentUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="world-body">
+    <a class="skip-link" href="#main">跳至三维世界</a>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

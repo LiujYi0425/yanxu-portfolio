@@ -1,0 +1,306 @@
+---
+import WorldLayout from '../layouts/WorldLayout.astro';
+import { withBase } from '../lib/url';
+
+interface Props { pathname?: string; }
+const { pathname = '/' } = Astro.props;
+
+const icons: Record<string, string> = {
+  spark: '<path d="M12 2l2.4 6.8L21 12l-6.6 3.2L12 22l-2.4-6.8L3 12l6.6-3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  compass: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/>',
+  sound: '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5c2 2 2 5 0 7M18.5 6c3.3 3.3 3.3 8.7 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  ring: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  book: '<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5v13" stroke="currentColor" stroke-width="1.4"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  chevron: '<path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  key: '<circle cx="8.5" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 12h8m-3 0v3m3-3v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  hand: '<path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V11m0-4a1.5 1.5 0 013 0v6c0 4-2.5 7-6.5 7S5 17 4.5 13.5L4 11a1.5 1.5 0 012.8-.8L8 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 019.5 5 7.5 7.5 0 1019 14.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  sunup: '<path d="M4 18h16M7 18a5 5 0 0110 0M12 3v5m-4-3l4 3 4-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  sun: '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  moonstar: '<path d="M17.5 15A6.5 6.5 0 019 6.5a6.5 6.5 0 108.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 4l.8 2.2L20 7l-2.2.8L17 10l-.8-2.2L14 7l2.2-.8z" fill="currentColor"/>',
+  rain: '<path d="M6 14a4.5 4.5 0 01.6-8.9A5.5 5.5 0 0117 6.5 3.8 3.8 0 0117.5 14H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  blossom: '<circle cx="12" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.8" cy="16.2" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.2" cy="16.2" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+  flame: '<path d="M12 3c2 4 6 6 6 11a6 6 0 01-12 0c0-3 1.8-5 3.5-6.5C10 10 11 9 12 7c.5 2 1 3 2.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  maple: '<path d="M12 3l2 3.5 3-1-1 3.5 3 1.5-3 2 1 2.5-4.5-.5L12 21l-.5-7-4.5.5 1-2.5-3-2 3-1.5-1-3.5 3 1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  snow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  cloudSnow: '<path d="M6 13a4 4 0 01.5-8A5 5 0 0116.5 5 3.5 3.5 0 0117.5 13H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="17" r="1" fill="currentColor"/><circle cx="13" cy="19" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/>',
+  polarSun: '<circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
+  aurora: '<path d="M3 17c2-8 4-8 6 0s4-8 6-8 3 8 6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 11c2-5 4-5 6 0s4-5 6-5 3 5 4 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>',
+  meteor: '<path d="M20 4L10 14M18 10l-6 6M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15l-2 4-2-4-4-2 4-2 2-4 2 4 4 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  arrowUp: '<path d="M12 19V5m-6 6l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowDown: '<path d="M12 5v14m-6-6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowLeft: '<path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowRight: '<path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+
+const sceneButtons = [
+  { id: 'dawn', num: '一', label: '清晨', icon: 'sunup' },
+  { id: 'noon', num: '二', label: '正午', icon: 'sun' },
+  { id: 'night', num: '三', label: '夜晚', icon: 'moon' },
+  { id: 'rain', num: '四', label: '暴雨', icon: 'rain' },
+  { id: 'spring', num: '五', label: '春天', icon: 'blossom' },
+  { id: 'summer', num: '六', label: '夏天', icon: 'flame' },
+  { id: 'autumn', num: '七', label: '秋天', icon: 'maple' },
+  { id: 'winter', num: '八', label: '冬天', icon: 'snow' },
+  { id: 'snow', num: '九', label: '雪天', icon: 'cloudSnow' },
+  { id: 'polar-day', num: '十', label: '极昼', icon: 'polarSun' },
+  { id: 'polar-night', num: '十一', label: '极夜', icon: 'aurora' },
+  { id: 'meteor', num: '十二', label: '流星雨', icon: 'meteor' },
+];
+
+const camPresets = [
+  { id: 'overview', label: '全景卧室' },
+  { id: 'bed', label: '床畔星梦' },
+  { id: 'desk', label: '书桌星台' },
+  { id: 'mezz', label: '半层书廊' },
+  { id: 'terrace', label: '云端露台' },
+];
+
+const actionButtons = [
+  { id: 'walk', label: '走一走' },
+  { id: 'sit', label: '坐下' },
+  { id: 'read', label: '阅读' },
+  { id: 'sleep', label: '睡觉' },
+  { id: 'drink', label: '喝水' },
+  { id: 'click', label: '点击' },
+  { id: 'arrange', label: '摆书' },
+  { id: 'tiptoe', label: '垫脚' },
+  { id: 'write', label: '写字' },
+  { id: 'eat', label: '吃饭' },
+  { id: 'daydream', label: '走神' },
+  { id: 'wish', label: '许愿' },
+];
+---
+<WorldLayout
+  pathname={pathname}
+  title="PRISM · 拾光棱室 — 三维自由探索作品集世界"
+  description="踏入云海之上的三维个人卧室秘境，在固定第三人称机位中自由漫游，切换十二种时间天气与天象，唤醒隐藏在卧室陈设深处的作品、荣誉星章与灵感归档。"
+>
+  <div class="world-shell" data-world-shell data-scene="dawn" data-base={withBase('/')}>
+    <div class="world-stage" data-world-stage></div>
+
+    <p class="world-sr-status" role="status" aria-live="polite" data-world-status>三维世界正在苏醒</p>
+
+    <div class="world-loader" data-world-loader>
+      <div class="world-loader-card">
+        <p class="world-loader-brand fx-text">PRISM</p>
+        <p class="world-loader-title fx-text">拾光棱室 · 正在编织云海光影</p>
+        <div class="world-loader-bar" role="progressbar" aria-label="场景加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-loader-bar>
+          <span data-loader-fill></span>
+        </div>
+        <p class="world-loader-step fx-text" data-loader-step>正在整理卧室陈设与星尘材质</p>
+      </div>
+    </div>
+
+    <header class="world-nav glass-world" aria-label="秘境主导航">
+      <a class="world-brand" href={withBase('/')} aria-label="返回拾光棱室首页">
+        <span class="world-brand-mark fx-text">PRISM</span>
+        <span class="world-brand-dot" aria-hidden="true"></span>
+        <span class="world-brand-zh fx-text">拾光棱室</span>
+      </a>
+      <nav class="world-links" aria-label="作品集章节">
+        <a class="world-nav-link" href={withBase('/zh/work/')}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.book} /><span class="fx-text">作品档案</span></a>
+        <a class="world-nav-link" href={withBase('/zh/archive/')}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.ring} /><span class="fx-text">灵感归档</span></a>
+        <a class="world-nav-link" href={withBase('/zh/about/')}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.spark} /><span class="fx-text">关于创作者</span></a>
+        <a class="world-nav-link" href={withBase('/zh/contact/')}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chat} /><span class="fx-text">合作联系</span></a>
+        <a class="world-nav-link" href={withBase('/zh/classic/')}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.compass} /><span class="fx-text">经典画册</span></a>
+      </nav>
+      <div class="world-tools">
+        <button type="button" class="world-tool-btn" data-sound-toggle aria-pressed="false" aria-label="切换场景与交互声音">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.sound} /><span class="fx-text" data-sound-label>开启声音</span>
+        </button>
+        <button type="button" class="world-tool-btn" data-scope-toggle aria-pressed="false" aria-label="显示全部可交互范围圈">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.ring} /><span class="fx-text">交互范围</span>
+        </button>
+        <button type="button" class="world-tool-btn" data-help-open aria-haspopup="dialog" aria-label="打开漫游玩法指引">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.spark} /><span class="fx-text">玩法指引</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="world-intro glass-world" aria-labelledby="world-title">
+      <p class="world-kicker fx-text">云海枕星 · 自由探索秘境</p>
+      <h1 id="world-title" class="world-title fx-text">PRISM · 拾光棱室</h1>
+      <p class="world-subtitle fx-text" data-scene-subtitle>薄雾吻醒云海，晨光掠过半圆落地窗。</p>
+      <div class="world-scene-chip">
+        <span class="world-chip-dot" aria-hidden="true"></span>
+        <span class="fx-text" data-scene-time>卯时 · 微光</span>
+        <span class="world-chip-sep fx-text" aria-hidden="true">·</span>
+        <span class="fx-text" data-scene-name>清晨</span>
+      </div>
+    </section>
+
+    <aside class="world-scene-panel glass-world" aria-labelledby="scene-panel-title" data-scene-panel>
+      <div class="world-panel-head">
+        <h2 id="scene-panel-title" class="fx-text">十二时序天象</h2>
+        <button type="button" class="world-mini-toggle" data-collapse="scene" aria-expanded="true" aria-label="收起或展开时序面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} />
+        </button>
+      </div>
+      <div class="world-scene-grid" data-scene-grid>
+        {sceneButtons.map((s, i) => (
+          <button
+            type="button"
+            class:list={['world-scene-btn', i === 0 && 'is-active']}
+            data-scene-btn={s.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`切换至${s.label}场景，快捷键${s.num}`}
+          >
+            <span class="world-scene-num fx-text" aria-hidden="true">{s.num}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icon]} />
+            <span class="fx-text world-scene-label">{s.label}</span>
+          </button>
+        ))}
+      </div>
+    </aside>
+
+    <aside class="world-pet-panel glass-world" aria-labelledby="pet-panel-title" data-pet-panel>
+      <div class="world-panel-head">
+        <h2 id="pet-panel-title" class="fx-text">拾星 · 此刻心境</h2>
+        <button type="button" class="world-mini-toggle" data-collapse="pet" aria-expanded="true" aria-label="收起或展开心境面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} />
+        </button>
+      </div>
+      <div class="world-pet-body" data-pet-body>
+        <p class="world-pet-now"><span class="fx-text">正在</span> <strong class="fx-text" data-pet-state>自在呼吸</strong></p>
+        <div class="world-pet-bars" aria-label="角色六维状态">
+          {['精力', '心绪', '饱食', '水分', '灵感', '亲睦'].map((label, i) => (
+            <div class="world-bar-row">
+              <span class="fx-text">{label}</span>
+              <span class="world-bar-track" aria-hidden="true"><i data-pet-bar={String(i)}></i></span>
+            </div>
+          ))}
+        </div>
+        <div class="world-pet-actions">
+          <button type="button" class="world-chip-btn" data-pet-pat><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.hand} /><span class="fx-text">抚摸她</span></button>
+          <button type="button" class="world-chip-btn" data-pet-talk><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chat} /><span class="fx-text">低语</span></button>
+          <button type="button" class="world-chip-btn" data-pet-wish><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.moon} /><span class="fx-text">许愿</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="world-vault-panel glass-world" aria-labelledby="vault-panel-title" data-vault-panel>
+      <div class="world-panel-head">
+        <h2 id="vault-panel-title" class="fx-text">秘境唤醒</h2>
+        <button type="button" class="world-mini-toggle" data-collapse="vault" aria-expanded="true" aria-label="收起或展开秘境唤醒面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} />
+        </button>
+      </div>
+      <div class="world-vault-body" data-vault-body>
+        <p class="world-vault-count fx-text" data-unlock-count>已唤醒 0 / 23</p>
+        <p class="world-vault-sub fx-text" data-unlock-breakdown>作品 0/6 · 星章 0/9 · 归档 0/8</p>
+        <div class="world-vault-actions">
+          <button type="button" class="world-chip-btn" data-keys-toggle aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.key} /><span class="fx-text">秘境钥匙</span>
+          </button>
+          <button type="button" class="world-chip-btn" data-clue-pulse><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.compass} /><span class="fx-text">线索感应</span></button>
+          <button type="button" class="world-chip-btn" data-lock-reset><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.ring} /><span class="fx-text">重置封印</span></button>
+        </div>
+        <div class="world-keys-panel" data-keys-panel hidden>
+          <p class="fx-text world-keys-tip">选择一处感应共鸣，或直接在三维空间里点击对应陈设唤醒隐藏之物。</p>
+          <div class="world-keys-list" data-keys-list></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="world-dock glass-world" aria-label="镜位与人物动作控制">
+      <div class="world-dock-row" data-cam-presets>
+        <span class="world-dock-label fx-text">镜位</span>
+        {camPresets.map((c, i) => (
+          <button type="button" class:list={['world-pill-btn', i === 0 && 'is-active']} data-cam-preset={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="fx-text">{c.label}</span>
+          </button>
+        ))}
+        <span class="world-dock-note fx-text">朝向锁定</span>
+      </div>
+      <div class="world-dock-row" data-action-bar>
+        <span class="world-dock-label fx-text">姿态</span>
+        {actionButtons.map((a) => (
+          <button type="button" class="world-pill-btn world-action-btn" data-action-btn={a.id} aria-label={`让她${a.label}`}>
+            <span class="fx-text">{a.label}</span>
+          </button>
+        ))}
+      </div>
+      <div class="world-dock-row world-dock-foot">
+        <div class="world-dpad" aria-label="方向移动圆盘">
+          <button type="button" data-move-dir="left" aria-label="向画面左侧漫步"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.arrowLeft} /></button>
+          <button type="button" data-move-dir="up" aria-label="向画面深处漫步"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.arrowUp} /></button>
+          <button type="button" data-move-dir="down" aria-label="向画面近处漫步"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.arrowDown} /></button>
+          <button type="button" data-move-dir="right" aria-label="向画面右侧漫步"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.arrowRight} /></button>
+        </div>
+        <p class="world-hint fx-text">点击地面行走 · 方向键或圆盘漫步 · 空格轻互动 · 点击陈设唤醒秘境 · 全程固定视角方向</p>
+      </div>
+    </div>
+
+    <div class="world-bubble glass-world" data-monologue-bubble hidden role="status" aria-live="polite">
+      <p class="fx-text" data-monologue-text></p>
+    </div>
+    <div class="world-hover-tip fx-text" data-hover-tip hidden></div>
+    <div class="world-toast glass-world fx-text" data-world-toast role="status" aria-live="polite" hidden></div>
+
+    <div class="world-transition" data-scene-transition aria-hidden="true" data-style="mist">
+      <div class="world-transition-inner">
+        <p class="world-transition-time fx-text" data-transition-time>卯时 · 微光</p>
+        <p class="world-transition-name fx-text" data-transition-name>清晨</p>
+        <p class="world-transition-desc fx-text" data-transition-desc>薄雾吻醒云海</p>
+      </div>
+    </div>
+
+    <div class="world-modal-backdrop" data-reveal-backdrop hidden>
+      <section class="world-reveal glass-world" role="dialog" aria-modal="true" aria-labelledby="world-reveal-title" data-reveal-dialog>
+        <button type="button" class="world-close-btn" data-reveal-close aria-label="收起档案面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.close} />
+        </button>
+        <div class="world-reveal-badges">
+          <span class="world-badge fx-text" data-reveal-kind>作品档案</span>
+          <span class="world-badge world-badge-soft fx-text" data-reveal-effect>共鸣 · 液态星潮</span>
+        </div>
+        <h2 id="world-reveal-title" class="world-reveal-title fx-text" data-reveal-title>秘境星藏</h2>
+        <div class="world-reveal-media" data-reveal-media></div>
+        <p class="world-reveal-meta fx-text" data-reveal-meta></p>
+        <p class="world-reveal-summary fx-text" data-reveal-summary></p>
+        <p class="world-reveal-bonus fx-text" data-reveal-bonus></p>
+        <p class="world-reveal-note fx-text" data-reveal-note></p>
+        <div class="world-reveal-actions">
+          <a class="world-cta fx-text" data-reveal-link href={withBase('/zh/work/')}>翻阅完整档案</a>
+          <button type="button" class="world-chip-btn" data-reveal-replay><span class="fx-text">重演共鸣特效</span></button>
+          <button type="button" class="world-chip-btn" data-reveal-next><span class="fx-text">下一件线索</span></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="world-modal-backdrop" data-help-backdrop hidden>
+      <section class="world-help glass-world" role="dialog" aria-modal="true" aria-labelledby="world-help-title">
+        <button type="button" class="world-close-btn" data-help-close aria-label="关闭玩法指引">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.close} />
+        </button>
+        <p class="world-kicker fx-text">云海漫游手册</p>
+        <h2 id="world-help-title" class="world-reveal-title fx-text">在拾光棱室里自由探索</h2>
+        <ul class="world-help-list">
+          <li class="fx-text">固定第三人称机位：视角方向始终锁定不可旋转，可切换五个镜位档位拉近观察不同角落。</li>
+          <li class="fx-text">自由行走：点击地面任意可达位置，或用方向键与屏幕圆盘引导她穿过卧室、登上半层书廊、走入云端露台。</li>
+          <li class="fx-text">全空间交互：门窗、衣柜、抽屉、台灯、书脊、挂画、壁炉、水钵、茶具、风铃与室外点缀均可点击，各有专属物理特效与声音。</li>
+          <li class="fx-text">隐藏唤醒：全部作品、荣誉星章与灵感画面初始都处于封印隐藏状态；点击对应陈设或秘境钥匙即可触发唤醒特效。</li>
+          <li class="fx-text">十二时序天象：切换清晨至流星雨的十二种场景，窗外天象、室内灯具、季节电器、毛毯花器与她的心理行为同步改变。</li>
+          <li class="fx-text">触碰回应：点击她的发顶、脸颊、手心、裙摆或衣角会触发不同表情与动作反馈；持续抚摸发顶会有亲近回应。</li>
+          <li class="fx-text">纯粹声景：只有环境场景声与交互音效，没有背景音乐与人声；点击开启声音后即可聆听，也可随时静音。</li>
+          <li class="fx-text">语言约定：除项目名 PRISM 外全站使用中文，所有界面文字均带有光影特效。</li>
+        </ul>
+        <div class="world-help-foot">
+          <button type="button" class="world-cta fx-text" data-help-close-btn>开始自由探索</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="world-cursor-aura" data-cursor-aura aria-hidden="true"></div>
+    <canvas class="world-cursor-canvas" data-cursor-canvas aria-hidden="true"></canvas>
+  </div>
+
+  <script>
+    import { bootWorld } from '../world/boot';
+    bootWorld();
+  </script>
+</WorldLayout>

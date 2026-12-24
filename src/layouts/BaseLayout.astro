@@ -122,7 +122,10 @@ const latinFontCss = `
             var hash = location.hash;
             if (!map[hash]) return;
             var base = d.dataset.base || '/';
-            var zh = /\/zh\/?$/.test(location.pathname);
+            var b = d.dataset.base || '/';
+            var p = location.pathname;
+            if (b !== '/' && p.indexOf(b) === 0) p = '/' + p.slice(b.length);
+            var zh = /^\/zh(\/|$)/.test(p);
             var dest = map[hash];
             location.replace(zh ? base + 'zh' + dest : base + dest.replace(/^\//, ''));
           };

@@ -1,0 +1,1562 @@
+{
+  "source": "Poly Haven official Public API (https://api.polyhaven.com)",
+  "license": "CC0 1.0 (https://polyhaven.com/license)",
+  "userAgentUsed": "PRISM-World-Lab/1.0 (https://liujyi0425.github.io/yanxu-portfolio/; portfolio 3D study)",
+  "generatedAt": "2026-12-24T03:57:56.500Z",
+  "count": 49,
+  "items": [
+    {
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "type": "hdri",
+      "role": "晴朗正午与户外 PBR 反射",
+      "title": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "tags": [
+        "pure skies"
+      ],
+      "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "midday",
+        "partly cloudy",
+        "high contrast",
+        "natural light",
+        "pure skies"
+      ],
+      "sourcePage": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\hdri\\kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "bytes": 5451493,
+      "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "spruit_sunrise",
+      "type": "hdri",
+      "role": "清晨低角度暖阳氛围",
+      "title": "Spruit Sunrise",
+      "authors": {
+        "Greg Zaal": "All"
+      },
+      "tags": [
+        "tree",
+        "sun",
+        "grass",
+        "path",
+        "field",
+        "park",
+        "mist",
+        "power line"
+      ],
+      "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "sunrise-sunset",
+        "clear",
+        "high contrast",
+        "natural light"
+      ],
+      "sourcePage": "https://polyhaven.com/a/spruit_sunrise",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/spruit_sunrise_2k.hdr",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\hdri\\spruit_sunrise_2k.hdr",
+      "bytes": 5934209,
+      "md5": "9d78ba2e8fd230951e7e7dbb50a6b4db",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "kloppenheim_02_puresky",
+      "type": "hdri",
+      "role": "夜晚星空与极光场景环境光",
+      "title": "Kloppenheim 02 (Pure Sky)",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "tags": [
+        "pure skies"
+      ],
+      "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "night",
+        "clear",
+        "high contrast",
+        "natural light",
+        "pure skies"
+      ],
+      "sourcePage": "https://polyhaven.com/a/kloppenheim_02_puresky",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_02_puresky_2k.hdr",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\hdri\\kloppenheim_02_puresky_2k.hdr",
+      "bytes": 5563538,
+      "md5": "60bfe04a56522962933359cf4410f32c",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "aristea_wreck_puresky",
+      "type": "hdri",
+      "role": "室内暖色窗光反射基础（减少材质塑料感）",
+      "title": "Aristea Wreck (Pure Sky)",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "tags": [
+        "pure skies"
+      ],
+      "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "midday",
+        "partly cloudy",
+        "medium contrast",
+        "natural light",
+        "pure skies"
+      ],
+      "sourcePage": "https://polyhaven.com/a/aristea_wreck_puresky",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/aristea_wreck_puresky_2k.hdr",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\hdri\\aristea_wreck_puresky_2k.hdr",
+      "bytes": 5345625,
+      "md5": "e764c66f871ab0987f3fac422edc841d",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "potted_plant_02",
+      "type": "model-gltf",
+      "role": "室内绿植参考",
+      "title": "Potted Plant 02",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "tags": [
+        "potplant",
+        "plant",
+        "pot",
+        "vase",
+        "medium",
+        "leaf",
+        "green",
+        "terracotta"
+      ],
+      "categories": [
+        "decorative",
+        "plants",
+        "potted plants",
+        "nature"
+      ],
+      "downloadCount": 113987,
+      "sourcePage": "https://polyhaven.com/a/potted_plant_02",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\potted_plant_02\\potted_plant_02_1k.gltf",
+      "bytes": 6653,
+      "md5": "9999d7e6c51018a85551840e1bdae656",
+      "includes": [
+        {
+          "relPath": "textures/potted_plant_02_leaves_diff_1k.jpg",
+          "md5": "e8a026bd7bfa6497729d855c59da03ce",
+          "bytes": 167700
+        },
+        {
+          "relPath": "potted_plant_02.bin",
+          "md5": "cdbd4619b2596c9c469ad34676085fa8",
+          "bytes": 1852244
+        },
+        {
+          "relPath": "textures/potted_plant_02_pot_rough_1k.jpg",
+          "md5": "68ed80fa32791fb0e81df61a75de40b4",
+          "bytes": 114886
+        },
+        {
+          "relPath": "textures/potted_plant_02_leaves_rough_1k.jpg",
+          "md5": "ba934a78cc6496d934c014eb8a33af37",
+          "bytes": 102396
+        },
+        {
+          "relPath": "textures/potted_plant_02_pot_diff_1k.jpg",
+          "md5": "97e149c93eb0d962e491d4c82d3ce477",
+          "bytes": 155244
+        },
+        {
+          "relPath": "textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+          "md5": "2420d5c0ab87426f5318a5e91d1ea3bb",
+          "bytes": 127232
+        },
+        {
+          "relPath": "textures/potted_plant_02_pot_nor_gl_1k.jpg",
+          "md5": "fbb44ccc1c6564b2837b79a11ed45d58",
+          "bytes": 108343
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "potted_plant_04",
+      "type": "model-gltf",
+      "role": "室内绿植参考",
+      "title": "Potted Plant 04",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "tags": [
+        "cactus",
+        "aloe",
+        "succulent",
+        "potplant",
+        "small",
+        "pot",
+        "plant",
+        "decor"
+      ],
+      "categories": [
+        "decorative",
+        "plants",
+        "potted plants",
+        "succulent",
+        "nature"
+      ],
+      "downloadCount": 90501,
+      "sourcePage": "https://polyhaven.com/a/potted_plant_04",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_04/potted_plant_04_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\potted_plant_04\\potted_plant_04_1k.gltf",
+      "bytes": 7081,
+      "md5": "077d481764145f6e5e256593aab427bb",
+      "includes": [
+        {
+          "relPath": "potted_plant_04.bin",
+          "md5": "03774ca8e28e2aa30fb26cb68d5e0093",
+          "bytes": 241800
+        },
+        {
+          "relPath": "textures/potted_plant_04_nor_gl_1k.jpg",
+          "md5": "1c0b87906fd92c7b7ce5508110976474",
+          "bytes": 817786
+        },
+        {
+          "relPath": "textures/potted_plant_04_arm_1k.jpg",
+          "md5": "ed0030c6085bba45b6f63f3043b0b237",
+          "bytes": 478413
+        },
+        {
+          "relPath": "textures/potted_plant_04_diff_1k.jpg",
+          "md5": "4a72fb3667fd3686ca4014f6676f59c4",
+          "bytes": 577545
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "fern_02",
+      "type": "model-gltf",
+      "role": "室内绿植参考",
+      "title": "Fern 02",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "tags": [
+        "plant",
+        "fern",
+        "foliage",
+        "jungle",
+        "shrub",
+        "bush",
+        "leaf",
+        "leaves",
+        "green",
+        "nature",
+        "forest",
+        "outdoor"
+      ],
+      "categories": [
+        "plants",
+        "nature",
+        "collection: smugglers_cove",
+        "collection: pine_forest"
+      ],
+      "downloadCount": 90006,
+      "sourcePage": "https://polyhaven.com/a/fern_02",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\fern_02\\fern_02_1k.gltf",
+      "bytes": 6899,
+      "md5": "cf276874d37bfb73c299504a6b355b77",
+      "includes": [
+        {
+          "relPath": "textures/fern_02_arm_1k.jpg",
+          "md5": "1bbb2b22951f450720d28e17d93a2987",
+          "bytes": 280359
+        },
+        {
+          "relPath": "textures/fern_02_diff_1k.jpg",
+          "md5": "82c18a6cfd5ae91c37c0e078f591181c",
+          "bytes": 315705
+        },
+        {
+          "relPath": "textures/fern_02_nor_gl_1k.jpg",
+          "md5": "43aed63dff79554f6064627515afd9d7",
+          "bytes": 367222
+        },
+        {
+          "relPath": "fern_02.bin",
+          "md5": "c061e9255f7d36ae9ce0e92ef3e100b2",
+          "bytes": 176176
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "wine_bottles_01",
+      "type": "model-gltf",
+      "role": "陶瓷花瓶造型参考",
+      "title": "Wine Bottles 01",
+      "authors": {
+        "Rico Cilliers": "modeling",
+        "Jurita Burger": "graphic design"
+      },
+      "tags": [
+        "wine",
+        "drink",
+        "bottle",
+        "champagne",
+        "grape",
+        "farmhouse",
+        "vineyard"
+      ],
+      "categories": [
+        "props",
+        "containers",
+        "dishes"
+      ],
+      "downloadCount": 64267,
+      "sourcePage": "https://polyhaven.com/a/wine_bottles_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wine_bottles_01/wine_bottles_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\wine_bottles_01\\wine_bottles_01_1k.gltf",
+      "bytes": 29107,
+      "md5": "56ed090c274714cccafefe08f5b9c1a8",
+      "includes": [
+        {
+          "relPath": "textures/wine_bottles_01_label_ftero_vinea_02_arm_1k.jpg",
+          "md5": "45938162f0a40c5336a13020f260833a",
+          "bytes": 152387
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_ftero_vinea_01_diff_1k.jpg",
+          "md5": "030a590777a7d7da9aa4b5b3b4b9014a",
+          "bytes": 323568
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_intertwine_01_arm_1k.jpg",
+          "md5": "8fd5a9a2a55346b04fb7131708d32bd5",
+          "bytes": 104730
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_clearwater_crystals_01_diff_1k.jpg",
+          "md5": "3120c575d3b241e49805a5e6b7f0dcf1",
+          "bytes": 148172
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_ftero_vinea_01_arm_1k.jpg",
+          "md5": "1ab2d2ae76354374153f197319087e4b",
+          "bytes": 214807
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_clearwater_crystals_01_arm_1k.jpg",
+          "md5": "961b508053ef1efa61fad81c28938cbb",
+          "bytes": 148023
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_ftero_vinea_02_diff_1k.jpg",
+          "md5": "866fdd9058077ebd52f57e9725ccc05e",
+          "bytes": 207588
+        },
+        {
+          "relPath": "textures/wine_bottles_01_paper_nor_gl_1k.jpg",
+          "md5": "4e2db4d9272da914123d244f3f81eb32",
+          "bytes": 980529
+        },
+        {
+          "relPath": "wine_bottles_01.bin",
+          "md5": "3b85db3b871a0392cfcb49ae501e3293",
+          "bytes": 688000
+        },
+        {
+          "relPath": "textures/wine_bottles_01_label_intertwine_01_diff_1k.jpg",
+          "md5": "a94f8a59cdc95725bfa40efbe10fe22c",
+          "bytes": 143130
+        },
+        {
+          "relPath": "textures/wine_bottles_01_diff_1k.jpg",
+          "md5": "e84ada778c6479c2abdd8087fb8eee19",
+          "bytes": 110230
+        },
+        {
+          "relPath": "textures/wine_bottles_01_nor_gl_1k.jpg",
+          "md5": "dc89329d642d0d11c4d4dd5340608342",
+          "bytes": 194721
+        },
+        {
+          "relPath": "textures/wine_bottles_01_arm_1k.jpg",
+          "md5": "8e5cb44e88727fe72ca05e171d93ceb1",
+          "bytes": 464325
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "brass_vase_03",
+      "type": "model-gltf",
+      "role": "陶瓷花瓶造型参考",
+      "title": "Brass Vase 03",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "tags": [
+        "metal",
+        "prop",
+        "brass",
+        "decorative",
+        "ornate",
+        "vase",
+        "gold",
+        "pitcher",
+        "copper",
+        "container",
+        "pattern",
+        "old",
+        "antique",
+        "fancy",
+        "decor"
+      ],
+      "categories": [
+        "containers",
+        "props",
+        "decorative",
+        "vases"
+      ],
+      "downloadCount": 28308,
+      "sourcePage": "https://polyhaven.com/a/brass_vase_03",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_vase_03/brass_vase_03_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\brass_vase_03\\brass_vase_03_1k.gltf",
+      "bytes": 2668,
+      "md5": "b1baf4963d22a4ddb28373055c379f8f",
+      "includes": [
+        {
+          "relPath": "textures/brass_vase_03_nor_gl_1k.jpg",
+          "md5": "f79953ac3da8a7de9756057ff67882c5",
+          "bytes": 465274
+        },
+        {
+          "relPath": "textures/brass_vase_03_diff_1k.jpg",
+          "md5": "1a1ce2f882a08973d8b21d84ce6f4693",
+          "bytes": 565652
+        },
+        {
+          "relPath": "brass_vase_03.bin",
+          "md5": "be8d72f282ef5de9fdc735e45edf8a00",
+          "bytes": 65136
+        },
+        {
+          "relPath": "textures/brass_vase_03_arm_1k.jpg",
+          "md5": "a8a5c16376688c4e0133a88a340fbd6c",
+          "bytes": 482887
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "antique_ceramic_vase_01",
+      "type": "model-gltf",
+      "role": "陶瓷花瓶造型参考",
+      "title": "Antique Ceramic Vase 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "tags": [
+        "vintage",
+        "antique",
+        "pot",
+        "fancy",
+        "pattern",
+        "vase"
+      ],
+      "categories": [
+        "decorative",
+        "containers",
+        "vases"
+      ],
+      "downloadCount": 25761,
+      "sourcePage": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/antique_ceramic_vase_01/antique_ceramic_vase_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\antique_ceramic_vase_01\\antique_ceramic_vase_01_1k.gltf",
+      "bytes": 2789,
+      "md5": "b5a82c883c3a29b54eccd2f8400bd479",
+      "includes": [
+        {
+          "relPath": "textures/antique_ceramic_vase_01_nor_gl_1k.jpg",
+          "md5": "07fef9d384b8e73d1b03604103ed0b65",
+          "bytes": 33062
+        },
+        {
+          "relPath": "antique_ceramic_vase_01.bin",
+          "md5": "0758bc04ce9826b1ae61c931aed19715",
+          "bytes": 217216
+        },
+        {
+          "relPath": "textures/antique_ceramic_vase_01_diff_1k.jpg",
+          "md5": "a3de8212967f9e230364c5948e1581a5",
+          "bytes": 192337
+        },
+        {
+          "relPath": "textures/antique_ceramic_vase_01_arm_1k.jpg",
+          "md5": "ca1d7269913774a351bdf10058d7f06f",
+          "bytes": 80537
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "book_encyclopedia_set_01",
+      "type": "model-gltf",
+      "role": "精装书籍模型参考",
+      "title": "Book Encyclopedia Set 01",
+      "authors": {
+        "John Malcolm": "All"
+      },
+      "tags": [
+        "bookshelf",
+        "books",
+        "library",
+        "reading",
+        "encyclopedia",
+        "set"
+      ],
+      "categories": [
+        "props",
+        "decorative",
+        "books"
+      ],
+      "downloadCount": 49900,
+      "sourcePage": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\book_encyclopedia_set_01\\book_encyclopedia_set_01_1k.gltf",
+      "bytes": 55011,
+      "md5": "d0a77d421a6ea2c9d82bcaaa64e8479b",
+      "includes": [
+        {
+          "relPath": "textures/book_encyclopedia_set_01_cover_diff_1k.jpg",
+          "md5": "00a10b1b5a28efa4670d68a089a64ef3",
+          "bytes": 126794
+        },
+        {
+          "relPath": "book_encyclopedia_set_01.bin",
+          "md5": "ac617be6503e537c5d1a16a94313e866",
+          "bytes": 2547932
+        },
+        {
+          "relPath": "textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+          "md5": "816a51a0b6520cf5e08751089722fc46",
+          "bytes": 193390
+        },
+        {
+          "relPath": "textures/book_encyclopedia_set_01_cover_arm_1k.jpg",
+          "md5": "0e5788b0ee9ce810823356e187c31a8c",
+          "bytes": 189997
+        },
+        {
+          "relPath": "textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+          "md5": "488fa9696ad4f1773a2d81f3af7b6c76",
+          "bytes": 19941
+        },
+        {
+          "relPath": "textures/book_encyclopedia_set_01_paper_diff_1k.jpg",
+          "md5": "7798b8e38721a4fc1ed45319ecc81b67",
+          "bytes": 115297
+        },
+        {
+          "relPath": "textures/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+          "md5": "b8e5b8431b0c53b20d83ec0bcff51747",
+          "bytes": 12684
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "wooden_bookshelf_worn",
+      "type": "model-gltf",
+      "role": "精装书籍模型参考",
+      "title": "Wooden Bookshelf Worn",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "tags": [
+        "old",
+        "wooden",
+        "wood",
+        "worn",
+        "garage",
+        "shed",
+        "rustic",
+        "antique",
+        "distressed",
+        "aged",
+        "weathered",
+        "bookcase",
+        "shelves",
+        "carpentry",
+        "vintage",
+        "storage"
+      ],
+      "categories": [
+        "furniture",
+        "shelves",
+        "collection: the_shed"
+      ],
+      "downloadCount": 11679,
+      "sourcePage": "https://polyhaven.com/a/wooden_bookshelf_worn",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\wooden_bookshelf_worn\\wooden_bookshelf_worn_1k.gltf",
+      "bytes": 2849,
+      "md5": "f8bb25dfb3c646e5c4f420d800276928",
+      "includes": [
+        {
+          "relPath": "textures/wooden_bookshelf_worn_nor_gl_1k.jpg",
+          "md5": "0e6f33c00eec432dd17178a4e5feb4f2",
+          "bytes": 993276
+        },
+        {
+          "relPath": "wooden_bookshelf_worn.bin",
+          "md5": "3842de1943f58cdafb3a25d384b2400f",
+          "bytes": 267964
+        },
+        {
+          "relPath": "textures/wooden_bookshelf_worn_arm_1k.jpg",
+          "md5": "7252efe4bd18f6dfdc014a9f4ccdf065",
+          "bytes": 713979
+        },
+        {
+          "relPath": "textures/wooden_bookshelf_worn_diff_1k.jpg",
+          "md5": "8f92c92e6473010e7df9b11f32d1234a",
+          "bytes": 799126
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "modern_arm_chair_01",
+      "type": "model-gltf",
+      "role": "扶手椅造型参考",
+      "title": "Modern Arm Chair 01",
+      "authors": {
+        "Vibrant Nordic": "All"
+      },
+      "tags": [
+        "wood",
+        "leather",
+        "fancy",
+        "modern",
+        "chair",
+        "contemporary",
+        "wooden",
+        "lounge"
+      ],
+      "categories": [
+        "furniture",
+        "seating",
+        "office"
+      ],
+      "downloadCount": 55179,
+      "sourcePage": "https://polyhaven.com/a/modern_arm_chair_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\modern_arm_chair_01\\modern_arm_chair_01_1k.gltf",
+      "bytes": 5121,
+      "md5": "a5ce303bc2962fe98b733fcdfa5a842b",
+      "includes": [
+        {
+          "relPath": "textures/modern_arm_chair_01_pillow_nor_gl_1k.jpg",
+          "md5": "6804f34108fcc755f0c84dd3c638270c",
+          "bytes": 302377
+        },
+        {
+          "relPath": "textures/modern_arm_chair_01_legs_nor_gl_1k.jpg",
+          "md5": "7cece7eccf75588af5b5df9b095d2c97",
+          "bytes": 560864
+        },
+        {
+          "relPath": "textures/modern_arm_chair_01_pillow_arm_1k.jpg",
+          "md5": "772495ddbf26ca3de4b31298f10113b9",
+          "bytes": 321223
+        },
+        {
+          "relPath": "textures/modern_arm_chair_01_legs_diff_1k.jpg",
+          "md5": "778f1897e07ff81b2bc338f3d463ad1f",
+          "bytes": 460937
+        },
+        {
+          "relPath": "textures/modern_arm_chair_01_legs_arm_1k.jpg",
+          "md5": "9c69cb001df175bddf6d1c2436567fb7",
+          "bytes": 577931
+        },
+        {
+          "relPath": "modern_arm_chair_01.bin",
+          "md5": "5a8f2ea1c79ea484140e484b2a621670",
+          "bytes": 240728
+        },
+        {
+          "relPath": "textures/modern_arm_chair_01_pillow_diff_1k.jpg",
+          "md5": "2e4f64c633c3cb1656ad3eabdb3f0607",
+          "bytes": 228851
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "outdoor_table_chair_set_01",
+      "type": "model-gltf",
+      "role": "扶手椅造型参考",
+      "title": "Outdoor Table Chair Set 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "tags": [
+        "outdoor",
+        "foldable",
+        "folding",
+        "seating",
+        "coffee",
+        "diner",
+        "street",
+        "urban",
+        "deli",
+        "wood",
+        "city",
+        "cafe"
+      ],
+      "categories": [
+        "furniture",
+        "seating"
+      ],
+      "downloadCount": 44572,
+      "sourcePage": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\outdoor_table_chair_set_01\\outdoor_table_chair_set_01_1k.gltf",
+      "bytes": 6826,
+      "md5": "e5f81fc86b52135f5a5897a51b859b07",
+      "includes": [
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_table_nor_gl_1k.jpg",
+          "md5": "d284647b39e4ecda93b3ea85f40dc2d7",
+          "bytes": 43095
+        },
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_chair_arm_1k.jpg",
+          "md5": "52352847c3ce824803a9d500eec5614d",
+          "bytes": 179920
+        },
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_table_arm_1k.jpg",
+          "md5": "cf5aa95ce8b83991eaf5048eacea0611",
+          "bytes": 201642
+        },
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_table_diff_1k.jpg",
+          "md5": "afd8871dffcad88170a27b5fce6e3c7d",
+          "bytes": 151897
+        },
+        {
+          "relPath": "outdoor_table_chair_set_01.bin",
+          "md5": "8596ca40855bc417ac5248a54bd85990",
+          "bytes": 456856
+        },
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_chair_nor_gl_1k.jpg",
+          "md5": "ac08f5c3335c94e1dca986383265c23a",
+          "bytes": 46772
+        },
+        {
+          "relPath": "textures/outdoor_table_chair_set_01_chair_diff_1k.jpg",
+          "md5": "cb6d4004ad957a6b89aabe4c8dddd6fd",
+          "bytes": 155372
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "GreenChair_01",
+      "type": "model-gltf",
+      "role": "扶手椅造型参考",
+      "title": "Green Chair 01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "tags": [
+        "vintage",
+        "wood",
+        "gothic",
+        "furniture",
+        "chair",
+        "fabric",
+        "decorative"
+      ],
+      "categories": [
+        "furniture",
+        "seating"
+      ],
+      "downloadCount": 43070,
+      "sourcePage": "https://polyhaven.com/a/GreenChair_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GreenChair_01/GreenChair_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\GreenChair_01\\GreenChair_01_1k.gltf",
+      "bytes": 2695,
+      "md5": "a891e84c1aa77d8f163609b347c1b421",
+      "includes": [
+        {
+          "relPath": "textures/GreenChair_01_arm_1k.jpg",
+          "md5": "b986c428c4db443ed08f7925a08531f1",
+          "bytes": 140947
+        },
+        {
+          "relPath": "textures/GreenChair_01_nor_gl_1k.jpg",
+          "md5": "19a8e67d3bf9153e9f68a28f1507aaee",
+          "bytes": 213507
+        },
+        {
+          "relPath": "textures/GreenChair_01_diff_1k.jpg",
+          "md5": "7304f991bdcd2c534243bc7e86c62c43",
+          "bytes": 131727
+        },
+        {
+          "relPath": "GreenChair_01.bin",
+          "md5": "9c84856d32c4d61b87fb5eba1f8339a3",
+          "bytes": 119168
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "Lantern_01",
+      "type": "model-gltf",
+      "role": "灯具结构参考",
+      "title": "Lantern 01",
+      "authors": {
+        "Rajil Jose Macatangay": "All"
+      },
+      "tags": [
+        "prop",
+        "metal",
+        "glass",
+        "lantern",
+        "antique",
+        "vintage",
+        "hurricane",
+        "lamp",
+        "bronze",
+        "oldfashioned",
+        "brass",
+        "copper"
+      ],
+      "categories": [
+        "props",
+        "lighting"
+      ],
+      "downloadCount": 68162,
+      "sourcePage": "https://polyhaven.com/a/Lantern_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Lantern_01/Lantern_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\Lantern_01\\Lantern_01_1k.gltf",
+      "bytes": 4866,
+      "md5": "61fbf9f6e215ab4ff1123d6cbfd337a6",
+      "includes": [
+        {
+          "relPath": "textures/Lantern_01_brass_arm_1k.jpg",
+          "md5": "cad411a300663678f546ed8b1c9b97f1",
+          "bytes": 229054
+        },
+        {
+          "relPath": "Lantern_01.bin",
+          "md5": "857a868798e7e5f40d78c2d09e6f8ea0",
+          "bytes": 864852
+        },
+        {
+          "relPath": "textures/Lantern_01_brass_nor_gl_1k.jpg",
+          "md5": "6d6805ac7932d9927f7ec817db77b5d5",
+          "bytes": 180646
+        },
+        {
+          "relPath": "textures/Lantern_01_brass_diff_1k.jpg",
+          "md5": "e8abf88b7ac60649c54c8d0a639f0713",
+          "bytes": 140998
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "street_lamp_01",
+      "type": "model-gltf",
+      "role": "灯具结构参考",
+      "title": "Street Lamp 01",
+      "authors": {
+        "Josh Dean": "All"
+      },
+      "tags": [
+        "street",
+        "road",
+        "light",
+        "lamppost",
+        "outdoor",
+        "pole",
+        "sidewalk",
+        "night",
+        " urban",
+        "city"
+      ],
+      "categories": [
+        "lighting",
+        "industrial",
+        "collection: hidden_alley"
+      ],
+      "downloadCount": 35382,
+      "sourcePage": "https://polyhaven.com/a/street_lamp_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/street_lamp_01/street_lamp_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\street_lamp_01\\street_lamp_01_1k.gltf",
+      "bytes": 6419,
+      "md5": "d29d1fc30bbdad99a58371754f144e65",
+      "includes": [
+        {
+          "relPath": "textures/street_lamp_01_arm_1k.jpg",
+          "md5": "63d980174db10cf22a1b175743c465c9",
+          "bytes": 664324
+        },
+        {
+          "relPath": "textures/street_lamp_01_diff_1k.jpg",
+          "md5": "82efb7531a25cda3ef8af2aff8ecccf7",
+          "bytes": 307889
+        },
+        {
+          "relPath": "textures/street_lamp_01_nor_gl_1k.jpg",
+          "md5": "c27d8102c7e851a8f0f654bb959b9d67",
+          "bytes": 438623
+        },
+        {
+          "relPath": "street_lamp_01.bin",
+          "md5": "324bc6295e3962322514ddcfc7037b23",
+          "bytes": 748908
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "modern_ceiling_lamp_01",
+      "type": "model-gltf",
+      "role": "灯具结构参考",
+      "title": "Modern Ceiling Lamp 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "tags": [
+        "lighting",
+        "light",
+        "modern",
+        "glass",
+        "round",
+        "hanging",
+        "hanging lamp",
+        "ceiling lamp",
+        "decorative lighting",
+        "modern decor",
+        "interior design"
+      ],
+      "categories": [
+        "lighting"
+      ],
+      "downloadCount": 31217,
+      "sourcePage": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+      "apiFileUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\models\\modern_ceiling_lamp_01\\modern_ceiling_lamp_01_1k.gltf",
+      "bytes": 6177,
+      "md5": "b85c212ffcc2cb9c74b9e68f314fec3b",
+      "includes": [
+        {
+          "relPath": "textures/modern_ceiling_lamp_01_arm_1k.jpg",
+          "md5": "6667aa4091a273a041715dccd3b83bc8",
+          "bytes": 124022
+        },
+        {
+          "relPath": "textures/modern_ceiling_lamp_01_diff_1k.jpg",
+          "md5": "7197acc141761c4c417023b9fb58db95",
+          "bytes": 79705
+        },
+        {
+          "relPath": "modern_ceiling_lamp_01.bin",
+          "md5": "48b86e7e6db78e6d3dfd85b765c3ab68",
+          "bytes": 146828
+        },
+        {
+          "relPath": "textures/modern_ceiling_lamp_01_nor_gl_1k.jpg",
+          "md5": "f3ebd90aa565968ce1faf25a03b1f912",
+          "bytes": 79333
+        }
+      ],
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "brown_planks_03_diff",
+      "assetId": "brown_planks_03",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Brown Planks 03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/brown_planks_03",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\brown_planks_03_diff_1k.jpg",
+      "bytes": 570668,
+      "md5": "6c9fdc21afcdf171d0a39999392a70f4",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "brown_planks_03_nor_gl",
+      "assetId": "brown_planks_03",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Brown Planks 03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/brown_planks_03",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\brown_planks_03_nor_gl_1k.jpg",
+      "bytes": 516860,
+      "md5": "4944cb903b7d7c4029310deb8a51d69e",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "brown_planks_03_rough",
+      "assetId": "brown_planks_03",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Brown Planks 03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/brown_planks_03",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\brown_planks_03_rough_1k.jpg",
+      "bytes": 222197,
+      "md5": "7c205220c96d8fc72b1fae2ae8d7ccb6",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "brown_planks_03_arm",
+      "assetId": "brown_planks_03",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Brown Planks 03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/brown_planks_03",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\brown_planks_03_arm_1k.jpg",
+      "bytes": 126038,
+      "md5": "ce863d98248b4f7005a238b182e70b60",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "american_walnut_veneer_diff",
+      "assetId": "american_walnut_veneer",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "American Walnut Veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/american_walnut_veneer",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\american_walnut_veneer_diff_1k.jpg",
+      "bytes": 579182,
+      "md5": "748b39ed2ba9dce314104055f18837f0",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "american_walnut_veneer_nor_gl",
+      "assetId": "american_walnut_veneer",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "American Walnut Veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/american_walnut_veneer",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\american_walnut_veneer_nor_gl_1k.jpg",
+      "bytes": 414945,
+      "md5": "4bd673f87d8aef1fcce85625d748fa0e",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "american_walnut_veneer_rough",
+      "assetId": "american_walnut_veneer",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "American Walnut Veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/american_walnut_veneer",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\american_walnut_veneer_rough_1k.jpg",
+      "bytes": 691712,
+      "md5": "d9fa24afc4790122e9ba3c535af8b615",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "american_walnut_veneer_arm",
+      "assetId": "american_walnut_veneer",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "American Walnut Veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/american_walnut_veneer",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\american_walnut_veneer_arm_1k.jpg",
+      "bytes": 704116,
+      "md5": "fd80998aa642d6521ce3c8e2ed13636d",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "beige_wall_001_diff",
+      "assetId": "beige_wall_001",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Beige Wall 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/beige_wall_001",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\beige_wall_001_diff_1k.jpg",
+      "bytes": 33074,
+      "md5": "a99610d7d72ec6fb20ae991ad69b3eb7",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "beige_wall_001_nor_gl",
+      "assetId": "beige_wall_001",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Beige Wall 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/beige_wall_001",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\beige_wall_001_nor_gl_1k.jpg",
+      "bytes": 153434,
+      "md5": "2f5fc5b63c425b359089468f4d719ef5",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "beige_wall_001_rough",
+      "assetId": "beige_wall_001",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Beige Wall 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/beige_wall_001",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\beige_wall_001_rough_1k.jpg",
+      "bytes": 151256,
+      "md5": "40d8616d65055c4c984a2807ce933287",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "beige_wall_001_arm",
+      "assetId": "beige_wall_001",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Beige Wall 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/beige_wall_001",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\beige_wall_001_arm_1k.jpg",
+      "bytes": 87358,
+      "md5": "665a2f0a2669e423ecdab3719a396739",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "fabric_pattern_05_nor_gl",
+      "assetId": "fabric_pattern_05",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Fabric Pattern 05",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/fabric_pattern_05",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\fabric_pattern_05_nor_gl_1k.jpg",
+      "bytes": 903085,
+      "md5": "9cf8fe9343eb29021eb0bf9faf174e0c",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "fabric_pattern_05_rough",
+      "assetId": "fabric_pattern_05",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Fabric Pattern 05",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/fabric_pattern_05",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\fabric_pattern_05_rough_1k.jpg",
+      "bytes": 438194,
+      "md5": "94f4531e69392685b4fe74fba3a2da48",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "fabric_pattern_05_arm",
+      "assetId": "fabric_pattern_05",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Fabric Pattern 05",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/fabric_pattern_05",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\fabric_pattern_05_arm_1k.jpg",
+      "bytes": 146593,
+      "md5": "43fd4cfd3082600e55dddea7b17e2976",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "marble_01_diff",
+      "assetId": "marble_01",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Marble 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/marble_01",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\marble_01_diff_1k.jpg",
+      "bytes": 305029,
+      "md5": "04325ced5018eb8a2e598a4ef69cb176",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "marble_01_nor_gl",
+      "assetId": "marble_01",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Marble 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/marble_01",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\marble_01_nor_gl_1k.jpg",
+      "bytes": 110230,
+      "md5": "fa073d722cde733c1bd6cc6e8897c8e3",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "marble_01_rough",
+      "assetId": "marble_01",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Marble 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/marble_01",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\marble_01_rough_1k.jpg",
+      "bytes": 91848,
+      "md5": "59cef1be1b7376c9d0dcc7a64adf7882",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "marble_01_arm",
+      "assetId": "marble_01",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Marble 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/marble_01",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\marble_01_arm_1k.jpg",
+      "bytes": 54740,
+      "md5": "51017a4e4f320c3b58763c66727d89c1",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "corrugated_iron_diff",
+      "assetId": "corrugated_iron",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Corrugated Iron",
+      "authors": {
+        "Jenelle van Heerden": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "sourcePage": "https://polyhaven.com/a/corrugated_iron",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\corrugated_iron_diff_1k.jpg",
+      "bytes": 719557,
+      "md5": "fabb629c5ad6f427e6862bb4043564bd",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "corrugated_iron_nor_gl",
+      "assetId": "corrugated_iron",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Corrugated Iron",
+      "authors": {
+        "Jenelle van Heerden": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "sourcePage": "https://polyhaven.com/a/corrugated_iron",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\corrugated_iron_nor_gl_1k.jpg",
+      "bytes": 755185,
+      "md5": "02249d61a2b1839552938f35a20d075a",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "corrugated_iron_rough",
+      "assetId": "corrugated_iron",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Corrugated Iron",
+      "authors": {
+        "Jenelle van Heerden": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "sourcePage": "https://polyhaven.com/a/corrugated_iron",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\corrugated_iron_rough_1k.jpg",
+      "bytes": 455677,
+      "md5": "7c14b728587586e74be45a67cfe44160",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "corrugated_iron_arm",
+      "assetId": "corrugated_iron",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Corrugated Iron",
+      "authors": {
+        "Jenelle van Heerden": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "sourcePage": "https://polyhaven.com/a/corrugated_iron",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\corrugated_iron_arm_1k.jpg",
+      "bytes": 513485,
+      "md5": "1aa3a922ef522a8b98e6d38a810d8a3e",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "blue_metal_plate_diff",
+      "assetId": "blue_metal_plate",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Blue Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/blue_metal_plate",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\blue_metal_plate_diff_1k.jpg",
+      "bytes": 395923,
+      "md5": "a906d0e554596fb76c6969f2f644c5e6",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "blue_metal_plate_nor_gl",
+      "assetId": "blue_metal_plate",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Blue Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/blue_metal_plate",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\blue_metal_plate_nor_gl_1k.jpg",
+      "bytes": 238025,
+      "md5": "f14c0f01832f8b18c39f07e4b5d6f749",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "blue_metal_plate_rough",
+      "assetId": "blue_metal_plate",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Blue Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/blue_metal_plate",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\blue_metal_plate_rough_1k.jpg",
+      "bytes": 402450,
+      "md5": "76c3911d8ad2416e4db3104a2ef831c7",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "blue_metal_plate_arm",
+      "assetId": "blue_metal_plate",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Blue Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePage": "https://polyhaven.com/a/blue_metal_plate",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\blue_metal_plate_arm_1k.jpg",
+      "bytes": 419910,
+      "md5": "7314bc335cd9bcc8a18841ad15e10985",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "knitted_fleece_diff",
+      "assetId": "knitted_fleece",
+      "type": "texture-map",
+      "mapKind": "diff",
+      "sourceMapKey": "Diffuse",
+      "title": "Knitted Fleece",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/knitted_fleece",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\knitted_fleece_diff_1k.jpg",
+      "bytes": 887569,
+      "md5": "712475d9e6358c001260f6555a7821be",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "knitted_fleece_nor_gl",
+      "assetId": "knitted_fleece",
+      "type": "texture-map",
+      "mapKind": "nor_gl",
+      "sourceMapKey": "nor_gl",
+      "title": "Knitted Fleece",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/knitted_fleece",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\knitted_fleece_nor_gl_1k.jpg",
+      "bytes": 1128139,
+      "md5": "c76c323dc9249aaea3150f1770090c05",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "knitted_fleece_rough",
+      "assetId": "knitted_fleece",
+      "type": "texture-map",
+      "mapKind": "rough",
+      "sourceMapKey": "Rough",
+      "title": "Knitted Fleece",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/knitted_fleece",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\knitted_fleece_rough_1k.jpg",
+      "bytes": 959605,
+      "md5": "9122b74fc45c09b132bc6bacb95d3d11",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    },
+    {
+      "id": "knitted_fleece_arm",
+      "assetId": "knitted_fleece",
+      "type": "texture-map",
+      "mapKind": "arm",
+      "sourceMapKey": "arm",
+      "title": "Knitted Fleece",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourcePage": "https://polyhaven.com/a/knitted_fleece",
+      "localPath": "D:\\PRISM-World-Lab\\library\\cc0\\textures\\knitted_fleece_arm_1k.jpg",
+      "bytes": 1205555,
+      "md5": "58d16521420595def8e3dce8e0c5b0e2",
+      "license": "CC0",
+      "credit": "Poly Haven"
+    }
+  ]
+}

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "ada-2010-308-reach-pdf",
+    "title": "ADA 2010 Standards for Accessible Design（§305/306/308/309 触及范围与操作部件）",
+    "authorOrOrg": "U.S. Access Board（美国联邦无障碍委员会）",
+    "url": "https://www.access-board.gov/files/ada/ADA-Standards.pdf",
+    "heatMetric": "美国联邦强制标准，DOJ 28 CFR Part 36 采纳（全文255页PDF公开下载200）",
+    "license": "美国政府官方标准文本（Public domain / 美国联邦政府作品）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-sec-308.3-p114.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-07-ada-reach-obstruction-dims.png",
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-11-ada-operable-parts-force.png"
+    ],
+    "keyTakeaways": [
+      "§308.2 前向无遮挡触及：低 15 in(380 mm) min，高 48 in(1220 mm) max；越过障碍物深度 ≤20 in(510 mm) 高限 48 in，深度 20–25 in(635 mm) 时高限降为 44 in(1120 mm)，且净地面空间须延伸至障碍物下方。",
+      "§308.3 侧向触及：无遮挡 15–48 in(380–1220 mm)；侧向障碍物深度 ≤10 in(255 mm) 例外；越过障碍高侧向触及要求障碍高 ≤34 in(865 mm)、深 ≤24 in(610 mm)，深 ≤10 in 高 48 in(1220 mm)，深 10–24 in 高 46 in(1170 mm)。",
+      "§305.3 净地面空间 30×48 in(760×1220 mm) min；§306.3 膝部净空宽 ≥30 in(760 mm)、高 27 in(685 mm)、9 in 高处深 ≥11 in(280 mm)；§309.4 单手操作免紧握/捏持/扭腕，操作力 ≤5 lb(22.2 N)。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-p115.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-sec-305.3-p106.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-accessboard-operable-parts.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-accessboard-clear-floor.png"
+    ]
+  },
+  {
+    "id": "ada-2010-doors-beds-work",
+    "title": "ADA 2010 Standards §404 门净宽与操纵净距、§806.2.3 床两侧净空、§902 工作台高度",
+    "authorOrOrg": "U.S. Access Board（美国联邦无障碍委员会）",
+    "url": "https://www.access-board.gov/ada/guides/",
+    "heatMetric": "ADA 2010 官方技术指南与标准 PDF 公开可访问（200）",
+    "license": "Public domain / 美国联邦政府作品",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-sec-404.2-p119.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "§404.2.3 门通行净宽 ≥32 in(815 mm)，开门90°量取门面至门框挡条；深超24 in 的门洞净宽需 36 in(915 mm)。",
+      "§404.2.4 平开门操纵净距：正面拉(Pull) 进深 60 in(1525 mm)+锁侧 18 in(455 mm)；正面推(Push) 48 in(1220 mm)+锁侧 0 in（有关门器加 12 in/305 mm）。",
+      "§806.2.3 无障碍客卧睡眠区：床两侧均须提供符合 §305 的平行接近净地面空间（30×48 in = 760×1220 mm），把两侧 76–91 cm 床侧走道视为无障碍安全基线。",
+      "§902.3 工作/书写台面高 28–34 in(710–865 mm)，且下方须满足 §306 膝部与脚尖净空；§903.5 长凳/坐榻座面高 17–19 in(430–485 mm)。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-p222.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-ADA-sec-305.3-p106.png"
+    ]
+  },
+  {
+    "id": "ada-1991-legacy-fig5",
+    "title": "ADA/UFAS 1991 图则 Fig.5 前向触及与 Fig.5b 越过障碍前向触及（新旧版对照）",
+    "authorOrOrg": "U.S. Department of Justice / ada.gov 官方档案",
+    "url": "https://www.ada.gov/descript/reg3a/fig5bdes.htm",
+    "heatMetric": "ada.gov 官方历史标准图则页 HTTP 200",
+    "license": "U.S. Government public document",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ada-1991-fig5b.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "1991 旧版图则给出前向触及 15–48 in(380–1220 mm)，侧向旧标高限曾达 54 in(1370 mm)。",
+      "注意版本差异：2010 版 ADA 已将无遮挡/越障碍侧向常规高限统一收紧为 48 in(1220 mm)（仅特定深 10–24 in 障碍取 46 in/1170 mm），本方案按 2010 版 15–48 in 执行，不采用旧版 54 in 高限。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ada-1991-fig5.png"
+    ]
+  },
+  {
+    "id": "sf-gov-bedroom-egress-code",
+    "title": "旧金山市政府官方建筑规范说明：ADU/居住房间最小面积、净高、门净宽与卧室逃生救援窗（CBC/IRC 体系）",
+    "authorOrOrg": "City and County of San Francisco（SF Planning / 旧金山市政府 .gov）",
+    "url": "https://www.sf.gov/design-adu-meets-city-codes/",
+    "heatMetric": "官方政府门户页 Edge 浏览器加载渲染成功（初始HTTP 202 自动完成JS验证后正文完整呈现，无人工绕过）",
+    "license": "San Francisco municipal open data / public government guidance",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-sf-gov-egress-detail.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "可居房间最低面积 ≥70 sq ft（6.5 m²），任一水平净宽 ≥7 ft（2.13 m）；走廊/起居/睡眠区最低净高 7.5 ft（2.29 m）。",
+      "所有疏散门净开口 ≥32 in（815 mm，通常配 34 in 门扇）；疏散通道净宽 36 in（914 mm）。",
+      "每间卧室或睡眠区必须有逃生救援开口：净面积 ≥5.7 sq ft（0.53 m²）、净高 ≥24 in（610 mm）、净宽 ≥20 in（508 mm）、窗台距地 <44 in（1118 mm），无需钥匙工具即可开启爬出。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-sf-gov-adu-bed-egress.png"
+    ]
+  },
+  {
+    "id": "gb55038-2025-residential-code",
+    "title": "GB 55038-2025《住宅项目规范》强制性国家标准（套内空间与净高条文）",
+    "authorOrOrg": "中华人民共和国住房和城乡建设部 / 国家市场监督管理总局（gov.cn 公开全文）",
+    "url": "https://www.gov.cn/zhengce/zhengceku/202504/P020250401157366903671.pdf",
+    "heatMetric": "2025-03-31 发布、2025-05-01 施行，全文强制国家标准（gov.cn PDF 200，北京市政府官方解读页 200）",
+    "license": "国家标准公开全文（官方发布，研究引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-GB55038-p12-clause4.1.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "第 4.1.1 条：卧室使用面积不应小于 5 m²；兼起居室的卧室使用面积不应小于 9 m²；卧室短边净宽不应小于 1.80 m。",
+      "第 4.1.2 条：新建住宅层高不应低于 3.00 m；卧室、起居室室内净高不应低于 2.60 m，局部净高不应低于 2.20 m，且局部净高低于 2.60 m 的面积不应大于室内使用面积的 1/3。",
+      "本方案直接据此校验半层书廊：台面顶 2.55 m、结构厚 0.18 m（下沿 2.37 m > 2.20 m），台面以上净高 4.80−2.55 = 2.25 m（≥2.20 m），书廊面积仅 6.12 m²（占室内 72 m² 的 8.5%，远低于 1/3 上限）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-beijing-gov-gb55038.png"
+    ]
+  },
+  {
+    "id": "neufert-stiftung-bauentwurfslehre",
+    "title": "Neufert《Bauentwurfslehre》（《建筑师数据》）第 44 版居住空间尺度与人体尺度图解",
+    "authorOrOrg": "Neufert Stiftung（恩斯特·诺伊费特基金会官方站点）",
+    "url": "https://www.neufert-stiftung.de/de/bauentwurfslehre",
+    "heatMetric": "自1936首版持续修订至第44版、译成22种语言的建筑标准手册；基金会官方展示页 HTTP 200",
+    "license": "© Neufert Stiftung / 出版社版权所有（仅作内部研究学习引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-neufert-stiftung-bel.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-10-neufert-wohnen-height-passage.png"
+    ],
+    "keyTakeaways": [
+      "官方展示原书第 289 页（GRUNDLAGEN – Wohnen）：图③ MBO 居住最小要求——居住房间充分通风、窗洞开口面积 ≥ 净地面面积的 1/8（12.5%）、净高 mind. 2,40 m，且标出第一/第二逃生路径（max. 35 m 水平距离概念）与无障碍要求。",
+      "同页图④人体尺度：门洞宽 90 cm、门净高 2.135 m、操作台高 0.90 m、栏杆/台面高 1.10 m 与净高 2.40 m 对照。",
+      "口径辨析：德国 1/8 指“窗洞开口面积比净地面”（12.5%），IRC/SF 8% 指“玻璃面积比地面”、4% 指“可开启通风面积比地面”，不可混用；另整合行业常用净距参考：床侧 60–75 cm、平开衣柜前 75–90 cm（门片 40–60 cm）、推拉门 50–60 cm、书桌椅拉出 75–100 cm、0.8 m 门留 0.8×0.8 m 开启扇形。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-neufert-g5-wohnen-diagram.png"
+    ]
+  },
+  {
+    "id": "gbt10000-2023-body-dimensions",
+    "title": "GB/T 10000-2023《中国成年人人体尺寸》国家标准全文公开系统在线预览",
+    "authorOrOrg": "国家市场监督管理总局、国家标准化管理委员会（openstd.samr.gov.cn）",
+    "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=B19DCCA575D9406856ABF87A511EE11F",
+    "heatMetric": "现行推荐性国家标准，2023-08-06发布、2024-03-01实施；官方免费在线预览共42页 Edge 可翻阅截图",
+    "license": "国家标准全文公开系统公开预览（仅作标准研究与数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-openstd-gbt10000-info.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-09-gbt10000-sitting-percentiles.png",
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-12-gbt10000-standing-percentiles.png"
+    ],
+    "keyTakeaways": [
+      "2023 版全部代替 GB/T 10000-1988 与 GB/T 13547-1992，基于 2014–2018 第二次全国成年人人体尺寸调查，按男女与年龄组给出 60 项尺寸的 P1–P99 百分位数。",
+      "18–70岁男立姿（P5/P50/P95 mm）：身高 1578/1687/1800；眼高 1464/1566/1677；肩高 1279/1373/1474；肘高 957/1037/1121；手功能高 681/750/823（P99 身高 1860 mm）。",
+      "18–70岁男坐姿（P5/P50/P95 mm）：坐高 856/921/979；坐姿眼高 740/798/856；坐姿肘高 220/267/314；坐姿大腿厚 123/148/177；坐姿膝高 462/504/547；坐姿腘高 378/413/450；坐姿臀-腘距 427/472/518；坐姿两肘间宽 376/445/524；坐姿臀宽 308/346/388。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-gbt10000-std-p6.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-gbt10000-std-p7.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-gbt10000-std-p9.png"
+    ]
+  },
+  {
+    "id": "gbt3326-2016-furniture-dimensions",
+    "title": "GB/T 3326-2016《家具 桌、椅、凳类主要尺寸》官方在线预览原表",
+    "authorOrOrg": "国家市场监督管理总局、国家标准化管理委员会（openstd.samr.gov.cn）",
+    "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=0C497FF8C85FCAE7A6D790CE5D4F8BA5",
+    "heatMetric": "现行国家标准（2024-08-23 复审继续有效）；官方免费在线预览共12页 Edge 截图原表",
+    "license": "国家标准全文公开系统公开预览（仅作标准研究与数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-openstd-gbt3326-info.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-08-gbt3326-desk-chair-table.png"
+    ],
+    "keyTakeaways": [
+      "表2 桌面高 H=680–760 mm；椅凳座面高 H1=400–440 mm（软面最大座高 460 mm 含下沉量）；桌-座配合高差 H−H1=250–320 mm；中间净空高与座高差 H3−H1 ≥200 mm；中间净空高 H3 ≥580 mm。",
+      "扶手椅参考（表3）：扶手内宽 ≥480 mm、座深 400–480 mm、扶手高出座面 200–250 mm、背长 ≥350 mm、座倾角 1°–4°、背倾角 95°–100°。",
+      "本方案取桌面高 740 mm（桌-座高差 300 mm，居中合规）、桌下前梁底沿 704 mm（满足 H3≥580 与 ADA 685 mm 膝部净高）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-gbt3326-std-p4.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-gbt3326-std-p5.png"
+    ]
+  },
+  {
+    "id": "en1335-1-office-chair-standard",
+    "title": "EN 1335-1《办公家具 办公椅 第1部分：尺寸与测定》公开标准解读页",
+    "authorOrOrg": "EN 1335-1 欧洲标准（第三方检测认证机构赛德斯威公开标准说明页）",
+    "url": "https://www.sdswus.com/furniture-EU-office/EN-1335-1.html",
+    "heatMetric": "公开标准解读页 HTTP 200（ISO 9241-5 的 iso.org 原页 curl 返回 403，已如实记录并采用 EN/国标/CCOHS 交叉互证）",
+    "license": "EN 标准版权归 CEN 所有；网页文字公开阅读引用",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-en1335-sdswus.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "EN 1335-1 A/B/C 三型办公椅均要求座高可调与靠背倾仰：A 型最小座高 400 mm、调节范围 120 mm（覆盖约 400–520 mm）；B 型最小座高 420 mm、调节范围 100 mm（420–520 mm）；C 型最小座高 420 mm、最小调节范围 80 mm（420–500 mm）。",
+      "测量基准：载荷 64 kg 模拟体重、定义座面旋转中心 A 点与靠背支撑点 S（距 A 点垂直 170–220 mm），与本方案腰枕中心距座面 18–22 cm 一致。",
+      "欧洲办公椅常用座高工作带约 420–480 mm 与本项目给定区间一致，再叠加 GB/T 10000-2023 中国人体腘高（378–450 mm）与 GB/T 3326 微调，得到本方案座高有效 420–460 mm（未载标称 430–470 mm）设定。"
+    ]
+  },
+  {
+    "id": "en527-iso9241-desk-clearance-ref",
+    "title": "EN 527-1 / ISO 9241-5 与 ANSI/BIFMA 办公桌面高度及腿部净空对照综述",
+    "authorOrOrg": "SizeMarker 标准数据整理（引 EN 527-1:2011 与 DGUV Information 215-410、ANSI/BIFMA G1-2013、ADA §902/§306）",
+    "url": "http://www.sizemarker.com/zh-cn/blog/desk-height-standards-en-527-vs-bifma",
+    "heatMetric": "公开标准数据综述页（引标准原文数值互证；iso.org 官方页 curl 403 已记录未绕过）",
+    "license": "标准条文引用/综述公开阅读",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-en527-desk-standards.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "EN 527-1 固定坐姿桌面高 740±20 mm（720–760 mm），固定站姿 1050±20 mm；坐姿可调桌 650–850 mm，坐站两用 650–1250 mm；桌下腿部空间深度 ≥800 mm、固定桌宽 ≥850 mm（推荐 1200 mm），桌面前缘厚度固定桌 ≤70 mm、可调桌 ≤55 mm。",
+      "ISO 9241-5（工作站人体工学布局）与 EN 527-1 协同原则：键盘与肘部同高、肩放松肘屈约 90°–120°，桌高必须与椅高联动调节而非固定死值。",
+      "本方案取桌高 740 mm（恰为 EN 527 标称值与 GB/T 3326 中值）、桌面板厚 36 mm、取消前抽屉围板使下沿净空 704 mm（>704? =704 mm ≥685 mm），两箱腿内侧净宽 ≥960 mm（≥850 mm 标准）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ccohs-working-space.png"
+    ]
+  },
+  {
+    "id": "ccohs-ergonomics-chair-space",
+    "title": "CCOHS 加拿大职业健康与安全中心：办公椅调节与办公空间需求官方指南",
+    "authorOrOrg": "CCOHS（加拿大联邦政府机构）",
+    "url": "https://www.ccohs.ca/oshanswers/ergonomics/office/chair_adjusting.html",
+    "heatMetric": "CCOHS 官方 OSH Answers 指南两页均 HTTP 200",
+    "license": "© CCOHS 官方公开指南（研究引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ccohs-chair-adjusting.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "座前缘与小腿下段之间应能放入一只握紧的拳头（约 5 cm / 2 in），防止座面压迫膝窝影响血液循环。",
+      "扶手从座后延伸 ≤25 cm(10 in) 的短扶手设计可减少顶桌沿干涉，扶手高度调至双臂自然下垂肘屈约 90° 轻触肘下；脚须平放地面或脚踏板。",
+      "办公工位净空间尺度表（Table 1）给出桌椅组合与通行占地参考，配合站立作业台高以“肘高”为基准（重活低 20–40 cm）的原则，支持本方案坐站与脚踏可调配置。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ccohs-working-space.png"
+    ]
+  },
+  {
+    "id": "cie-ps001-2024-integrative-lighting",
+    "title": "CIE Position Statement on Integrative Lighting PS 001:2024（第3版）与非视觉光度计量 CIE S 026",
+    "authorOrOrg": "CIE 国际照明委员会（Commission Internationale de l’Éclairage）",
+    "url": "https://cie.co.at/publications/cie-position-statement-integrative-lighting-recommending-proper-light-proper-time-3rd",
+    "heatMetric": "CIE 官方立场声明第3版（2024-08-30，DOI 10.25039/PS.b2twa77g）；HTML页与PDF均 HTTP 200",
+    "license": "© CIE 2024（官方免费公开立场声明，研究引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-cie-ps001-integrative.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "基于 CIE S 026:2018 采用 melanopic EDI（黑视素等效日光 D65 照度，lx）度量 ipRGC 非视觉刺激，引用 Manchester II / Brown et al. (2022, PLoS Biology) 共识：白天眼部 ≥250 lx melanopic EDI；睡前 3 小时 ≤10 lx；夜间睡眠 ≤1 lx（眼睑照度尽量接近 0）。",
+      "CIE 重要科学提醒：不宜仅用相关色温 CCT 标记“健康/不健康光”（光谱与强度共同决定效果）——因此夜间灯光设计须同时约束“低 CCT（1800–2700K 暖色）+ 低 melanopic EDI + 遮光防眩/低位光池”，不能只靠换暖色灯泡。",
+      "本方案夜间照明物理映射：18:00 后全屋主氛围灯控制在 2700K 以下并压低环境照度，22:00 睡前时段仅留 2200K 床头灯/踢脚夜灯使眼部 melanopic EDI ≤10 lx，入睡关闭非必要光源并拉合遮光帘使卧面 ≤1 lx（满足自然睡眠暗环境）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-CIE-PS001-p5.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/pdfpage-CIE-PS001-p7.png"
+    ]
+  },
+  {
+    "id": "nhlbi-circadian-melatonin-sleep",
+    "title": "NHLBI 美国国立心肺血液研究所：昼夜生物钟、褪黑素与睡前光照/卧室暗环境科普",
+    "authorOrOrg": "NHLBI / NIH（美国国立卫生研究院下属机构，.gov）",
+    "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/body-clock",
+    "heatMetric": "美国政府医学权威机构页面 HTTP 200（两页均 200）",
+    "license": "Public domain / U.S. Government work（NHLBI 官方科普）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-nhlbi-body-clock.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "黑暗时人体释放褪黑素向身体发出“准备入睡”信号；傍晚褪黑素分泌量逐渐升高。光线经眼睛信号传至脑内生物钟核团决定清醒/困倦，晚间明亮人造光（电视、电脑屏幕、过亮的电子闹钟）会扰乱褪黑素释放使人难以入睡。",
+      "NHLBI 健康睡眠习惯明确建议：保持卧室安静、凉爽、黑暗（如确需小夜灯可用昏暗夜灯），睡前一小时安排安静活动并避免电视/电脑屏幕等明亮人造光。",
+      "卧室落地映射：床头闹钟/充电指示灯默认遮光或亮度极低，睡前 60 分钟自动切换“助眠场景”（关闭屏幕类自发光作品展示与霓虹色灯，仅留 <2700K 低亮度间接灯带并支持一键全灭）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-nhlbi-sleep-habits.png"
+    ]
+  },
+  {
+    "id": "artstation-blocked-evidence",
+    "title": "ArtStation 访问受限记录（防爬/代理隧道失败，未绕过）",
+    "authorOrOrg": "ArtStation（Epic Games 旗下艺术家社区）",
+    "url": "https://www.artstation.com/",
+    "heatMetric": "curl 返回 000（连接失败），无头 Edge 返回 ERR_TUNNEL_CONNECTION_FAILED，页面不可正常 200 打开",
+    "license": "版权为各艺术家所有；本站未能直接截图验证作品页",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-artstation-check.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "严格遵循任务边界：遇到 ArtStation 连接/反爬不可达时未尝试任何绕过或代理轮换，仅保留一次失败状态截图作为诚实证据。",
+      "高热度 3D 作品证据改用可正常 HTTP 200 打开的 Sketchfab（v3 公开搜索与详情 API + 模型页 Edge 截图）、Poly Haven（CC0 API + 模型页截图）与 B站公开页面/公开 API。"
+    ]
+  },
+  {
+    "id": "skfb-4f3db3cb57bd4bce886f7b9a13273a2f",
+    "title": "Sketchfab 高热度模型：Minimalistic Modern Bedroom（dylanheyes）",
+    "authorOrOrg": "dylanheyes",
+    "url": "https://sketchfab.com/3d-models/minimalistic-modern-bedroom-4f3db3cb57bd4bce886f7b9a13273a2f",
+    "heatMetric": "likes 1794 / views 91354 / downloads 42076",
+    "license": "CC Attribution",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-minimal-bedroom.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-01-headboard-pleat-throw.png"
+    ],
+    "keyTakeaways": [
+      "Sketchfab 点赞最高卧室模型之一（API sort_by=-likeCount 第2位，且可下载）；极简现代灰调软包床+双床头柜+大幅挂画构图，84.4k 三角面轻量高效。",
+      "3D 低多边形家具通过干净倒角和光照色阶表现软包体块，床尾搭毯折裥是打破大平面单调的关键细节。",
+      "三角面数 84355，顶点数 60239；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-4f3db3cb.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-4f3db3cb.jpg"
+    ]
+  },
+  {
+    "id": "skfb-1fbb649cd6624f2bb7b7d6e30c6533a5",
+    "title": "Sketchfab 高热度模型：Modern Apartment（Visthétique）",
+    "authorOrOrg": "Visthétique",
+    "url": "https://sketchfab.com/3d-models/modern-apartment-1fbb649cd6624f2bb7b7d6e30c6533a5",
+    "heatMetric": "likes 1420 / views 69045 / downloads 17092",
+    "license": "CC Attribution",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-modern-apartment.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-02-sheer-curtain-light-folds.png"
+    ],
+    "keyTakeaways": [
+      "Sketchfab 点赞 1420、下载 1.71 万的现代公寓/客卧连通模型（CC BY，可下载）；整面纱帘+罗马帘侧翼采光与木饰面背景墙搭配。",
+      "纱帘褶皱周期与窗框地面柔光投影、黑色弧灯与亮白织物材质对比值得直接借鉴到落地窗与窗帘系统。",
+      "三角面数 2992258，顶点数 1629580；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-1fbb649c.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-1fbb649c.jpg"
+    ]
+  },
+  {
+    "id": "skfb-507aeb748bc04d1ea923cd8bac6783dc",
+    "title": "Sketchfab 高热度模型：Modern Bedroom（dylanheyes）",
+    "authorOrOrg": "dylanheyes",
+    "url": "https://sketchfab.com/3d-models/modern-bedroom-507aeb748bc04d1ea923cd8bac6783dc",
+    "heatMetric": "likes 1338 / views 56009 / downloads 21532",
+    "license": "CC Attribution",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-modern-bedroom-507.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-13-night-color-temp-layering.png"
+    ],
+    "keyTakeaways": [
+      "Sketchfab 点赞 1338、下载 2.15 万的现代卧室（CC BY，可下载）；夜景/黄昏多色温灯光层次极强的风格化卧室。",
+      "窗外落日暖光+粉紫霓虹局部洗墙+室内暖点光的三色温分层，以及木地板低 roughness 拉长光倒影的效果，直接指导本方案夜间灯光配色。",
+      "三角面数 56227，顶点数 29738；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-507aeb74.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-507aeb74.jpg"
+    ]
+  },
+  {
+    "id": "skfb-89c45d1d5dfa4876ba353c86007084b8",
+    "title": "Sketchfab 高热度模型：House Interior（Liam Broughm）",
+    "authorOrOrg": "Liam Broughm",
+    "url": "https://sketchfab.com/3d-models/house-interior-89c45d1d5dfa4876ba353c86007084b8",
+    "heatMetric": "likes 2143 / views 166333 / 不可下载",
+    "license": "未标注(All rights reserved/Standard)",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-house-interior-89c.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "Sketchfab 卧室/室内搜索按 likeCount 排序第 1 名（2143 赞、16.63 万播放浏览量，88.6k 三角面），但非可下载（Standard/未标 CC 许可），仅学习不下载源文件。",
+      "低机位广角地毯颗粒法线表现、走廊门洞纵深框景与木质墙面包裹感值得参考。",
+      "三角面数 88606，顶点数 54113；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-89c45d1d.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-89c45d1d.jpg"
+    ]
+  },
+  {
+    "id": "skfb-daefab319a584e559443e39ff05e84fa",
+    "title": "Sketchfab 高热度模型：Camera Limits Demo: Van Gogh - Bedroom in Arles（Sketchfab）",
+    "authorOrOrg": "Sketchfab",
+    "url": "https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa",
+    "heatMetric": "likes 1201 / views 39416 / downloads 8091",
+    "license": "CC Attribution",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-vangogh-bedroom.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "Sketchfab 官方 Van Gogh《阿尔勒的卧室》名画三维还原与镜头范围演示模型（1201 赞、8091 下载、CC BY）。",
+      "证明卧室题材在 3D 社区的高号召力；艺术化强透视家具变形与画作色彩符号映射可作为“跳脱”艺术装置的灵感参照。",
+      "三角面数 11276，顶点数 6657；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-daefab31.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-daefab31.jpg"
+    ]
+  },
+  {
+    "id": "skfb-7552a2481a8b4c00a433d0101878c1ed",
+    "title": "Sketchfab 高热度模型：The room（萌哥坑坑哒）",
+    "authorOrOrg": "萌哥坑坑哒",
+    "url": "https://sketchfab.com/3d-models/the-room-7552a2481a8b4c00a433d0101878c1ed",
+    "heatMetric": "likes 14 / views 540 / 不可下载",
+    "license": "未标注(All rights reserved/Standard)",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-skfb-the-room-mengge.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "指定参考链接 skfb.ly/oMQ9Q（MengGe_KKD / 萌哥坑坑哒《The room》，576.4k 三角面高精度生活感场景；实测热度为 14 赞、540 浏览、不可下载——如实记录，不夸大热度）。",
+      "个人书桌工作角、5星脚办公椅、百叶窗影与书架生活杂物组合具有很强的“个人房间叙事感”；窗框投在木地板上的清晰光影与桌面受光关系值得学习。",
+      "三角面数 576401，顶点数 296228；公开缩略图路径 D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-7552a248.jpg。注意：Sketchfab /download API 无 OAuth token 实测返回 HTTP 401，未绕过鉴权、未下载任何模型源文件。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-skfb-7552a248.jpg"
+    ]
+  },
+  {
+    "id": "ph-vintage_day_bed",
+    "title": "Poly Haven CC0 模型：Vintage Day Bed（vintage_day_bed）",
+    "authorOrOrg": "Aron Łyczek",
+    "url": "https://polyhaven.com/a/vintage_day_bed",
+    "heatMetric": "Poly Haven API download_count 5415（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-vintage_day_bed.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-03-daybed-sheet-folds-rail.png"
+    ],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 1972.6×854.8×1127.3 mm，三角面 2715，下载量 5415，标签 old, vintage, antique, wooden, couch, bench, sofa-bed, matress。",
+      "作者：Aron Łyczek。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-throw_pillows_01",
+    "title": "Poly Haven CC0 模型：Throw Pillows 01（throw_pillows_01）",
+    "authorOrOrg": "Serhii Khromov",
+    "url": "https://polyhaven.com/a/throw_pillows_01",
+    "heatMetric": "Poly Haven API download_count 24224（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-throw_pillows_01.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-04-pillow-corner-pinch-seam.png"
+    ],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 1021.6×627.5×450.2 mm，三角面 6362，下载量 24224，标签 decorative, pillow, throw, pattern, african, red, triangle, orange。",
+      "作者：Serhii Khromov。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-desk_lamp_arm_01",
+    "title": "Poly Haven CC0 模型：Desk Lamp Arm 01（desk_lamp_arm_01）",
+    "authorOrOrg": "Yann Kervran, Kuutti Siitonen",
+    "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+    "heatMetric": "Poly Haven API download_count 22904（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-desk_lamp_arm_01.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-06-lamp-spring-arm-material-specular.png"
+    ],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 617.3×408.0×879.0 mm，三角面 25710，下载量 22904，标签 industrial, lamp, mounted, fixed, desk, table, light, arm。",
+      "作者：Yann Kervran, Kuutti Siitonen。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-painted_wooden_nightstand",
+    "title": "Poly Haven CC0 模型：Painted Wooden Nightstand（painted_wooden_nightstand）",
+    "authorOrOrg": "Kirill Sannikov",
+    "url": "https://polyhaven.com/a/painted_wooden_nightstand",
+    "heatMetric": "Poly Haven API download_count 9096（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-painted_wooden_nightstand.png",
+    "cropPaths": [
+      "D:/PRISM-World-Lab/library/crops/bedroom/crop-05-drawer-reveal-knob-bevel.png"
+    ],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 504.6×508.7×615.5 mm，三角面 470，下载量 9096，标签 old, wooden, worn, vintage, antique, aged, bedside, bedroom。",
+      "作者：Kirill Sannikov。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-side_table_01",
+    "title": "Poly Haven CC0 模型：Side Table 01（side_table_01）",
+    "authorOrOrg": "James Ray Cock",
+    "url": "https://polyhaven.com/a/side_table_01",
+    "heatMetric": "Poly Haven API download_count 22351（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-side_table_01.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 550.0×450.0×550.7 mm，三角面 2756，下载量 22351，标签 table, wood, minimalist, modern, decor, living room, bedroom, shelf。",
+      "作者：James Ray Cock。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-modern_ceiling_lamp_01",
+    "title": "Poly Haven CC0 模型：Modern Ceiling Lamp 01（modern_ceiling_lamp_01）",
+    "authorOrOrg": "James Ray Cock",
+    "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+    "heatMetric": "Poly Haven API download_count 31211（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-modern_ceiling_lamp_01.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 431.6×431.7×951.6 mm，三角面 5602，下载量 31211，标签 lighting, light, modern, glass, round, hanging, hanging lamp, ceiling lamp。",
+      "作者：James Ray Cock。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-steel_frame_shelves_01",
+    "title": "Poly Haven CC0 模型：Steel Frame Shelves 01（steel_frame_shelves_01）",
+    "authorOrOrg": "James Ray Cock",
+    "url": "https://polyhaven.com/a/steel_frame_shelves_01",
+    "heatMetric": "Poly Haven API download_count 34012（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-steel_frame_shelves_01.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 1097.4×502.1×2140.5 mm，三角面 4348，下载量 34012，标签 commercial, modern, shelf, bookshelf, metal, wood。",
+      "作者：James Ray Cock。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-potted_plant_02",
+    "title": "Poly Haven CC0 模型：Potted Plant 02（potted_plant_02）",
+    "authorOrOrg": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/potted_plant_02",
+    "heatMetric": "Poly Haven API download_count 113953（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-potted_plant_02.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 701.2×657.4×841.2 mm，三角面 69806，下载量 113953，标签 potplant, plant, pot, vase, medium, leaf, green, terracotta。",
+      "作者：Rico Cilliers。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-ornate_mirror_01",
+    "title": "Poly Haven CC0 模型：Ornate Mirror 01（ornate_mirror_01）",
+    "authorOrOrg": "James Ray Cock",
+    "url": "https://polyhaven.com/a/ornate_mirror_01",
+    "heatMetric": "Poly Haven API download_count 34778（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-ph-ornate_mirror_01.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 486.5×26.0×744.2 mm，三角面 14246，下载量 34778，标签 decor, decoration, ornate, fancy, wealthy, mansion, manor, vintage。",
+      "作者：James Ray Cock。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。",
+      "已使用 Edge 无头模式打开 polyhaven.com 模型页截图，页面直接显示 CC0、作者、下载次数与尺寸/面数信息。"
+    ]
+  },
+  {
+    "id": "ph-sofa_02",
+    "title": "Poly Haven CC0 模型：Sofa 02（sofa_02）",
+    "authorOrOrg": "Kirill Sannikov",
+    "url": "https://polyhaven.com/a/sofa_02",
+    "heatMetric": "Poly Haven API download_count 88586（持续实时增长）",
+    "license": "CC0（公共领域 dedication，可商用免署名）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-ph-sofa_02-primary.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "官方 API 实测外形尺寸 (宽×深×高) 1807.2×817.8×709.5 mm，三角面 2728，下载量 88586，标签 wood, furniture, chair, prop, couch, leather, fabric。",
+      "作者：Kirill Sannikov。可直接作为卧室建模的真实物理尺度标尺与 CC0 PBR 材质/资产参考（缩略图/渲染图已存本地）。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/ref-ph-sofa_02-primary.png"
+    ]
+  },
+  {
+    "id": "bili-BV1hFVizKEJh",
+    "title": "B站公开视频：夏日房间-blender风格化场景教程",
+    "authorOrOrg": "且愚爱摸鱼",
+    "url": "https://www.bilibili.com/video/BV1hFVizKEJh/",
+    "heatMetric": "播放量 33833 / 收藏 5055 / 点赞 2186 / 投币 752",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-summer-clean-top.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "单P时长 15:16（916s），进度条分节标签在截图中清晰可见：模型部分 / 材质部分 / 蜡笔工具 / 动画部分 / 合成（收藏 5055 高达播放量的 14.9%，干货收藏率极高）。",
+      "公开简介原文：“由于这个场景的模型和材质都不难，所以只拣了一些我觉得有价值的点去分享，希望对大家有帮助”。",
+      "学习要点：风格化小房间用蜡笔/ grease pencil 笔触点缀生活感，材质与模型阶段分离，适合跳脱概念房间的风格化表达。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-summer-info-and-pod.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-1-BV1hFVizKEJh-top.png"
+    ]
+  },
+  {
+    "id": "bili-BV19VHyetEWn",
+    "title": "B站公开视频：【中字】Blender 建模教程：卧室雨窗 场景 -静态",
+    "authorOrOrg": "幻鹰剑",
+    "url": "https://www.bilibili.com/video/BV19VHyetEWn/",
+    "heatMetric": "播放量 9597 / 收藏 1043 / 点赞 306 / 投币 55",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-2-BV19VHyetEWn-top.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "单P时长 35:12（2112s），中字 Blender 雨窗静态卧室场景教程；收藏 1043 / 播放 9597（收藏率 10.9%）。",
+      "简介公开给出关键资产来源：被子材质来自 CC0 网站 ambientCG Fabric048（https://ambientcg.com/view?id=Fabric048），窗外雾景来自 Pexels mist 搜索页——证明“CC0 织物贴图 + 真实窗外雾景摄影”是雨窗氛围卧室的高效配方。",
+      "学习要点：雨窗卧室的氛围核心是窗玻璃雨痕/水珠法线 + 窗外低对比雾气景深 + 室内暖光被面褶皱的冷暖对比。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-bedroom-stow.png"
+    ]
+  },
+  {
+    "id": "bili-BV1bu4m1w7EE",
+    "title": "B站公开视频：【Blender】好丝滑的微缩房间场景动画，太厉害了！",
+    "authorOrOrg": "wwwwwybc",
+    "url": "https://www.bilibili.com/video/BV1bu4m1w7EE/",
+    "heatMetric": "播放量 12585 / 收藏 1289 / 点赞 679 / 投币 70",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-microroom13p-clean-top.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "共 13 个分P（已提取全部章节标题），收藏 1289 / 播放 12585；转引 luli kat art / CrossMind / Viscous Realm 微缩房间动画。分P示例：P1《Viscous Realm作品》、P2《ANIMATE LIKE VISCOUS REALM AND GUILLAUME KURKDJIAN》、P6《Blender Tutorial - Cafe Construction Animation - Blender Geometry Nodes chapter》、P11《6-3d Animated room tutorial》、P13《8-Isometric room Isometric room Blender》。",
+      "学习要点：微缩房间（isometric room）空间叙事节奏与几何节点搭建动画对“作品集空间机关/房间开合与建造动效”很有启发；不同分P展示从建造到角色化陈设的节奏。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-microroom13p-info-and-pod.png",
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-3-BV1bu4m1w7EE-pages.png"
+    ]
+  },
+  {
+    "id": "bili-BV1Do4y187BB",
+    "title": "B站公开视频：C4D基础教程之小场景——基础房间搭建",
+    "authorOrOrg": "玛奇玛的设计师",
+    "url": "https://www.bilibili.com/video/BV1Do4y187BB/",
+    "heatMetric": "播放量 44349 / 收藏 2065 / 点赞 1141 / 投币 168",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-c4d-click.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "B站搜索结果中出现的高播放 C4D 小房间搭建视频：播放 44,349、收藏 2,065、点赞 1,141、分享 327（单P 27:20），UP主“玛奇玛的设计师”。",
+      "学习要点：C4D 基础房间搭建强调墙体开口先定、家具模数化比例与摄像机焦段（常用等效 24–35mm）控制透视畸变——对应我们 9×8 m 房间在第三人称下的镜头舒适度。"
+    ]
+  },
+  {
+    "id": "bili-BV1uq4y1c7d8",
+    "title": "B站公开视频：【Blender教程】最全面的零基础室内场景教程！教你做一个北欧风格的小屋子！",
+    "authorOrOrg": "Paper朱",
+    "url": "https://www.bilibili.com/video/BV1uq4y1c7d8/",
+    "heatMetric": "播放量 13422 / 收藏 1038 / 点赞 425 / 投币 196",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-4-BV1uq4y1c7d8-top.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "公开 API x/player/v2 返回 view_points 共 10 个精确章节（非模糊估算）：快速认识界面(0s)、熟悉建模(1311s)、圆桌和集合(1850s)、沙发和细分(2393s)、抱枕和雕刻(3906s)、小桌和摆件(4130s)、布料模拟纸张(5258s)、房间和窗帘(5357s)、材质灯光和UV贴图(6407s)、EEVEE和CYCLES渲染(9174s)，总长 10633s（约177分钟）。",
+      "简介原文：“之前的合集…全部剪到一个视频里重投啦 里面有分段章节，建议学习的时候收藏一下这样方便查找”。播放 13,422 / 收藏 1,038。",
+      "学习要点：章节顺序直接给出室内场景建模标准工作流——先家具细分与雕刻（沙发/抱枕/摆件）→ 布料模拟（纸张与窗帘）→ UV/材质灯光 → EEVEE 与 Cycles 双渲染对比，可直接作为本项目 Blender 资产生产工序参考。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-4-BV1uq4y1c7d8-desc.png"
+    ]
+  },
+  {
+    "id": "bili-BV1jU4y1G7D7",
+    "title": "B站公开视频：Blender EEVEE 卧室夜晚灯光真实场景渲染教程",
+    "authorOrOrg": "blender技巧",
+    "url": "https://www.bilibili.com/video/BV1jU4y1G7D7/",
+    "heatMetric": "播放量 8190 / 收藏 1014 / 点赞 231 / 投币 65",
+    "license": "B站公开页面内容，版权归UP主所有（仅作学习研究与公开数据引用）",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-5-BV1jU4y1G7D7-top.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "Blender EEVEE 卧室夜晚灯光真实场景渲染教程（原 P 标题《How to create Realistic Interior Render in Blender EEVEE Bedroom Night scene》，时长 2414s），播放 8,190、收藏 1,014（收藏率 12.4%）。",
+      "学习要点：EEVEE 下做夜晚卧室必须靠局部光源叠层（床头暖点光+窗外冷色月光平行光+微弱环境补光）、屏幕空间/光线追踪间接反射（现代 Blender 用 Raytracing）与材质粗糙度层次，避免开大 Ambient 洗平对比。"
+    ],
+    "extraScreenshotPaths": [
+      "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-5-BV1jU4y1G7D7-desc.png"
+    ]
+  },
+  {
+    "id": "bili-BV1uKDQYbEnC",
+    "title": "B站公开视频：blender教程丨【场景篇】自己动手制作3D直播间房间 Blender/Substance Painter/Unity",
+    "authorOrOrg": "不要叫我顺顺",
+    "url": "https://www.bilibili.com/video/BV1uKDQYbEnC/",
+    "heatMetric": "播放量 14282 / 收藏 1028 / 点赞 493",
+    "license": "B站公开页面内容，版权归UP主所有",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-bedroom-stow.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "直播间房间场景搭建教程（播放 14,282 / 收藏 1,028），强调大窗户+多设备桌搭空间布线。",
+      "该视频在搜索页截图中可见；B站未登录状态 order=stow/click 参数被综合排序覆盖（实测排序结果趋同），故热度数据一律采用 x/web-interface/view 公开 API 精确整数。"
+    ]
+  },
+  {
+    "id": "bili-BV1gW411p7mo",
+    "title": "B站公开视频：【UDT内部分享】教你用C4D制作房间小场景",
+    "authorOrOrg": "全蛋AIR",
+    "url": "https://www.bilibili.com/video/BV1gW411p7mo/",
+    "heatMetric": "播放量 36606 / 收藏 1692 / 点赞 134",
+    "license": "B站公开页面内容，版权归UP主所有",
+    "screenshotPath": "D:/PRISM-World-Lab/library/screenshots/bedroom/edge-bili-video-c4d-click.png",
+    "cropPaths": [],
+    "keyTakeaways": [
+      "C4D 房间小场景内部分享（播放 36,606 / 收藏 1,692），分享小空间构图与打光流程。",
+      "该视频在搜索页截图中可见；B站未登录状态 order=stow/click 参数被综合排序覆盖（实测排序结果趋同），故热度数据一律采用 x/web-interface/view 公开 API 精确整数。"
+    ]
+  }
+]

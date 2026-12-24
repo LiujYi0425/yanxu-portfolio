@@ -84,6 +84,7 @@ def main() -> int:
     text, scanned = collect_cjk_text(
         ["src/content/*.json", "src/**/*.astro", "src/**/*.tsx", "src/**/*.ts", "src/**/*.json", "shared/**/*.js"]
     )
+    text = text + "PRISM"
     make_subset(SRC_SANS, OUT_SANS, text)
     print(f"Sans subset: {len(text)} CJK chars from {scanned} files -> {OUT_SANS.relative_to(ROOT)} ({OUT_SANS.stat().st_size / 1024:.1f} KB)")
     accents = collect_accent_chars()

@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "basePath": "/world/audio/",
+  "sampleRate": 44100,
+  "format": "ogg-vorbis",
+  "ambient": {
+    "amb-dawn": {
+      "file": "amb-dawn.ogg",
+      "path": "/world/audio/amb-dawn.ogg",
+      "zhLabel": "清晨微风鸟鸣",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 0.9
+    },
+    "amb-noon": {
+      "file": "amb-noon.ogg",
+      "path": "/world/audio/amb-noon.ogg",
+      "zhLabel": "正午暖阳微风",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 0.9
+    },
+    "amb-night": {
+      "file": "amb-night.ogg",
+      "path": "/world/audio/amb-night.ogg",
+      "zhLabel": "静谧夜晚虫鸣",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.2
+    },
+    "amb-rain": {
+      "file": "amb-rain.ogg",
+      "path": "/world/audio/amb-rain.ogg",
+      "zhLabel": "暴雨雨幕远雷",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.0
+    },
+    "amb-spring": {
+      "file": "amb-spring.ogg",
+      "path": "/world/audio/amb-spring.ogg",
+      "zhLabel": "春日轻风鸟鸣",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.0
+    },
+    "amb-summer": {
+      "file": "amb-summer.ogg",
+      "path": "/world/audio/amb-summer.ogg",
+      "zhLabel": "夏日蝉鸣热风",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.0
+    },
+    "amb-autumn": {
+      "file": "amb-autumn.ogg",
+      "path": "/world/audio/amb-autumn.ogg",
+      "zhLabel": "秋日落叶沙沙",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.0
+    },
+    "amb-winter": {
+      "file": "amb-winter.ogg",
+      "path": "/world/audio/amb-winter.ogg",
+      "zhLabel": "冬日寒风壁炉",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.0
+    },
+    "amb-snow": {
+      "file": "amb-snow.ogg",
+      "path": "/world/audio/amb-snow.ogg",
+      "zhLabel": "雪天柔风落雪",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.2
+    },
+    "amb-polar-day": {
+      "file": "amb-polar-day.ogg",
+      "path": "/world/audio/amb-polar-day.ogg",
+      "zhLabel": "极昼高原清风",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.1
+    },
+    "amb-polar-night": {
+      "file": "amb-polar-night.ogg",
+      "path": "/world/audio/amb-polar-night.ogg",
+      "zhLabel": "极夜极地低鸣",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.3
+    },
+    "amb-meteor": {
+      "file": "amb-meteor.ogg",
+      "path": "/world/audio/amb-meteor.ogg",
+      "zhLabel": "流星静谧夜空",
+      "durationSec": 8.0,
+      "loop": true,
+      "crossfadeSec": 1.3
+    }
+  },
+  "sfx": {
+    "sfx-step-wood": {
+      "file": "sfx-step-wood.ogg",
+      "path": "/world/audio/sfx-step-wood.ogg",
+      "zhLabel": "木地板轻脚步",
+      "durationSec": 0.32,
+      "maxVoices": 4
+    },
+    "sfx-page": {
+      "file": "sfx-page.ogg",
+      "path": "/world/audio/sfx-page.ogg",
+      "zhLabel": "翻书纸页摩擦",
+      "durationSec": 0.62,
+      "maxVoices": 2
+    },
+    "sfx-book-place": {
+      "file": "sfx-book-place.ogg",
+      "path": "/world/audio/sfx-book-place.ogg",
+      "zhLabel": "书本轻放木桌",
+      "durationSec": 0.42,
+      "maxVoices": 3
+    },
+    "sfx-drink": {
+      "file": "sfx-drink.ogg",
+      "path": "/world/audio/sfx-drink.ogg",
+      "zhLabel": "喝水吞咽杯碰",
+      "durationSec": 0.9,
+      "maxVoices": 1
+    },
+    "sfx-water-pour": {
+      "file": "sfx-water-pour.ogg",
+      "path": "/world/audio/sfx-water-pour.ogg",
+      "zhLabel": "倒水流动声",
+      "durationSec": 1.8,
+      "maxVoices": 2
+    },
+    "sfx-water-drop": {
+      "file": "sfx-water-drop.ogg",
+      "path": "/world/audio/sfx-water-drop.ogg",
+      "zhLabel": "水滴清脆叮咚",
+      "durationSec": 0.45,
+      "maxVoices": 6
+    },
+    "sfx-ripple": {
+      "file": "sfx-ripple.ogg",
+      "path": "/world/audio/sfx-ripple.ogg",
+      "zhLabel": "水面涟漪轻拍",
+      "durationSec": 0.85,
+      "maxVoices": 4
+    },
+    "sfx-switch": {
+      "file": "sfx-switch.ogg",
+      "path": "/world/audio/sfx-switch.ogg",
+      "zhLabel": "电灯开关咔哒",
+      "durationSec": 0.2,
+      "maxVoices": 3
+    },
+    "sfx-drawer": {
+      "file": "sfx-drawer.ogg",
+      "path": "/world/audio/sfx-drawer.ogg",
+      "zhLabel": "木抽屉滑轨推拉",
+      "durationSec": 1.1,
+      "maxVoices": 2
+    },
+    "sfx-door-wood": {
+      "file": "sfx-door-wood.ogg",
+      "path": "/world/audio/sfx-door-wood.ogg",
+      "zhLabel": "木门合页轻响",
+      "durationSec": 1.5,
+      "maxVoices": 2
+    },
+    "sfx-curtain": {
+      "file": "sfx-curtain.ogg",
+      "path": "/world/audio/sfx-curtain.ogg",
+      "zhLabel": "窗帘滑环布料",
+      "durationSec": 1.4,
+      "maxVoices": 2
+    },
+    "sfx-chime-glass": {
+      "file": "sfx-chime-glass.ogg",
+      "path": "/world/audio/sfx-chime-glass.ogg",
+      "zhLabel": "玻璃风铃轻敲",
+      "durationSec": 1.8,
+      "maxVoices": 5
+    },
+    "sfx-bell-star": {
+      "file": "sfx-bell-star.ogg",
+      "path": "/world/audio/sfx-bell-star.ogg",
+      "zhLabel": "水晶星核铃音",
+      "durationSec": 2.2,
+      "maxVoices": 4
+    },
+    "sfx-particle-pop": {
+      "file": "sfx-particle-pop.ogg",
+      "path": "/world/audio/sfx-particle-pop.ogg",
+      "zhLabel": "光尘气泡绽放",
+      "durationSec": 0.35,
+      "maxVoices": 6
+    },
+    "sfx-liquid-magic": {
+      "file": "sfx-liquid-magic.ogg",
+      "path": "/world/audio/sfx-liquid-magic.ogg",
+      "zhLabel": "魔法液态流光",
+      "durationSec": 1.2,
+      "maxVoices": 3
+    },
+    "sfx-fire-crackle": {
+      "file": "sfx-fire-crackle.ogg",
+      "path": "/world/audio/sfx-fire-crackle.ogg",
+      "zhLabel": "壁炉点燃噼啪",
+      "durationSec": 0.85,
+      "maxVoices": 3
+    },
+    "sfx-firework-meteor": {
+      "file": "sfx-firework-meteor.ogg",
+      "path": "/world/audio/sfx-firework-meteor.ogg",
+      "zhLabel": "流星许愿光效",
+      "durationSec": 1.6,
+      "maxVoices": 3
+    },
+    "sfx-ui-open": {
+      "file": "sfx-ui-open.ogg",
+      "path": "/world/audio/sfx-ui-open.ogg",
+      "zhLabel": "面板展开轻音",
+      "durationSec": 0.5,
+      "maxVoices": 3
+    },
+    "sfx-ui-close": {
+      "file": "sfx-ui-close.ogg",
+      "path": "/world/audio/sfx-ui-close.ogg",
+      "zhLabel": "面板收缩轻音",
+      "durationSec": 0.35,
+      "maxVoices": 3
+    },
+    "sfx-weather-shift": {
+      "file": "sfx-weather-shift.ogg",
+      "path": "/world/audio/sfx-weather-shift.ogg",
+      "zhLabel": "天气时空转换",
+      "durationSec": 2.5,
+      "maxVoices": 1
+    },
+    "sfx-eat": {
+      "file": "sfx-eat.ogg",
+      "path": "/world/audio/sfx-eat.ogg",
+      "zhLabel": "清脆咀嚼轻响",
+      "durationSec": 1.2,
+      "maxVoices": 2
+    },
+    "sfx-yawn-stretch": {
+      "file": "sfx-yawn-stretch.ogg",
+      "path": "/world/audio/sfx-yawn-stretch.ogg",
+      "zhLabel": "衣料舒展窸窣",
+      "durationSec": 1.0,
+      "maxVoices": 2
+    }
+  },
+  "triggers": {
+    "footstep": [
+      "sfx-step-wood"
+    ],
+    "book-open": [
+      "sfx-page"
+    ],
+    "page-turn": [
+      "sfx-page"
+    ],
+    "book-place": [
+      "sfx-book-place"
+    ],
+    "drink-water": [
+      "sfx-drink"
+    ],
+    "water-pour": [
+      "sfx-water-pour"
+    ],
+    "water-drop": [
+      "sfx-water-drop"
+    ],
+    "water-ripple": [
+      "sfx-ripple"
+    ],
+    "light-switch": [
+      "sfx-switch"
+    ],
+    "drawer-open": [
+      "sfx-drawer"
+    ],
+    "door-open": [
+      "sfx-door-wood"
+    ],
+    "curtain-slide": [
+      "sfx-curtain"
+    ],
+    "wind-chime": [
+      "sfx-chime-glass"
+    ],
+    "star-core": [
+      "sfx-bell-star"
+    ],
+    "particle-bloom": [
+      "sfx-particle-pop"
+    ],
+    "liquid-magic": [
+      "sfx-liquid-magic"
+    ],
+    "fireplace-ignite": [
+      "sfx-fire-crackle"
+    ],
+    "meteor-wish": [
+      "sfx-firework-meteor"
+    ],
+    "panel-open": [
+      "sfx-ui-open"
+    ],
+    "panel-close": [
+      "sfx-ui-close"
+    ],
+    "weather-change": [
+      "sfx-weather-shift"
+    ],
+    "character-eat": [
+      "sfx-eat"
+    ],
+    "character-stretch": [
+      "sfx-yawn-stretch"
+    ]
+  },
+  "sceneAmbient": {
+    "dawn": "amb-dawn",
+    "noon": "amb-noon",
+    "night": "amb-night",
+    "rain": "amb-rain",
+    "spring": "amb-spring",
+    "summer": "amb-summer",
+    "autumn": "amb-autumn",
+    "winter": "amb-winter",
+    "snow": "amb-snow",
+    "polar-day": "amb-polar-day",
+    "polar-night": "amb-polar-night",
+    "meteor": "amb-meteor"
+  }
+}

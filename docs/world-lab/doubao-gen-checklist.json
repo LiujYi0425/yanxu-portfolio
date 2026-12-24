@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-24",
+  "modeRequired": "工作",
+  "forbidChatModeForGeneration": true,
+  "workspaceRoot": "D://PRISM-World-Lab//doubao-work",
+  "localComputerAccessDefault": "off",
+  "ifLocalAccessApprovedMaxDir": "D://PRISM-World-Lab//doubao-work",
+  "confirmPolicyRequired": "始终询问",
+  "promptLearningGate": {
+    "officialDocsMin": 4,
+    "rulesMin": 12,
+    "referencesPerCategoryMin": 10,
+    "requirePaletteAndCompositionGrid": true,
+    "require7dContractCardBeforePrompt": true
+  },
+  "skills": {
+    "preferredOfficial": [
+      "Seedream 5.5"
+    ],
+    "auditThirdPartyPackageFiles": [
+      "SKILL.md",
+      "plugin.json",
+      "mcp.json",
+      "com.doubao/cli.json",
+      "hooks/hooks.json"
+    ],
+    "rejectScriptsWith": [
+      "删除/移动系统或用户目录外文件",
+      "读取Cookie/密码/密钥",
+      "向未知域名外发本地文件"
+    ]
+  },
+  "connectors": {
+    "defaultEnabledForPureGen": [],
+    "minPrivilegeReadOnlyPreferred": true,
+    "forbiddenForPureGen": [
+      "邮件发送",
+      "日历写入",
+      "支付",
+      "企业微信发消息",
+      "通讯录"
+    ]
+  },
+  "costGate": {
+    "singleMaxCny": 5.0,
+    "totalMaxCny": 20.0,
+    "autoConfirmPaymentAllowed": false,
+    "stopBeforePaymentConfirmation": true,
+    "requireAskUserBeforeEveryPayment": true,
+    "membershipOrAutoRenewAllowedWithoutExtraApproval": false
+  },
+  "promptRules": {
+    "zhCharSoftTarget": 280,
+    "zhCharHardMax": 300,
+    "enWordHardMax": 600,
+    "sequentialGroupUnsupportedOnSeedream55": true,
+    "maxReferenceImages": 10,
+    "leftRightDisambiguationRequired": "人物自身左眼（画面右侧）句式",
+    "forbidPronounsInEdit": true,
+    "forbidBakedTextForWebTextures": true
+  },
+  "consistency": {
+    "preferOpaqueRgbDuringEdits": true,
+    "transparentRequiresPng": true,
+    "starBranchForExclusiveVariants": true,
+    "chainForIncrementalRefinements": true,
+    "layerDecompositionSingleImageOnly": true,
+    "layerMaxImagesRange": [
+      2,
+      100
+    ],
+    "urlExpiryHours": 24
+  },
+  "thresholds": {
+    "minScorePerDim": 8.5,
+    "minAverageScore": 9.0,
+    "identityAnchorZeroErrors": true,
+    "maxReworkRounds": 4,
+    "aspectTolerance": 0.02,
+    "bboxIouMinForSameComposition": 0.85,
+    "nonEditLabDeltaEMeanMax": 6.0,
+    "nonEditLuminanceDriftMax": 0.05,
+    "overexposedPureWhiteMaxRatio": 0.03,
+    "nonEditMADMax255": 12.0,
+    "nonEditSSIMMin": 0.9
+  },
+  "sevenDimensions": [
+    {
+      "key": "style",
+      "zh": "风格"
+    },
+    {
+      "key": "composition",
+      "zh": "构图"
+    },
+    {
+      "key": "color",
+      "zh": "色彩"
+    },
+    {
+      "key": "detail",
+      "zh": "细节"
+    },
+    {
+      "key": "subject",
+      "zh": "主体"
+    },
+    {
+      "key": "background",
+      "zh": "背景"
+    },
+    {
+      "key": "lighting",
+      "zh": "光影"
+    }
+  ],
+  "archiveRules": {
+    "copyOnlyFromDownloadsNeverMoveOrDelete": true,
+    "sidecarRequiredFields": [
+      "taskId",
+      "mode",
+      "skillName",
+      "connectorList",
+      "promptFull",
+      "promptCharCount",
+      "referenceImages",
+      "parentVersion",
+      "branchFrom",
+      "sha256",
+      "priceCnyThisRun",
+      "userPaymentApproved",
+      "paidCumulativeCny",
+      "pixelMetrics",
+      "scores7d",
+      "verdict"
+    ]
+  }
+}

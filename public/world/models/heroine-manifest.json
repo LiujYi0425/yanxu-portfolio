@@ -1,0 +1,880 @@
+{
+  "version": "hr-heroine-v1",
+  "rigBones": [
+    "eye_L",
+    "eye_R",
+    "foot_L",
+    "foot_R",
+    "forearm_L",
+    "forearm_R",
+    "hand_L",
+    "hand_R",
+    "head",
+    "hips",
+    "index_01_L",
+    "index_01_R",
+    "middle_01_L",
+    "middle_01_R",
+    "neck",
+    "pinky_01_L",
+    "pinky_01_R",
+    "ribbon_L01",
+    "ribbon_L02",
+    "ribbon_L03",
+    "ribbon_L04",
+    "ribbon_R01",
+    "ribbon_R02",
+    "ribbon_R03",
+    "ribbon_R04",
+    "ring_01_L",
+    "ring_01_R",
+    "shin_L",
+    "shin_R",
+    "shoulder_L",
+    "shoulder_R",
+    "spine_lower",
+    "spine_mid",
+    "spine_upper",
+    "star_core",
+    "thigh_L",
+    "thigh_R",
+    "thumb_01_L",
+    "thumb_01_R",
+    "upper_arm_L",
+    "upper_arm_R"
+  ],
+  "morphNames": [
+    "browInnerUp",
+    "browOuterUp",
+    "browDown",
+    "eyeWide",
+    "cheekSquint",
+    "eyeSquint",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthDimple",
+    "mouthFrown",
+    "mouthPucker",
+    "lipPress",
+    "lipsPart",
+    "jawOpen",
+    "chinRaise",
+    "noseSneer",
+    "mouthStretch"
+  ],
+  "clips": {
+    "Idle_Breath": {
+      "duration": 4,
+      "loop": "repeat"
+    },
+    "Idle_LookAround": {
+      "duration": 5,
+      "loop": "repeat"
+    },
+    "Idle_Stretch": {
+      "duration": 4.5,
+      "loop": "once"
+    },
+    "Idle_Yawn": {
+      "duration": 3.5,
+      "loop": "once"
+    },
+    "Idle_Daydream": {
+      "duration": 6,
+      "loop": "repeat"
+    },
+    "Act_Drink": {
+      "duration": 4,
+      "loop": "once"
+    },
+    "Sit_Base": {
+      "duration": 6,
+      "loop": "repeat"
+    },
+    "Read_Book": {
+      "duration": 8,
+      "loop": "repeat"
+    },
+    "Write_Note": {
+      "duration": 8,
+      "loop": "repeat"
+    },
+    "Sleep_Bed": {
+      "duration": 12,
+      "loop": "once"
+    },
+    "React_Touch": {
+      "duration": 2.2,
+      "loop": "once"
+    },
+    "Walk_Locomotion": {
+      "duration": 1.1,
+      "loop": "repeat"
+    },
+    "Reach_Use": {
+      "duration": 3.2,
+      "loop": "once"
+    },
+    "Window_Gaze": {
+      "duration": 6,
+      "loop": "repeat"
+    },
+    "Idle_Tiptoe": {
+      "duration": 3.6,
+      "loop": "once"
+    },
+    "Eat_Snack": {
+      "duration": 6.4,
+      "loop": "once"
+    },
+    "Arrange_Books": {
+      "duration": 6.4,
+      "loop": "once"
+    },
+    "Sleep_Turn": {
+      "duration": 3,
+      "loop": "once"
+    },
+    "React_HeadPat": {
+      "duration": 3.6,
+      "loop": "repeat"
+    },
+    "React_Tsundere": {
+      "duration": 2.4,
+      "loop": "once"
+    },
+    "Warm_Hands": {
+      "duration": 8,
+      "loop": "repeat"
+    },
+    "Fan_Self": {
+      "duration": 5,
+      "loop": "repeat"
+    },
+    "Piano_Air": {
+      "duration": 8,
+      "loop": "repeat"
+    },
+    "Wish_Gesture": {
+      "duration": 6,
+      "loop": "once"
+    }
+  },
+  "subclips": {
+    "Sit_Down": [
+      0,
+      1.2
+    ],
+    "Sit_Idle": [
+      1.2,
+      4.8
+    ],
+    "Stand_Up": [
+      4.8,
+      6
+    ],
+    "Sleep_Enter": [
+      0,
+      2.5
+    ],
+    "Sleep_Loop": [
+      2.5,
+      12
+    ]
+  },
+  "placement": {
+    "seatContactLocalY": 0.505,
+    "seatContactLocalZ": -0.02,
+    "sleepContactLocalY": 0.45,
+    "seatModelYaw": 0,
+    "sleepModelYaw": 0,
+    "noteZh": "引擎按骨盆骨骼与头足世界锚点自校准落座和躺床位置"
+  },
+  "walkSpeed": 0.5758,
+  "footstepPhase": [
+    0.08,
+    0.58
+  ],
+  "props": {
+    "cup": {
+      "gripOffset": [
+        -0.01957,
+        0.03362,
+        0.08788
+      ],
+      "gripEulerDeg": [
+        49.809,
+        28.555,
+        27.181
+      ],
+      "tipOffset": [
+        0,
+        0.048,
+        0
+      ]
+    },
+    "pen": {
+      "gripOffset": [
+        -0.00038,
+        -0.00031,
+        -0.01799
+      ],
+      "gripEulerDeg": [
+        25.66,
+        91.365,
+        63.356
+      ],
+      "tipOffset": [
+        0,
+        -0.0705,
+        0
+      ]
+    },
+    "snack": {
+      "gripOffset": [
+        -0.02502,
+        0.05497,
+        0.11062
+      ],
+      "gripEulerDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "offlineAudit": {
+    "rigBoneCount": 41,
+    "clipsCount": 24,
+    "clips": [
+      {
+        "clip": "Idle_Breath",
+        "duration": 4,
+        "loop": "repeat",
+        "keyCount": 121,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.57,
+          16.5
+        ]
+      },
+      {
+        "clip": "Idle_LookAround",
+        "duration": 5,
+        "loop": "repeat",
+        "keyCount": 151,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          15.91
+        ]
+      },
+      {
+        "clip": "Idle_Stretch",
+        "duration": 4.5,
+        "loop": "once",
+        "keyCount": 136,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          14.89,
+          33.74
+        ]
+      },
+      {
+        "clip": "Idle_Yawn",
+        "duration": 3.5,
+        "loop": "once",
+        "keyCount": 106,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          127.99
+        ]
+      },
+      {
+        "clip": "Idle_Daydream",
+        "duration": 6,
+        "loop": "repeat",
+        "keyCount": 181,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          91.92,
+          100.88
+        ]
+      },
+      {
+        "clip": "Act_Drink",
+        "duration": 4,
+        "loop": "once",
+        "keyCount": 121,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          134.93
+        ]
+      },
+      {
+        "clip": "Sit_Base",
+        "duration": 6,
+        "loop": "repeat",
+        "keyCount": 181,
+        "kneeFlexDeg": [
+          10.3,
+          95.11
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          67.97
+        ]
+      },
+      {
+        "clip": "Read_Book",
+        "duration": 8,
+        "loop": "repeat",
+        "keyCount": 241,
+        "kneeFlexDeg": [
+          94.89,
+          94.89
+        ],
+        "elbowFlexDeg": [
+          73.57,
+          95.78
+        ]
+      },
+      {
+        "clip": "Write_Note",
+        "duration": 8,
+        "loop": "repeat",
+        "keyCount": 241,
+        "kneeFlexDeg": [
+          94.89,
+          94.89
+        ],
+        "elbowFlexDeg": [
+          67.97,
+          108.03
+        ]
+      },
+      {
+        "clip": "Sleep_Bed",
+        "duration": 12,
+        "loop": "once",
+        "keyCount": 311,
+        "kneeFlexDeg": [
+          4.28,
+          20.28
+        ],
+        "elbowFlexDeg": [
+          12.34,
+          29.25
+        ]
+      },
+      {
+        "clip": "React_Touch",
+        "duration": 2.2,
+        "loop": "once",
+        "keyCount": 67,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          114.01
+        ]
+      },
+      {
+        "clip": "Walk_Locomotion",
+        "duration": 1.1,
+        "loop": "repeat",
+        "keyCount": 34,
+        "kneeFlexDeg": [
+          18.36,
+          44.13
+        ],
+        "elbowFlexDeg": [
+          23.56,
+          24.02
+        ]
+      },
+      {
+        "clip": "Reach_Use",
+        "duration": 3.2,
+        "loop": "once",
+        "keyCount": 97,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          62
+        ]
+      },
+      {
+        "clip": "Window_Gaze",
+        "duration": 6,
+        "loop": "repeat",
+        "keyCount": 181,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          15.91
+        ]
+      },
+      {
+        "clip": "Idle_Tiptoe",
+        "duration": 3.6,
+        "loop": "once",
+        "keyCount": 109,
+        "kneeFlexDeg": [
+          4.28,
+          10.28
+        ],
+        "elbowFlexDeg": [
+          16,
+          25.41
+        ]
+      },
+      {
+        "clip": "Eat_Snack",
+        "duration": 6.4,
+        "loop": "once",
+        "keyCount": 193,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          127.97
+        ]
+      },
+      {
+        "clip": "Arrange_Books",
+        "duration": 6.4,
+        "loop": "once",
+        "keyCount": 193,
+        "kneeFlexDeg": [
+          4.28,
+          12.28
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          108
+        ]
+      },
+      {
+        "clip": "Sleep_Turn",
+        "duration": 3,
+        "loop": "once",
+        "keyCount": 46,
+        "kneeFlexDeg": [
+          20.28,
+          36.26
+        ],
+        "elbowFlexDeg": [
+          29.25,
+          29.25
+        ]
+      },
+      {
+        "clip": "React_HeadPat",
+        "duration": 3.6,
+        "loop": "repeat",
+        "keyCount": 109,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          15.91
+        ]
+      },
+      {
+        "clip": "React_Tsundere",
+        "duration": 2.4,
+        "loop": "once",
+        "keyCount": 73,
+        "kneeFlexDeg": [
+          20.41,
+          34.21
+        ],
+        "elbowFlexDeg": [
+          106.39,
+          106.39
+        ]
+      },
+      {
+        "clip": "Warm_Hands",
+        "duration": 8,
+        "loop": "repeat",
+        "keyCount": 241,
+        "kneeFlexDeg": [
+          10.92,
+          10.92
+        ],
+        "elbowFlexDeg": [
+          104.95,
+          124.03
+        ]
+      },
+      {
+        "clip": "Fan_Self",
+        "duration": 5,
+        "loop": "repeat",
+        "keyCount": 151,
+        "kneeFlexDeg": [
+          10.92,
+          10.92
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          125.92
+        ]
+      },
+      {
+        "clip": "Piano_Air",
+        "duration": 8,
+        "loop": "repeat",
+        "keyCount": 241,
+        "kneeFlexDeg": [
+          94.89,
+          94.89
+        ],
+        "elbowFlexDeg": [
+          112,
+          112
+        ]
+      },
+      {
+        "clip": "Wish_Gesture",
+        "duration": 6,
+        "loop": "once",
+        "keyCount": 181,
+        "kneeFlexDeg": [
+          10.3,
+          10.3
+        ],
+        "elbowFlexDeg": [
+          15.91,
+          89.67
+        ]
+      }
+    ],
+    "headMorphNonZeroDeltas": 62899,
+    "mouthNeutralOralHits": 0,
+    "teethNeutralVisible": 0,
+    "teethOpenVisible": 128,
+    "posedHairOverlaps": {
+      "Idle_Breath": 1111,
+      "Read_Book": 1021,
+      "Act_Drink": 1639,
+      "Wish_Gesture": 920,
+      "Walk_Locomotion": 1212
+    }
+  },
+  "threeRuntimeVerification": {
+    "animationsLoaded": 24,
+    "morphMeshesWithSmile": 5,
+    "nanBones": 0,
+    "romReport": {
+      "Idle_Breath": {
+        "duration": 4,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.57,
+          16.5
+        ]
+      },
+      "Idle_LookAround": {
+        "duration": 5,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          15.91
+        ]
+      },
+      "Idle_Stretch": {
+        "duration": 4.5,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          14.89,
+          33.74
+        ]
+      },
+      "Idle_Yawn": {
+        "duration": 3.5,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          127.99
+        ]
+      },
+      "Idle_Daydream": {
+        "duration": 6,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          91.92,
+          100.88
+        ]
+      },
+      "Act_Drink": {
+        "duration": 4,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          134.93
+        ]
+      },
+      "Sit_Base": {
+        "duration": 6,
+        "kneeFlex": [
+          10.3,
+          95.11
+        ],
+        "elbowFlex": [
+          15.91,
+          67.97
+        ]
+      },
+      "Read_Book": {
+        "duration": 8,
+        "kneeFlex": [
+          94.89,
+          94.89
+        ],
+        "elbowFlex": [
+          73.57,
+          95.78
+        ]
+      },
+      "Write_Note": {
+        "duration": 8,
+        "kneeFlex": [
+          94.89,
+          94.89
+        ],
+        "elbowFlex": [
+          67.97,
+          108.03
+        ]
+      },
+      "Sleep_Bed": {
+        "duration": 12,
+        "kneeFlex": [
+          4.28,
+          20.28
+        ],
+        "elbowFlex": [
+          12.34,
+          29.25
+        ]
+      },
+      "React_Touch": {
+        "duration": 2.2,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          114.01
+        ]
+      },
+      "Walk_Locomotion": {
+        "duration": 1.1,
+        "kneeFlex": [
+          18.36,
+          44.13
+        ],
+        "elbowFlex": [
+          23.56,
+          24.02
+        ]
+      },
+      "Reach_Use": {
+        "duration": 3.2,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          62
+        ]
+      },
+      "Window_Gaze": {
+        "duration": 6,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          15.91
+        ]
+      },
+      "Idle_Tiptoe": {
+        "duration": 3.6,
+        "kneeFlex": [
+          4.28,
+          10.28
+        ],
+        "elbowFlex": [
+          16,
+          25.41
+        ]
+      },
+      "Eat_Snack": {
+        "duration": 6.4,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          127.97
+        ]
+      },
+      "Arrange_Books": {
+        "duration": 6.4,
+        "kneeFlex": [
+          4.28,
+          12.28
+        ],
+        "elbowFlex": [
+          15.91,
+          108
+        ]
+      },
+      "Sleep_Turn": {
+        "duration": 3,
+        "kneeFlex": [
+          20.28,
+          36.26
+        ],
+        "elbowFlex": [
+          29.25,
+          29.25
+        ]
+      },
+      "React_HeadPat": {
+        "duration": 3.6,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          15.91
+        ]
+      },
+      "React_Tsundere": {
+        "duration": 2.4,
+        "kneeFlex": [
+          20.41,
+          34.21
+        ],
+        "elbowFlex": [
+          106.39,
+          106.39
+        ]
+      },
+      "Warm_Hands": {
+        "duration": 8,
+        "kneeFlex": [
+          10.92,
+          10.92
+        ],
+        "elbowFlex": [
+          104.95,
+          124.03
+        ]
+      },
+      "Fan_Self": {
+        "duration": 5,
+        "kneeFlex": [
+          10.92,
+          10.92
+        ],
+        "elbowFlex": [
+          15.91,
+          125.92
+        ]
+      },
+      "Piano_Air": {
+        "duration": 8,
+        "kneeFlex": [
+          94.89,
+          94.89
+        ],
+        "elbowFlex": [
+          112,
+          112
+        ]
+      },
+      "Wish_Gesture": {
+        "duration": 6,
+        "kneeFlex": [
+          10.3,
+          10.3
+        ],
+        "elbowFlex": [
+          15.91,
+          89.67
+        ]
+      }
+    },
+    "cupFit": {
+      "rms": 0.01218664638164833,
+      "maxDist": 0.03466640110872127,
+      "minDot": 0.7169351608911819,
+      "minFaceClear": 0.11407491448888149,
+      "minUpY": 0.8154737571370534,
+      "gripR": 0.09610248083526331
+    }
+  }
+}

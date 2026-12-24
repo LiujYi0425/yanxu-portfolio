@@ -7,8 +7,8 @@ import SectionHeading from '../components/SectionHeading.astro';
 import MetricList from '../components/MetricList.astro';
 import Icon from '../components/Icon.astro';
 
-interface Props { locale: Locale; }
-const { locale } = Astro.props;
+interface Props { locale: Locale; logicalPath?: string; redirectLegacy?: boolean; }
+const { locale, logicalPath = '/', redirectLegacy = true } = Astro.props;
 const t = getUi(locale);
 const works = flagshipWorks();
 const workPath = localizedPath(locale, '/work/');
@@ -27,8 +27,8 @@ const archiveImage = (item: (typeof recentArchive)[number]) => withBase(item.kin
 
 <BaseLayout
   locale={locale}
-  logicalPath="/"
-  redirectLegacy
+  logicalPath={logicalPath}
+  redirectLegacy={redirectLegacy}
   title={pick(siteData.seo.title, locale)}
   description={pick(siteData.seo.description, locale)}
 >
