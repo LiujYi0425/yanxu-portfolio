@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://example.com/sitemap-index.xml
+Sitemap: https://liujyi0425.github.io/yanxu-portfolio/sitemap-index.xml
